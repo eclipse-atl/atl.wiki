@@ -1,4 +1,4 @@
-![](AtlLogo.png "AtlLogo.png")
+<img align="right" src="../AtlLogo.png">
 
 The [ATL](http://www.eclipse.org/atl/) component of the
 [MMT](MMT "wikilink") project aims at providing a set of model-to-model
