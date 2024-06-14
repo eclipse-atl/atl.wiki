@@ -1,10 +1,10 @@
-<img align="right" src="../AtlLogo.png">
-
 The [ATL](http://www.eclipse.org/atl/) component of the
 [MMT](MMT "wikilink") project aims at providing a set of model-to-model
 transformation tools. These include some sample ATL transformations, an
 ATL transformation engine, and an IDE for ATL (ADT: ATL Development
 Tools). ATL is part of the [AMMA](AMMA "wikilink") platform.
+
+[[AtlLogo.png|AtlLogo.png]]
 
 __TOC__
 
