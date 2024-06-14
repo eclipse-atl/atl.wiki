@@ -72,8 +72,8 @@ parameters to other functions. Closures are helpful for the
 implementation of OCL's higher-order operations, such as **select** and
 **collect**, which are parametrised by nested OCL expressions.
 
-![Structure of EMFTVM rules and code
-blocks](Emftvm-rules-stripped.png "Structure of EMFTVM rules and code blocks")
+[[ATL/Emftvm-rules-stripped.png|Structure of EMFTVM rules and code blocks]]
+
 *Fig. 1: Structure of EMFTVM rules and code blocks*
 
 Rules consist of input and output rule elements, a matcher code block,
@@ -145,8 +145,8 @@ EMFTVM includes a separate launch configuration dialog that looks very
 much like ATL's launch configuration dialog (see Fig. 2). It can be
 found via "Run -\> Run Configurations...".
 
-![EMFTVM Launch Configuration
-Dialog](Emftvmlaunchconfiguration.png "EMFTVM Launch Configuration Dialog")
+[[ATL/Emftvmlaunchconfiguration.png|EMFTVM Launch Configuration Dialog]]
+
 *Fig. 2: EMFTVM Launch Configuration Dialog*
 
 The specific launch parameters for EMFTVM are (see Fig. 3):
@@ -162,8 +162,8 @@ The specific launch parameters for EMFTVM are (see Fig. 3):
     transformation, which is useful for finding performance bottlenecks
     in your transformation.
 
-![EMFTVM Launch Configuration Parameters
-Tab](Emftvmlaunchparameters.png "EMFTVM Launch Configuration Parameters Tab")
+[[ATL/Emftvmlaunchparameters.png|EMFTVM Launch Configuration Parameters Tab]]
+
 *Fig. 3: EMFTVM Launch Configuration Parameters Tab*
 
 #### Ant
@@ -500,8 +500,8 @@ tasks, do the following:
     workspace" (see Fig. 4.).
 3.  Click "Run".
 
-![EMFTVM Ant Task Launch
-Configuration](Emftvmanttasklaunchconfig.png "EMFTVM Ant Task Launch Configuration")
+[[ATL/Emftvmanttasklaunchconfig.png|EMFTVM Ant Task Launch Configuration]]
+
 *Fig. 4: EMFTVM Ant Task Launch Configuration*
 
 ### API
@@ -752,8 +752,8 @@ comma-separated list of base URIs, to which the module file name can be
 appended. Module paths are specified in the ATL EMFTVM launch
 configuration under "Path" (see Fig. 5).
 
-![EMFTVM launch configuration with module
-path](ATL_EMFTVM_Modulepath.png "EMFTVM launch configuration with module path")
+[[ATL/ATL_EMFTVM_Modulepath.png|EMFTVM launch configuration with module path]]
+
 *Fig. 5: EMFTVM launch configuration with module path*
 
 The loading order of modules is specified by the order of the **uses**
@@ -1215,7 +1215,8 @@ that configures itself against the metamodels and transformation modules
 used on the first run of the VM. Below is a graph that shows the
 performance of copying the "emftvm.ecore" model:
 
-![Image:EcoreCopyPerformanceResults.png](EcoreCopyPerformanceResults.png "Image:EcoreCopyPerformanceResults.png")
+[[ATL/EcoreCopyPerformanceResults.png|Image:EcoreCopyPerformanceResults.png]]
+
 *Fig. 7: Ecore copy performance*
 
 The EcoreUtil.Copier entry is the standard Java implementation for
