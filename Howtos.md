@@ -1,5 +1,5 @@
 This page contains a list of common questions related to the use of
-[ATL](ATL "wikilink"). It gives hints towards solutions as well as links
+[ATL](Home "wikilink"). It gives hints towards solutions as well as links
 to some concrete examples.
 
 __TOC__

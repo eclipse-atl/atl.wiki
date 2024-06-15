@@ -1,4 +1,4 @@
-This is the [ATL](ATL "wikilink") wiki FAQ. The entries of the [old ATL
+This is the [ATL](Home "wikilink") wiki FAQ. The entries of the [old ATL
 FAQ](http://www.eclipse.org/gmt/atl/faq/) ([archived
 version](http://web.archive.org/web/http://www.eclipse.org/m2m/atl/faq/))
 have not been copied here yet.

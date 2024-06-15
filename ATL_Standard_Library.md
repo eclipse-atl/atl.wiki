@@ -1,4 +1,4 @@
-The [ATL](ATL "wikilink") standard library consists of the types built
+The [ATL](Home "wikilink") standard library consists of the types built
 into ATL and of their operations. It is based on the OCL 2.0 standard
 library as described in chapter 11 of the [UML 2.0 OCL Final Adopted
 specification](http://www.omg.org/cgi-bin/doc?ptc/2003-10-14). However,

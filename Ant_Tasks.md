@@ -228,7 +228,7 @@ Zoo](http://www.eclipse.org/gmt/am3/zoos/atlanticRasterZoo/)):
 
 The purpose of this task (implemented in class
 [ATLModelTransformationTask](http://dev.eclipse.org/viewcvs/indextech.cgi/org.eclipse.gmt/AM3/org.eclipse.gmt.am3.tools.ant/src_ant/org/eclipse/gmt/am3/tools/ant/tasks/ATLModelTransformationTask.java?view=markup))
-is to execute an [ATL](ATL "wikilink") transformation. The models used
+is to execute an [ATL](Home "wikilink") transformation. The models used
 by a transformation are referenced by their name as defined at with the
 [AM3_Ant_Tasks#am3.loadModel
 am3.loadModel](AM3_Ant_Tasks#am3.loadModel_am3.loadModel "wikilink")
