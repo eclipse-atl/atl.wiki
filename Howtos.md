@@ -10,9 +10,9 @@ The ATL development environment provides several base ways of launching
 transformations:
 
 -   by specifying a [launch
-    configuration](User_Guide_-_The_ATL_Tools#Setting_up_an_ATL_run_launch_configuration "wikilink"),
+    configuration](User_Guide_-_The_ATL_Tools#setting-up-an-atl-run-launch-configuration "wikilink"),
 -   by writing an ant script using the [ATL-specific ANT
-    tasks](User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
+    tasks](User_Guide_-_The_ATL_Tools#atl-ant-tasks "wikilink").
 
 ### ATL API & Services
 
@@ -20,13 +20,13 @@ However, notably for integration purposes in Eclipse solutions, it is
 necessary to launch transformations by mean of Java code.
 
 This is why ATL directly provides in addition a [dedicated API and core
-services](Developer_Guide#Core_API "wikilink") enabling to run ATL
+services](Developer_Guide#core-api "wikilink") enabling to run ATL
 transformations programmatically, including the loading (injection) and
 saving (extraction) of corresponding required metamodels and models.
 
 ## How do I generate text from models?
 
-There are several possibilies. We only detail some of them here.
+There are several possibilities. We only detail some of them here.
 
 ### Using ATL
 
@@ -44,7 +44,7 @@ These two ATL transformation/query can be found from
 [here](http://www.eclipse.org/atl/atlTransformations/#KM32DOT).
 
 Then, an ANT script makes use of the
-[atl.saveModel](User_Guide_-_The_ATL_Tools#Task_atl.saveModel "wikilink")
+[atl.saveModel](User_Guide_-_The_ATL_Tools#task-atlsavemodel "wikilink")
 task with an ATL extractor pointing to the DOT2Text.atl transformation.
 
 ### Using other tools
@@ -52,7 +52,7 @@ task with an ATL extractor pointing to the DOT2Text.atl transformation.
 The [Xtext](http://www.eclipse.org/Xtext/) framework in Eclipse Modeling
 is dedicated to this kind of tasks.
 
-[TCS](TCS "wikilink") (Textual Concrete Syntax) is also a tool enabling
+[TCS](https://wiki.eclipse.org/TCS) (Textual Concrete Syntax) is also a tool enabling
 the specification of textual syntaxes for metamodels.
 
 ## How do I declare/use external parameters in ATL transformations?
@@ -70,39 +70,50 @@ plugin with your ATL Eclipse install.
 
 The following code is a simple parameters XML file:
 
-    <parameters>
-        <param name="param1" value="valueX"/>
-        <param name="param2" value="valueY"/>
-    </parameters>
+```xml
+<parameters>
+    <param name="param1" value="valueX"/>
+    <param name="param2" value="valueY"/>
+</parameters>
+```
 
 In the transformation header, you add the *parameters* model and its
 [XML
 metamodel](https://dev.eclipse.org/svnroot/modeling/org.eclipse.mdt.modisco/incubation/trunk/am3/plugins/trunk/org.eclipse.m2m.atl.projectors.xml/model/):
 
-    module AMW2ATL;
-    create OUT : XXX from IN : YYY, parameters : XML;
+
+```
+module AMW2ATL;
+create OUT : XXX from IN : YYY, parameters : XML;
+```
 
 From *parameters* model, the following helper is used to get *value*
 attribute select in the *param* entities according to the given *name*:
 
-    helper def : getParameter(name : String) : String =
-        XML!Element.allInstancesFrom('parameters')->select(e |
-            e.name = 'param'
-        )->select(e |
-            e.getAttrVal('name') = name
-        )->first().getAttrVal('value');
+```
+helper def : getParameter(name : String) : String =
+    XML!Element.allInstancesFrom('parameters')->select(e |
+        e.name = 'param'
+    )->select(e |
+        e.getAttrVal('name') = name
+    )->first().getAttrVal('value');
+```
 
 To use the previous helper (due to the *getAttrVal* call), you need to
 use
 [XMLHelpers.asm](https://gforge.inria.fr/scm/viewvc.php/*checkout*/AtlanticRaster/build/XMLHelpers.asm?revision=6&root=atlantic-zoos)
 ATL Library and add in the transformation:
 
-    uses XMLHelpers;
+```
+uses XMLHelpers;
+```
 
 The following code is a simple example to show how to use the
 *getParameter* helper:
 
-    helper def : sourceValue  : String = thisModule.getParameter('source');
+```
+helper def : sourceValue  : String = thisModule.getParameter('source');
+```
 
 ## How can I handle arbitrary XML documents?
 
@@ -198,14 +209,18 @@ other UML model. You generally (i.e., when the profile is referenced
 with a valid relative path) do not have to specify the profile used with
 the model. So, in the header of the ATL module you just have:
 
-`module uml2something;`
-`create OUT : targetMetamodel from IN : UML;`
+```
+module uml2something;
+create OUT : targetMetamodel from IN : UML;
+```
 
 If atl seems to ignore your stereotypes, you can add your profile as
 source model. You obtain the following header:
 
-`module uml2something;`
-`create OUT : targetMetamodel from IN : UML, INPROFILE : profile;`
+```
+module uml2something;
+create OUT : targetMetamodel from IN : UML, INPROFILE : profile;
+```
 
 After that you can use operations like:
 
@@ -220,8 +235,10 @@ After that you can use operations like:
 
 A helper like:
 
-`helper context UML!Element def: hasStereotype(name : String) : Boolean =`
-`   not self.getAppliedStereotype(name).oclIsUndefined();`
+```
+helper context UML!Element def: hasStereotype(name : String) : Boolean =
+   not self.getAppliedStereotype(name).oclIsUndefined();
+```
 
 can also be useful to check if a stereotype is applied on the UML
 element before trying to retrieve it or to get a tagged value from it.
@@ -239,5 +256,3 @@ in the ATL VM.
 This is used in to redefine the dumpASM method of ASMEmitter. The
 process to register operations on OCL primitive types (e.g. Boolean,
 Integer, String) is similar.
-
-[Category:ATL](Category:ATL "wikilink")
