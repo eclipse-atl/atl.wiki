@@ -79,14 +79,14 @@ Troubleshooter](ATL_Language_Troubleshooter "wikilink").
 A number of pages can help you developing transformations in ATL:
 
 -   [An Introduction to ATL Concepts](Concepts "wikilink")
--   [ATL User Documentation](User_Guide "wikilink")
+-   [ATL User Documentation](User_Guide_-_Introduction "wikilink")
 -   [ATL Developer Documentation](Developer_Guide "wikilink")
 -   [ATL Most Frequently Asked Questions](Howtos "wikilink")
 -   [Tutorials on how to use ATL](Tutorials "wikilink")
 
 And here are some additional wiki pages:
 
--   [ATL syntax (full grammar)](M2M/ATL/Syntax "wikilink")
+-   [ATL syntax (full grammar)](Syntax "wikilink")
 -   [ATL Standard Library](ATL_Standard_Library "wikilink")
 -   [ATL 2006](ATL_2006 "wikilink") is the most recent version of the
     ATL compiler
