@@ -16,11 +16,14 @@ semicolon (`;`). The start symbol is `unit`.
 ```ebnf
 unit ::= module | library | query;
 
-module ::= 'module' IDENTIFIER ';' 'create' oclModel (',' oclModel)* ('refining' | 'from') oclModel (',' oclModel)* ';' libraryRef* moduleElement*;
+module ::= 'module' IDENTIFIER ';' 'create' oclModel (',' oclModel)*
+	('refining' | 'from') oclModel (',' oclModel)* ';' libraryRef*
+	moduleElement*;
 
 library ::= 'library' IDENTIFIER ';' libraryRef* helper*;
 
-query ::= 'query' IDENTIFIER '=' oclExpression ';' libraryRef* helper*;
+query ::= 'query' IDENTIFIER '=' oclExpression ';' libraryRef*
+	helper*;
 
 libraryRef ::= 'uses' IDENTIFIER ';';
 
@@ -34,7 +37,8 @@ oclContextDefinition ::= 'context' oclType;
 
 oclFeature ::= operation | attribute;
 
-operation ::= IDENTIFIER '(' (parameter (',' parameter)*)? ')' ':' oclType '=' oclExpression;
+operation ::= IDENTIFIER '(' (parameter (',' parameter)*)? ')' ':'
+	oclType '=' oclExpression;
 
 parameter ::= IDENTIFIER ':' oclType;
 
@@ -44,25 +48,36 @@ rule ::= calledRule | matchedRule;
 
 matchedRule ::= lazyMatchedRule | matchedRule_abstractContents;
 
-lazyMatchedRule ::= 'unique'? 'lazy' 'abstract'? 'refining'? 'rule' IDENTIFIER ('extends' IDENTIFIER)? '{' inPattern ('using' '{' ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
+lazyMatchedRule ::= 'unique'? 'lazy' 'abstract'? 'refining'? 'rule'
+	IDENTIFIER ('extends' IDENTIFIER)? '{' inPattern ('using' '{'
+	ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
 
-ruleVariableDeclaration ::= IDENTIFIER ':' oclType '=' oclExpression ';';
+ruleVariableDeclaration ::= IDENTIFIER ':' oclType '=' oclExpression
+	';';
 
-calledRule ::= 'entrypoint'? 'endpoint'? 'rule' IDENTIFIER '(' (parameter (',' parameter)*)? ')' '{' ('using' '{' ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
+calledRule ::= 'entrypoint'? 'endpoint'? 'rule' IDENTIFIER '('
+	(parameter (',' parameter)*)? ')' '{' ('using' '{'
+	ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
 
-inPattern ::= 'from' inPatternElement (',' inPatternElement)* ('(' oclExpression ')')?;
+inPattern ::= 'from' inPatternElement (',' inPatternElement)* ('('
+	oclExpression ')')?;
 
 inPatternElement ::= simpleInPatternElement;
 
-simpleInPatternElement ::= IDENTIFIER ':' oclType ('in' IDENTIFIER (',' IDENTIFIER)*)?;
+simpleInPatternElement ::= IDENTIFIER ':' oclType ('in' IDENTIFIER (','
+	IDENTIFIER)*)?;
 
 outPattern ::= 'to' outPatternElement (',' outPatternElement)*;
 
-outPatternElement ::= simpleOutPatternElement | forEachOutPatternElement;
+outPatternElement ::= simpleOutPatternElement |
+	forEachOutPatternElement;
 
-simpleOutPatternElement ::= IDENTIFIER ':' oclType ('in' IDENTIFIER)? ('mapsTo' IDENTIFIER)? ('(' (binding (',' binding)*)? ')')?;
+simpleOutPatternElement ::= IDENTIFIER ':' oclType ('in' IDENTIFIER)?
+	('mapsTo' IDENTIFIER)? ('(' (binding (',' binding)*)? ')')?;
 
-forEachOutPatternElement ::= IDENTIFIER ':' 'distinct' oclType 'foreach' '(' iterator 'in' oclExpression ')' ('mapsTo' IDENTIFIER)? ('(' (binding (',' binding)*)? ')')?;
+forEachOutPatternElement ::= IDENTIFIER ':' 'distinct' oclType 'foreach'
+	'(' iterator 'in' oclExpression ')' ('mapsTo' IDENTIFIER)? ('(' 
+	(binding (',' binding)*)? ')')?;
 
 binding ::= IDENTIFIER '<-' oclExpression;
 
@@ -74,7 +89,8 @@ bindingStat ::= oclExpression '<-' oclExpression ';';
 
 expressionStat ::= oclExpression ';';
 
-ifStat ::= 'if' '(' oclExpression ')' (statement | '{' statement* '}') ('else' (statement | '{' statement* '}'))?;
+ifStat ::= 'if' '(' oclExpression ')' (statement | '{' statement* '}')
+	('else' (statement | '{' statement* '}'))?;
 
 forStat ::= 'for' '(' iterator 'in' oclExpression ')' '{' statement* '}';
 
@@ -84,13 +100,17 @@ oclModelElement ::= IDENTIFIER '!' IDENTIFIER;
 
 oclExpression ::= priority_5 | letExp;
 
-iteratorExp ::= IDENTIFIER '(' iterator (',' iterator)* '|' oclExpression ')';
+iteratorExp ::= IDENTIFIER '(' iterator (',' iterator)* '|'
+	oclExpression ')';
 
-iterateExp ::= 'iterate' '(' iterator (',' iterator)* ';' variableDeclaration '|' oclExpression ')';
+iterateExp ::= 'iterate' '(' iterator (',' iterator)* ';'
+	variableDeclaration '|' oclExpression ')';
 
-collectionOperationCallExp ::= IDENTIFIER '(' (oclExpression (',' oclExpression)*)? ')';
+collectionOperationCallExp ::= IDENTIFIER '(' (oclExpression (','
+	oclExpression)*)? ')';
 
-operationCallExp ::= IDENTIFIER '(' (oclExpression (',' oclExpression)*)? ')';
+operationCallExp ::= IDENTIFIER '(' (oclExpression (','
+	oclExpression)*)? ')';
 
 navigationOrAttributeCallExp ::= IDENTIFIER;
 
@@ -110,7 +130,8 @@ realExp ::= FLOAT;
 
 stringExp ::= STRING;
 
-ifExp ::= 'if' oclExpression 'then' oclExpression 'else' oclExpression 'endif';
+ifExp ::= 'if' oclExpression 'then' oclExpression 'else' oclExpression
+	'endif';
 
 variableExp ::= IDENTIFIER;
 
@@ -128,10 +149,11 @@ bagExp ::= 'Bag' '{' (oclExpression (',' oclExpression)*)? '}';
 
 setExp ::= 'Set' '{' (oclExpression (',' oclExpression)*)? '}';
 
-orderedSetExp ::= 'OrderedSet' '{' (oclExpression (',' oclExpression)*)? '}';
+orderedSetExp ::= 'OrderedSet' '{' (oclExpression (','
+	oclExpression)*)? '}';
 
 sequenceExp ::= 'Sequence' '{' (oclExpression (',' oclExpression)*)?
-'}';
+	'}';
 
 mapExp ::= 'Map' '{' (mapElement (',' mapElement)*)? '}';
 
@@ -141,11 +163,13 @@ tupleExp ::= 'Tuple' '{' (tuplePart (',' tuplePart)*)? '}';
 
 tuplePart ::= IDENTIFIER (':' oclType)? '=' oclExpression;
 
-oclType ::= oclModelElement | oclAnyType | tupleType | mapType | primitive | collectionType | oclType_abstractContents;
+oclType ::= oclModelElement | oclAnyType | tupleType | mapType |
+	primitive | collectionType | oclType_abstractContents;
 
 oclAnyType ::= oclAnyType_abstractContents;
 
-tupleType ::= 'TupleType' '(' (tupleTypeAttribute (',' tupleTypeAttribute)*)? ')';
+tupleType ::= 'TupleType' '(' (tupleTypeAttribute (','
+	tupleTypeAttribute)*)? ')';
 
 tupleTypeAttribute ::= IDENTIFIER ':' oclType;
 
@@ -163,7 +187,8 @@ booleanType ::= 'Boolean';
 
 stringType ::= 'String';
 
-collectionType ::= bagType | setType | orderedSetType | sequenceType | collectionType_abstractContents;
+collectionType ::= bagType | setType | orderedSetType | sequenceType
+	| collectionType_abstractContents;
 
 bagType ::= 'Bag' '(' oclType ')';
 
@@ -173,19 +198,27 @@ orderedSetType ::= 'OrderedSet' '(' oclType ')';
 
 sequenceType ::= 'Sequence' '(' oclType ')';
 
-priority_0 ::= primary_oclExpression ('.' (operationCallExp | navigationOrAttributeCallExp) | '->' (iteratorExp | iterateExp | collectionOperationCallExp))*;
+priority_0 ::= primary_oclExpression ('.' (operationCallExp |
+	navigationOrAttributeCallExp) | '->' (iteratorExp |
+	iterateExp | collectionOperationCallExp))*;
 
 priority_1 ::= 'not' priority_0 | '-' priority_0 | priority_0;
 
-priority_2 ::= priority_1 ('*' priority_1 | '/' priority_1 | 'div' priority_1 | 'mod' priority_1)*;
+priority_2 ::= priority_1 ('*' priority_1 | '/' priority_1 | 'div'
+	priority_1 | 'mod' priority_1)*;
 
 priority_3 ::= priority_2 ('+' priority_2 | '-' priority_2)*;
 
-priority_4 ::= priority_3 ('=' priority_3 | '>' priority_3 | '<' priority_3 | '>=' priority_3 | '<=' priority_3 | '<>' priority_3)*;
+priority_4 ::= priority_3 ('=' priority_3 | '>' priority_3 | '<'
+	priority_3 | '>=' priority_3 | '<=' priority_3 | '<>'
+	priority_3)*;
 
-priority_5 ::= priority_4 ('and' priority_4 | 'or' priority_4 | 'xor' priority_4 | 'implies' priority_4)*;
+priority_5 ::= priority_4 ('and' priority_4 | 'or' priority_4 | 'xor'
+	priority_4 | 'implies' priority_4)*;
 
-matchedRule_abstractContents ::= 'nodefault'? 'abstract'? 'refining'? 'rule' IDENTIFIER ('extends' IDENTIFIER)? '{' inPattern ('using' '{' ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
+matchedRule_abstractContents ::= 'nodefault'? 'abstract'? 'refining'?
+	'rule' IDENTIFIER ('extends' IDENTIFIER)? '{' inPattern ('using'
+	'{' ruleVariableDeclaration* '}')? outPattern? actionBlock? '}';
 
 oclType_abstractContents ::= 'OclType';
 
@@ -193,5 +226,7 @@ oclAnyType_abstractContents ::= 'OclAny';
 
 collectionType_abstractContents ::= 'Collection' '(' oclType ')';
 
-primary_oclExpression ::= variableExp | oclUndefinedExp | primitiveExp | ifExp | superExp | enumLiteralExp | collectionExp | mapExp | tupleExp | oclType | '(' oclExpression ')';
+primary_oclExpression ::= variableExp | oclUndefinedExp | primitiveExp
+	| ifExp | superExp | enumLiteralExp | collectionExp | mapExp |
+	tupleExp | oclType | '(' oclExpression ')';
 ```
