@@ -1,6 +1,6 @@
 This section is dedicated to the description of the ATL language. As
-introduced in [Overview of the Atlas Transformation
-Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink"),
+introduced in [Overview of the ATL Transformation
+Language](User_Guide_-_Overview_of_the_ATL_Language "wikilink"),
 the language enables to define three kinds of ATL units: the ATL
 transformation modules, the ATL queries and the ATL libraries. According
 to their type, these different kinds of units may be composed of a
@@ -183,7 +183,7 @@ rule AtoAnnotedB {
 ```
 
 In this first rule, an object of type *A* is transformed into two
-objects: a *B* (the *b* variable) instance annoted with an *Annotation*
+objects: a *B* (the *b* variable) instance annotated with an *Annotation*
 instance (the *ann* variable).
 
 In the second rule, we want to refer to the newly created *B* elements
@@ -304,7 +304,7 @@ additional operations for the string data type:
 -   *split(regex : String)* splits the *self* string around matches of
     the regular expression *regex*. Specification of regular expression
     must follow the definition of [Java regular
-    expressions](http://java.sun.com/j2se/1.4.2/docs/api/java/util/regex/Pattern.html).
+    expressions](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
     Result is returned as a sequence of strings;
 -   *replaceAll(c1 : String, c2 : String)* returns a copy of *self* in
     which each occurrence of character *c1* is replaced with the
@@ -316,7 +316,7 @@ additional operations for the string data type:
     the given regular expression *regex* is replaced with the given
     *replacement*. Specification of regular expression must follow the
     definition of [Java regular
-    expressions](http://java.sun.com/j2se/1.4.2/docs/api/java/util/regex/Pattern.html).
+    expressions](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
 
 As a last point, ATL currently defines two additional functions that
 make it possible to write strings to outputs. These functions are useful
@@ -444,7 +444,7 @@ collection_type{elements}
 
 Please note that the brackets used in the type definition must here be
 replaced by curly brackets. Examples of collection type definitions and
-instantiations can be found [here](#Examples_2 "wikilink").
+instantiations can be found [here](#examples "wikilink").
 
 ### Operations on collections
 
@@ -658,7 +658,8 @@ defined by OCL can simply be achieved with ATL by calling the
 *flatten()* operation onto the result provided by the ATL *collect()*
 iterative expression, as follows:
 
-```source->collect(iterator | body)->flatten()
+```
+source->collect(iterator | body)->flatten()
 ```
 
 The ATL language introduces another constraint compared to the OCL
@@ -791,7 +792,7 @@ TupleType(var_name1 : var_type1, ..., var_nameN : var_typeN)
 Note that the order in which the different parts are declared is not
 significant. As an example, it is possible to consider the declaration
 of a tuple type associating an Author model element from the [MMAuthor
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink")
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#author-metamodel "wikilink")
 with a couple of strings encoding the title of a book and the name of
 the editor of this book:
 
@@ -819,7 +820,7 @@ As for the declaration of a tuple type, the instantiation of the
 different parts of a tuple variable may be performed in any order. The
 different parts of a tuple structure can be accessed using the same dot
 notation that is used for the invocation of operations or the access to
-[model element](#Model_element_data_type "wikilink") attributes. Thus,
+[model element](#model-element-data-type "wikilink") attributes. Thus,
 the expression
 
 ```
@@ -830,7 +831,7 @@ provides access to the *title* part of the tuple.
 
 Besides the set of common operations, the current ATL implementation
 defines an additional casting operation in the context of the tuple dada
-type: the *asMap()* operation returns a [map](#Map_data_type "wikilink")
+type: the *asMap()* operation returns a [map](#map-data-type "wikilink")
 variable in which the name of the tuple parts are associated with their
 respective values.
 
@@ -840,7 +841,7 @@ Provided as an additional facility in the ATL implementation, the map
 data type does not belong to the OCL specification. This data type
 enables to manage a structure in which each value is associated with a
 unique key that enables to access it (see the [Java Map
-interface](http://java.sun.com/j2se/1.4.2/docs/api/java/util/Map.html)
+interface](https://docs.oracle.com/javase/8/docs/api/java/util/Map.html)
 for further details).
 
 The declaration of a map type has to conform to the following syntax:
@@ -905,7 +906,7 @@ several metamodel at once.
 A model element has a number of features that can be either attributes
 or references. Both are accessed through the dot notation
 *self.feature*. Thus, in the context of the [MMAuthor
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#author-metamodel "wikilink"),
 the expression *anAuthor.name* enables to access to the attribute *name*
 of the instance *anAuthor* of the Author class.
 
@@ -969,7 +970,7 @@ package P3 {
 }
 ```
 
-Using MM!C1 is incorrect because it cannot reliably me mapped to a
+Using `MM!C1` is incorrect because it cannot reliably me mapped to a
 specific class. If you try to do this, a warning will be reported in the
 ATL console. In this case, it is mandatory to write:
 
@@ -1090,7 +1091,7 @@ else
 
 Note that the different parts of an "if" expression can, in turn,
 include another composed OCL expression, including operation
-invocations, ["let"](#Let_expression "wikilink") expressions or nested
+invocations, ["let"](#let-expression "wikilink") expressions or nested
 "if" expressions. As an example, it is possible to consider the
 following example:
 
@@ -1132,7 +1133,7 @@ simple example:
 let a : Integer = 1 in a + 1
 ```
 
-Several "let" expressions can be enchained in order to declare several
+Several "let" expressions can be nested in order to declare several
 variables, as in the following example:
 
 ```
@@ -1153,7 +1154,7 @@ single expression. In such a case, the lastly declared variable will
 hide the other variables having the same name.
 
 The "let" expressions also prove to be very useful at the
-[debugging](User_Guide_-_The_ATL_Tools#Debugging_ATL "wikilink")
+[debugging](User_Guide_-_The_ATL_Tools#debugging-atl "wikilink")
 stage. Indeed, the ATL development tools integrate debugging facilities
 that enable, among other things, to consult the value of the declared
 variables during the execution of an ATL program. In many cases, it
@@ -1187,7 +1188,7 @@ let firstElt : Real = aSequence->first() in firstElt.square()
 
 Besides the "if" and "let" structural expressions, the OCL language
 enables to define different kinds of expressions whose syntax has been
-introduced in the [Data Types](#Data_types "wikilink") section. These
+introduced in the [Data Types](#data-types "wikilink") section. These
 expressions include:
 
 -   the constant expressions, which correspond to a constant value of
@@ -1301,7 +1302,7 @@ defined in the context of a given data type. However, compared to an
 attribute helper, which is commonly referred to as an attribute, a
 functional helper, referred to as a helper, can accept parameters. This
 difference implies some differences in the [execution
-semantics](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink")
+semantics](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#module-execution-semantics "wikilink")
 of both helper kinds.
 
 ## Helpers
@@ -1362,7 +1363,7 @@ variable. This variable is then compared to the reference *value*.
 Note that several helpers may have the same name in a single
 transformation. However, helpers with a same name must have distinct
 signatures to be distinguishable by the ATL engine (see
-[Limitations](#Limitations "wikilink")).
+[Limitations](#limitations "wikilink")).
 
 ### Calling super helpers
 
@@ -1403,7 +1404,7 @@ As for a helper, the context definition can be omitted in the
 declaration of an attribute. In this case, the attribute will be
 associated with the ATL module context. The following attribute, which
 is related to the [MMPerson
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#person-metamodel "wikilink"),
 can be considered as an example:
 
 ```
@@ -1543,7 +1544,7 @@ target <- exp;
 As specified, the *target* of the assignment is either a module
 attribute or an output model element feature. The assigned expression
 (exp) can be of any of the supported [ATL
-expressions](#OCL_Declarative_Expressions "wikilink").
+expressions](#ocl-declarative-expressions "wikilink").
 
 Consider, as a first example, the following attribute definition which
 defines an integer counter in the context of the ATL module:
@@ -1578,15 +1579,15 @@ aPerson.father <- anotherPerson;
 
 In the same way, it is also possible to assign to a reference a model
 element that is generated by a different *matched rule*. As described
-[here](#Simple_target_pattern_element "wikilink"), in such a case, the
+[here](#simple-target-pattern-element "wikilink"), in such a case, the
 assigned element is the corresponding source element. If this last does
 not correspond to a rule default target pattern element, it is required
 to use the operation
-[resolveTemp()](#The_ATL_Module_data_type "wikilink"). Note however that
+[resolveTemp()](#the-atl-module-data-type "wikilink"). Note however that
 the operation resolveTemp shall be called only once the matching phase
 of the transformation has completed. This means that resolveTemp cannot
 be invoked neither from the entrypoint [called
-rule](#Called_Rules "wikilink"), nor from another called rule invoked
+rule](#called-rules "wikilink"), nor from another called rule invoked
 from this entrypoint.
 
 ### The if statement
@@ -1645,7 +1646,7 @@ else {
 }
 ```
 
-Note that the curved brackets delimitating both the "then" and the
+Note that the curved brackets delimiting both the "then" and the
 "else" sections may be omitted when the corresponding sections contain a
 single statement, as in the following example:
 
@@ -1673,7 +1674,7 @@ each of these elements, the sequence of *statements* contained by the
 "for" statement will be executed.
 
 The following example, also related to the [MMPerson
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink")
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#person-metamodel "wikilink")
 illustrates the use of the "for" imperative statement:
 
 ```
@@ -1832,7 +1833,7 @@ using {
 The *to* section corresponds to the target pattern of the rule. It
 contains a number of target pattern elements. This section is mandatory
 and must contain at least one target pattern element. When several
-target pattern elements are specified, they must be separated by comas
+target pattern elements are specified, they must be separated by commas
 (","). Note that the first target pattern element corresponds to the
 default pattern element of the rule. This means that the target model
 element associated with this rule's default target pattern can be viewed
@@ -1865,7 +1866,7 @@ these default values.
 
 As an example, it is possible to consider the following ATL rule, which
 is defined in the context of the Biblio metamodel defined on the [Biblio
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"):
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#biblio-metamodel "wikilink"):
 
 ```
 rule Journal2Book {
@@ -1970,7 +1971,7 @@ matched by rule *Case2_R2* when generating the target model element
 It may also happen that a developer wants to initialize a reference with
 a non-default target pattern element of a remote rule. This last case
 requires the use of the
-[resolveTemp()](#The_ATL_Module_data_type "wikilink") operation defined
+[resolveTemp()](#the-atl-module-data-type "wikilink") operation defined
 in the context of the ATL module. This operation makes it possible to
 access the target model elements that are associated with the
 non-default target pattern elements of a remote rule. It accepts two
@@ -2198,7 +2199,7 @@ or to modify some already initialized features.
 The imperative block provides a convenient way to simply assign a unique
 id to each of the generated model elements. The following example,
 related to the [Biblio
-metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#biblio-metamodel "wikilink"),
 illustrates this point:
 
 ```
@@ -2330,14 +2331,14 @@ rule. Compared to the other called rules, the entrypoint called rule
 does not need to be explicitly called: it is implicitly invoked at the
 beginning of the transformation execution, once the [module
 initialization
-phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
+phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#default-mode-execution-semantics "wikilink")
 has completed. In a similar way, an ATL transformation can include one
 endpoint called rule. The endpoint called rule also does not need to be
 explicitly called, being implicitly invoked as the last rule of the
 transformation execution.
 
 A called rule can accept parameters. They have to be specified in the
-same way they are for [helpers](#Helpers_2 "wikilink"). It is composed
+same way they are for [helpers](#helpers "wikilink"). It is composed
 of three optional sections: the *using*, the *to* and the *do* sections.
 Compared to a matched rule, a called rule has no *from* section, and its
 *to* section is optional. Note however that the semantics of the
@@ -2698,7 +2699,7 @@ refining features (like cloning) are in the future plans.
 
 Note that the [ATL/EMFTVM](EMFTVM "wikilink") research VM also
 supports refining mode through [in-place
-transformation](EMFTVM#In-place_transformation "wikilink"), but
+transformation](EMFTVM#in-place-transformation "wikilink"), but
 without any language restrictions, and with support for implicit element
 deletion.
 
@@ -2806,7 +2807,7 @@ When using the ATL Integrated Development Environment (IDE), developers
 may be interesting in writing the result of an executed query into a
 file. This could be easily achieved by producing a string value (other
 primitive data types will have to be cast into strings) on which the
-operation [*writeTo()*](#String_data_type_operations "wikilink") can be
+operation [*writeTo()*](#string-data-type-operations "wikilink") can be
 called. As an example, it is possible to consider the following query:
 
 ```
@@ -2900,8 +2901,8 @@ element is an instance of the metamodel element passed as parameter.
 
 -   [Introduction](User_Guide_-_Introduction "wikilink")
 -   [Installation](User_Guide_-_Installation "wikilink")
--   [Overview of the Atlas Transformation
-    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+-   [Overview of the ATL Transformation
+    Language](User_Guide_-_Overview_of_the_ATL_Language "wikilink")
 -   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
 -   [Building ATL Files With ANT And
     Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
