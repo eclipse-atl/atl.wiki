@@ -29,7 +29,7 @@ composed of seven different views: the Navigator, the Editors, the
 Outline, the Console, the Error Log, the Properties and the Problems
 views. Here is a screenshot of an ATL project under the ATL perspective.
 
-![Image:ATL_perspective.png](ATL_perspective.png "Image:ATL_perspective.png")
+[[images/ATL_perspective.png|Image:ATL_perspective.png]]
 
 In its default configuration, the ATL perspective displays the Navigator
 view on the left side of the window. The Editors view is situated in the
@@ -181,7 +181,7 @@ structured into seven distinct views: the Debug, the Variables, the
 Breakpoints, the Editors, the Outline, the Console and the Tasks views.
 Here is a screenshot of the ATL Debug perspective.
 
-![Image:ATL_Debug_perspective.png](ATL_Debug_perspective.png "Image:ATL_Debug_perspective.png")
+[[images/ATL_Debug_perspective.png|Image:ATL_Debug_perspective.png]]
 
 In its default configuration, the ATL Debug perspective displays the
 Debug view on the top left side of the window. The Variables and the
@@ -327,7 +327,7 @@ The ATL File Wizard is launch, from the Navigator view, by selecting the
 also available from the File menu of the Eclipse menu bar. This command
 triggers the apparition the ATL File Wizard window:
 
-![Image:ATL_new_file2.PNG](ATL_new_file2.PNG "Image:ATL_new_file2.PNG")
+[[images/ATL_new_file2.PNG|Image:ATL_new_file2.PNG]]
 
 The ATL File Wizard makes it possible to specify the name of the module
 to be created, the type of the ATL unit that will be contained by the
@@ -384,7 +384,7 @@ The ATL configuration tab allow to specify the paths and URIs of the
 launch configuration. Fields are precomputed from the specified ATL
 module, but new ones can be added using the "Modify" section.
 
-![Image:ATL_launch1.PNG](ATL_launch1.PNG "Image:ATL_launch1.PNG")
+[[images/ATL_launch1.PNG|Image:ATL_launch1.PNG]]
 
 ### The Advanced tab
 
@@ -396,7 +396,7 @@ The Advanced tab allow to configure:
 -   the launcher parameters. This part is computed for each launcher, as
     they don't provide same options
 
-![Image:ATL_launch2.PNG](ATL_launch2.PNG "Image:ATL_launch2.PNG")
+[[images/ATL_launch2.PNG|Image:ATL_launch2.PNG]]
 
 ### The Common tab
 
@@ -406,7 +406,7 @@ four blocks: *Save as*, *Display in favorites menu*, *Console Encoding*,
 and *Standard Input and Output*. Here is a screenshot of the Common tab
 of the run ATL launch configuration wizard.
 
-![Image:ATL_launch3.PNG](ATL_launch3.PNG "Image:ATL_launch3.PNG")
+[[images/ATL_launch3.PNG|Image:ATL_launch3.PNG]]
 
 -   The *Save as* section enables to specify whether the launch
     configuration data have to be saved as a local or a shared file. As
@@ -470,7 +470,7 @@ module are reused and overridden where necessary by the UML2Profiles
 [2](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-transformations/UML2Profiles.atl?view=markup)
 module.
 
-![Image:ATL_Superimposition-example.png](ATL_Superimposition-example.png "Image:ATL_Superimposition-example.png")
+[[images/ATL_Superimposition-example.png|Image:ATL_Superimposition-example.png]]
 
 The UML2Copy transformation module includes a transformation rule for
 every meta-class instance it must copy. This amounts to approximately
@@ -851,7 +851,7 @@ Once you have defined your Ant file, right click on the file:
 
 -   Select "Run in the same JRE as the workspace"
 
-![Image:AM3AntTasks_JreTab.jpg](AM3AntTasks_JreTab.jpg "Image:AM3AntTasks_JreTab.jpg")
+[[images/AM3AntTasks_JreTab.jpg|Image:AM3AntTasks_JreTab.jpg]]
 
 # ATL Plugins
 
@@ -859,7 +859,7 @@ The ATL plugin wizard helps achieving an ATL programmatic launch. This
 utility first will ask for transformation parameters (metamodels,
 libraries paths, transformation modules paths):
 
-![Image:ATL_plugin_wizard.png](ATL_plugin_wizard.png "Image:ATL_plugin_wizard.png")
+[[images/ATL_plugin_wizard.png|Image:ATL_plugin_wizard.png]]
 
 Then a new plug-in will be generated, embedding:
 
@@ -868,14 +868,14 @@ Then a new plug-in will be generated, embedding:
 -   a Java class which allow to programmatically launch the ATL
     transformation
 
-![Image:ATL_plugin_wizard_result.png](ATL_plugin_wizard_result.png "Image:ATL_plugin_wizard_result.png")
+[[images/ATL_plugin_wizard_result.png|Image:ATL_plugin_wizard_result.png]]
 
 Finally you will be able to launch the transformation using the
 generated main, or integrating the launcher class into an existing
 application. To use the transformation as a standalone app, you can use
 Eclipse Java export options:
 
-![Image:ATL_plugin_wizard_result_export.png](ATL_plugin_wizard_result_export.png "Image:ATL_plugin_wizard_result_export.png")
+[[images/ATL_plugin_wizard_result_export.png|Image:ATL_plugin_wizard_result_export.png]]
 
 This will product a .jar containing all the required ATL, Eclipse and
 EMF libraries.
@@ -1026,7 +1026,7 @@ operations. While debugging a transformation, the debugging actions can
 also be reach from the Run menu of Eclipse menu bar and from the
 contextual menu of either the current thread or its content:
 
-![Image:ATL_debug_actions.png](ATL_debug_actions.png "Image:ATL_debug_actions.png")
+[[images/ATL_debug_actions.png|Image:ATL_debug_actions.png]]
 
 -   The *Resume* action triggers the execution of the debugged
     transformation up to the following breakpoint. A program containing
@@ -1106,7 +1106,7 @@ visible variables changes to the rule local variables declared in the
 rule using section, the source and target pattern element variables and
 the variables/iterators declared within the executed expressions.
 
-![Image:ATL_navigate_debug_variables.png](ATL_navigate_debug_variables.png "Image:ATL_navigate_debug_variables.png")
+[[images/ATL_navigate_debug_variables.png|Image:ATL_navigate_debug_variables.png]]
 
 In this example, a breakpoint has been set on the first binding of the
 target pattern element of rule Author (visible on left column of the

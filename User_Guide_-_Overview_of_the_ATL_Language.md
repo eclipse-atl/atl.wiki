@@ -32,15 +32,15 @@ this guide to demonstrate ATL syntax and use.
 
 ## Author metamodel
 
-![Image:Author_metamodel.png](Author_metamodel.png "Image:Author_metamodel.png")
+[[images/Author_metamodel.png|Image:Author_metamodel.png]]
 
 ## Person metamodel
 
-![Image:Person_metamodel.png](Person_metamodel.png "Image:Person_metamodel.png")
+[[images/Person_metamodel.png|Image:Person_metamodel.png]]
 
 ## Biblio metamodel
 
-![Image:Biblio_metamodel.png](Biblio_metamodel.png "Image:Biblio_metamodel.png")
+[[images/Biblio_metamodel.png|Image:Biblio_metamodel.png]]
 
 # ATL module
 

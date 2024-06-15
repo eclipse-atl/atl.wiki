@@ -53,7 +53,7 @@ the ATL engine. Finally, the ATL module data type, which is specific to
 the ATL language, is associated with the running ATL units (either
 modules or queries).
 
-![Image:OCL_Primitive_Types.png](OCL_Primitive_Types.png "Image:OCL_Primitive_Types.png")
+[[images/OCL_Primitive_Types.png|Image:OCL_Primitive_Types.png]]
 
 Before going further in the description of these data types, it must be
 noted that each OCL expression, including the operations associated with
@@ -2678,7 +2678,7 @@ definition, in the input metamodel, of an inheritance link in which the
 parent entity is not abstract. Here is a simple example of this kind of
 situation:
 
-![Image:Simple_inheritance.png](Simple_inheritance.png "Image:Simple_inheritance.png")
+[[images/Simple_inheritance.png|Image:Simple_inheritance.png]]
 
 The multiple matching problem appears here when trying to respectively
 match A and B elements by means of two distinct rules (*ruleA* and

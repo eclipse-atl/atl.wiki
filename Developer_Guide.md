@@ -137,7 +137,7 @@ The ATL architecture consists on:
 The following schema describes ATL components and their role during the
 execution of a transformation.
 
-![Image:ATL_compilation_process.JPG](ATL_compilation_process.JPG "Image:ATL_compilation_process.JPG")
+[[images/ATL_compilation_process.JPG|Image:ATL_compilation_process.JPG]]
 
 ATL VM is intercalated between the ATL compiler and the used frameworks
 (EMF, MDR), allowing modularity. Consequently, changes on ATL Language
@@ -148,7 +148,7 @@ only involve ATL compiler.
 This schema describes the ATL Core API and how it interacts with tools
 like LaunchConfigurations, Ant tasks.
 
-![Image:ATL_Core_Architecture.png](ATL_Core_Architecture.png "Image:ATL_Core_Architecture.png")
+[[images/ATL_Core_Architecture.png|Image:ATL_Core_Architecture.png]]
 
 -   An
     [IModel](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IModel.java)
@@ -268,7 +268,7 @@ levels in the ATL architecture :
 
 The following schema shows the ATL VM working:
 
-![Image:ATL_ASMInterpreter.JPG](ATL_ASMInterpreter.JPG "Image:ATL_ASMInterpreter.JPG")
+[[images/ATL_ASMInterpreter.JPG|Image:ATL_ASMInterpreter.JPG]]
 
 During ATL VM initialization, every operations are registered into a
 Map. The ExecEnv Class contains the virtual execution environment. It
@@ -414,7 +414,7 @@ A [complete ACG documentation](ACG "wikilink") is available.
 
 The following schema places ACG in the AMMA platform.
 
-![Image:AMMA_bootstrap.JPG](AMMA_bootstrap.JPG "Image:AMMA_bootstrap.JPG")
+[[images/AMMA_bootstrap.JPG|Image:AMMA_bootstrap.JPG]]
 
 # ATL Bugzilla
 

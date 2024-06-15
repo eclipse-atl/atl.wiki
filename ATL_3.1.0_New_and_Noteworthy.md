@@ -9,7 +9,7 @@ The ATL Toolkit is now compatible with Eclipse Helios (Eclipse 3.6, EMF
     yellow popup displays informations about the element type if
     available.
 
-![Image:ATL_hover.png](ATL_hover.png "Image:ATL_hover.png")
+[[images/ATL_hover.png|Image:ATL_hover.png]]
 
 -   **Open declaration** (both available with F3 and Ctrl-click): this
     feature eases the navigation inside of an ATL file, by opening the
@@ -17,17 +17,17 @@ The ATL Toolkit is now compatible with Eclipse Helios (Eclipse 3.6, EMF
     ModelElement the action opens the metamodel (.ecore file) and
     highlights the selected element.
 
-![Image:ATL_open_declaration.png](ATL_open_declaration.png "Image:ATL_open_declaration.png")
+[[images/ATL_open_declaration.png|Image:ATL_open_declaration.png]]
 
 -   **Content assist**: now content assist is more powerful and works
     inside of complex OCL expressions
 
-![Image:ATL_advanced_content_assist2.png](ATL_advanced_content_assist2.png "Image:ATL_advanced_content_assist2.png")
+[[images/ATL_advanced_content_assist2.png|Image:ATL_advanced_content_assist2.png]]
 
 -   **Occurences highlighting**: when selecting an element, all
     references to the same one are highlighted.
 
-![Image:ATL_show_references.png](ATL_show_references.png "Image:ATL_show_references.png")
+[[images/ATL_show_references.png|Image:ATL_show_references.png]]
 
 ## ATL Language
 
@@ -72,7 +72,7 @@ transformation is very helpful to find the performance issues inside of
 a transformation, by displaying various informations about the execution
 in the dedicated views.
 
-![Image:ATL_profiler.png](ATL_profiler.png "Image:ATL_profiler.png")
+[[images/ATL_profiler.png|Image:ATL_profiler.png]]
 
 ## ATL Plugins
 
@@ -80,7 +80,7 @@ The ATL plugin wizard is a new feature which helps achieving an ATL
 programmatic launch. This utility first will ask for transformation
 parameters (metamodels, libraries paths, transformation modules paths):
 
-![Image:ATL_plugin_wizard.png](ATL_plugin_wizard.png "Image:ATL_plugin_wizard.png")
+[[images/ATL_plugin_wizard.png|Image:ATL_plugin_wizard.png]]
 
 Then a new plug-in will be generated, embedding:
 
@@ -89,14 +89,14 @@ Then a new plug-in will be generated, embedding:
 -   a Java class which allow to programmatically launch the ATL
     transformation
 
-![Image:ATL_plugin_wizard_result.png](ATL_plugin_wizard_result.png "Image:ATL_plugin_wizard_result.png")
+[[images/ATL_plugin_wizard_result.png|Image:ATL_plugin_wizard_result.png]]
 
 Finally you will be able to launch the transformation using the
 generated main, or integrating the launcher class into an existing
 application. To use the transformation as a standalone app, you can use
 Eclipse Java export options:
 
-![Image:ATL_plugin_wizard_result_export.png](ATL_plugin_wizard_result_export.png "Image:ATL_plugin_wizard_result_export.png")
+[[images/ATL_plugin_wizard_result_export.png|Image:ATL_plugin_wizard_result_export.png]]
 
 This will product a .jar containing all the required ATL, Eclipse and
 EMF libraries.

@@ -13,7 +13,7 @@ configuration](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.ecli
 
 And here is the way to apply the ATL configuration, in the eclipse
 preferences :
-![Image:ATL_format_config.PNG](ATL_format_config.PNG "Image:ATL_format_config.PNG")
+[[images/ATL_format_config.PNG|Image:ATL_format_config.PNG]]
 
 ## Code templates
 
@@ -24,7 +24,7 @@ configuration](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.ecli
 
 And here is the way to apply the ATL configuration, in the eclipse
 preferences :
-![Image:ATL_template_config.PNG](ATL_template_config.PNG "Image:ATL_template_config.PNG")
+[[images/ATL_template_config.PNG|Image:ATL_template_config.PNG]]
 
 ## Checkstyle
 

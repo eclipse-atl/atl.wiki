@@ -883,8 +883,8 @@ one more reference, which is not shown in the diagram: "object : EObject
 \[0..1\]". This is the reference to the external model element that is
 being traced.
 
-![Structure of the EMFTVM trace
-metamodel](ATL_EMFTVM_Trace.png "Structure of the EMFTVM trace metamodel")
+[[images/ATL_EMFTVM_Trace.png|Structure of the EMFTVM trace
+metamodel]]
 *Fig. 6: Structure of the EMFTVM trace metamodel*
 
 At runtime, the EMFTVM execution environment provides a "traces" field,

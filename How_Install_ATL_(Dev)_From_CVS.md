@@ -22,7 +22,7 @@ You should go to CVS Repository view (Window -\> Open Perspective). Then
 you should add a new repository location. The required parameters are
 the followings:
 
-![Image:ATL_CVSRepositoryLocation.PNG](ATL_CVSRepositoryLocation.PNG "Image:ATL_CVSRepositoryLocation.PNG")
+[[images/ATL_CVSRepositoryLocation.PNG|Image:ATL_CVSRepositoryLocation.PNG]]
 
 You do not need a password.
 
@@ -36,7 +36,7 @@ After that, you can follow the path shown on the next screenshot, select
 the corresponding projects and check them out (this action is available
 in the context menu).
 
-![Image:ATLDev_CVSCheckout.PNG](ATLDev_CVSCheckout.PNG "Image:ATLDev_CVSCheckout.PNG")
+[[images/ATLDev_CVSCheckout.PNG|Image:ATLDev_CVSCheckout.PNG]]
 
 You also need to install ANTLR which is managed, within Eclipse, by the
 [Orbit](http://www.eclipse.org/orbit/) project. To checkout this plugin,
@@ -86,7 +86,7 @@ ADT is ready to be tested. There are two ways to use it:
 In the screen Export Plug-ins and Fragments, check if all the projects
 are selected and choose the output folder.
 
-![Image:ATL_PluginsExport.PNG](ATL_PluginsExport.PNG "Image:ATL_PluginsExport.PNG")
+[[images/ATL_PluginsExport.PNG|Image:ATL_PluginsExport.PNG]]
 
 Now you need to close Eclipse. Enter the "eclipse" directory (which
 contains plug-ins and features directories) then copy the created Jar

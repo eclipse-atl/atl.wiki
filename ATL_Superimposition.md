@@ -14,7 +14,7 @@ module are reused and overridden where necessary by the UML2Profiles
 [2](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-transformations/UML2Profiles.atl?view=markup)
 module.
 
-![Image:ATL_Superimposition-example.png](ATL_Superimposition-example.png "Image:ATL_Superimposition-example.png")
+[[images/ATL_Superimposition-example.png|Image:ATL_Superimposition-example.png]]
 
 The UML2Copy transformation module includes a transformation rule for
 every meta-class instance it must copy. This amounts to approximately
@@ -49,10 +49,10 @@ at
 See also the [ATL FAQ entry on
 Superimposition](ATL_FAQ#What.27s_this_ATL_feature_called_.22superimposition.22.3F "wikilink").
 
-![475 px](ATL_Run_UML2Profiles-common.png "475 px")
+[[images/ATL_Run_UML2Profiles-common.png|475 px]]
 
-![475 px](ATL_Run_UML2Profiles-models.png "475 px")
+[[images/ATL_Run_UML2Profiles-models.png|475 px]]
 
-![475 px](ATL_Run_UML2Profiles-advanced.png "475 px")
+[[images/ATL_Run_UML2Profiles-advanced.png|475 px]]
 
 [Category:ATL](Category:ATL "wikilink")

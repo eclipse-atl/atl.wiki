@@ -727,12 +727,4 @@ project](TCS/Language_Project "wikilink"), which contains:
 
 This section lists some ACG specifications:
 
--
-
--
-
 -   [QVTR](http://git.eclipse.org/c/mmt/org.eclipse.qvtd.git/tree/plugins/org.eclipse.qvt.declarative.relations.atlvm/resources/QVTR.acg?id=c348d55258bc7598d61dec0c00a46545baabb876)
-
-[Category:AMMA](Category:AMMA "wikilink")
-[Category:MMT](Category:MMT "wikilink")
-[Category:ATL](Category:ATL "wikilink")

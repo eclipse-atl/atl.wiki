@@ -13,8 +13,6 @@ Additional tasks are available from
 Using ant-contrib requires [installing
 it](http://ant-contrib.sourceforge.net/ant-contrib/manual/#install).
 
-__TOC__
-
 ## About Ant
 
 Ant is a software tool for automating software build processes. It is
@@ -462,7 +460,4 @@ Once you have defined your Ant file, right click on the file:
 
 -   Select "Run in the same JRE as the workspace"
 
-![Image:AM3AntTasks_JreTab.jpg](AM3AntTasks_JreTab.jpg "Image:AM3AntTasks_JreTab.jpg")
-
-[Category:ATL](Category:ATL "wikilink")
-[Category:AM3](Category:AM3 "wikilink")
+[[images/AM3AntTasks_JreTab.jpg|Image:AM3AntTasks_JreTab.jpg]]

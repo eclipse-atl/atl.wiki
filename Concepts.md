@@ -47,15 +47,15 @@ metamodel.
 
 #### Figure 1. Conformance relation
 
-![Image:Petri_Net_Conformance.png](Petri_Net_Conformance.png "Image:Petri_Net_Conformance.png")
+[[images/Petri_Net_Conformance.png|Image:Petri_Net_Conformance.png]]
 
 #### Figure 2. Meta relations
 
-![Image:Petri_Net_Meta.png](Petri_Net_Meta.png "Image:Petri_Net_Meta.png")
+[[images/Petri_Net_Meta.png|Image:Petri_Net_Meta.png]]
 
 #### Figure 3. Model Driven Engineering
 
-![Image:MD_Architecture.png](MD_Architecture.png "Image:MD_Architecture.png")
+[[images/MD_Architecture.png|Image:MD_Architecture.png]]
 
 As every model, the described Petri net model is composed of a number of
 distinct model elements. In the context of a Petri net, these model
@@ -110,7 +110,7 @@ defines the model transformation semantics. As other metamodels, the
 transformation metamodel has, in turn, to conform to the considered
 metametamodel.
 
-![Image:Model_Transformation.png](Model_Transformation.png "Image:Model_Transformation.png")
+[[images/Model_Transformation.png|Image:Model_Transformation.png]]
 
 This schema summarizes the full model transformation process. A model
 Ma, conforming to a metamodel MMa, is here transformed into a model Mb
@@ -123,7 +123,7 @@ specify how one (or more) target model can be produced from a set of
 source models. In other word, ATL introduces a set of concepts that make
 it possible to describe model transformations.
 
-![Image:ATL_Transformation_sample.png](ATL_Transformation_sample.png "Image:ATL_Transformation_sample.png")
+[[images/ATL_Transformation_sample.png|Image:ATL_Transformation_sample.png]]
 
 This schema provides an overview of the ATL transformation
 (Author2Person) that enables to generate a Person model, conforming to

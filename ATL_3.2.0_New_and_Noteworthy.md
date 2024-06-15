@@ -9,15 +9,15 @@ The ATL editor has been improved with a code formatter which enables the
 Ctrl+Shift+F on ATL transformation files. For instance, the following
 excerpt:
 
-![Image:ATL_unformatted_helper.png](ATL_unformatted_helper.png "Image:ATL_unformatted_helper.png")
+[[images/ATL_unformatted_helper.png|Image:ATL_unformatted_helper.png]]
 
 Is formatted to give the following result:
 
-![Image:ATL_formatted_helper.png](ATL_formatted_helper.png "Image:ATL_formatted_helper.png")
+[[images/ATL_formatted_helper.png|Image:ATL_formatted_helper.png]]
 
 The formatter constants are parametrizable via a preference page.
 
-![Image:ATL_formatter_settings.png](ATL_formatter_settings.png "Image:ATL_formatter_settings.png")
+[[images/ATL_formatter_settings.png|Image:ATL_formatter_settings.png]]
 
 # New Refining mode
 

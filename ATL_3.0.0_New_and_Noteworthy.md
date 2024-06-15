@@ -13,21 +13,21 @@ content assist inside the editor) and generate the corresponding launch
 configuration. Then, to launch the transformation, you just have to
 specify model (input, output) paths in the launch configuration window.
 
-![Image:ATL_file_wizard.png](ATL_file_wizard.png "Image:ATL_file_wizard.png")
+[[images/ATL_file_wizard.png|Image:ATL_file_wizard.png]]
 
 ### Code Folding
 
 ATL editor now allows code folding, which can be useful when developing
 large ATL files.
 
-![Image:ATL_code_folding.png](ATL_code_folding.png "Image:ATL_code_folding.png")
+[[images/ATL_code_folding.png|Image:ATL_code_folding.png]]
 
 ### Clickable Execution Traces
 
 ATL3.0.0 provides console hyperlinks which allow to follow errors just
 by clicking, as you can see below.
 
-![Image:ATL_execution_trace.png](ATL_execution_trace.png "Image:ATL_execution_trace.png")
+[[images/ATL_execution_trace.png|Image:ATL_execution_trace.png]]
 
 ### Launch Shortcuts
 
@@ -43,7 +43,7 @@ Ctrl + F11, this will:
     current file: this will open a dialog which allow to choose which
     configuration you want to launch
 
-![Image:ATL_launch_shortcut.png](ATL_launch_shortcut.png "Image:ATL_launch_shortcut.png")
+[[images/ATL_launch_shortcut.png|Image:ATL_launch_shortcut.png]]
 
 -   if there is no launch configuration based on the current file: this
     will initialize a new configuration based on the current ATL file
@@ -54,7 +54,7 @@ Ctrl + F11, this will:
 ATL provides, under the ATL perspective, the "Register Metamodel" action
 on .ecore files.
 
-![Image:ATL_register_metamodel.png](ATL_register_metamodel.png "Image:ATL_register_metamodel.png")
+[[images/ATL_register_metamodel.png|Image:ATL_register_metamodel.png]]
 
 This action reads the .ecore file and registers it into the EMF
 Registry. This is useful in the case you only have an ecore file as

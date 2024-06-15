@@ -42,7 +42,7 @@ ATL installation.
 
 -   Added shortcut to comment/uncomment in the ATL Editor
 
-![](ATLEditor_shortcut.PNG "ATLEditor_shortcut.PNG")
+[[images/ATLEditor_shortcut.PNG|]]
 
 -   Added option to disable attribute helper cache
 -   New execution options are available:
@@ -56,10 +56,10 @@ ATL installation.
     Barbero). When the ATL file is selected, the launch configuration is
     pre-filled in. This avoids errors with ATL header section.
 
-![ATL Launch Configuration - Main
-tab](ATLIDE_LaunchConfig1.PNG "ATL Launch Configuration - Main tab")
-![ATL Launch Configuration - Advanced
-tab](ATLIDE_LaunchConfig2.PNG "ATL Launch Configuration - Advanced tab")
+[[images/ATLIDE_LaunchConfig1.PNG|ATL Launch Configuration - Main
+tab]]
+[[images/ATLIDE_LaunchConfig2.PNG|ATL Launch Configuration - Advanced
+tab]]
 
 ## Developer Improvement
 

@@ -21,7 +21,7 @@ You should go to CVS Repository view (Window -\> Open Perspective). Then
 you should add a new repository location. The required parameters are
 the followings:
 
-![Image:ATL_CVSRepositoryLocation.PNG](ATL_CVSRepositoryLocation.PNG "Image:ATL_CVSRepositoryLocation.PNG")
+[[images/ATL_CVSRepositoryLocation.PNG|Image:ATL_CVSRepositoryLocation.PNG]]
 
 You do not need a password.
 
@@ -30,7 +30,7 @@ plugins. You can now select the projects of the folder "plugins" (note
 that the "XXX-feature" ones are not mandatory) and check them out (this
 action is available in the context menu).
 
-![Image:ATL_CVSCheckout.PNG](ATL_CVSCheckout.PNG "Image:ATL_CVSCheckout.PNG")
+[[images/ATL_CVSCheckout.PNG|Image:ATL_CVSCheckout.PNG]]
 
 ## Configuration of ADT
 

@@ -24,11 +24,11 @@ person with its full name (first name & last name), male or female.
 
 ## The Families
 
-![Image:FamiliesMetamodel.jpg](FamiliesMetamodel.jpg "Image:FamiliesMetamodel.jpg")
+[[images/FamiliesMetamodel.jpg|Image:FamiliesMetamodel.jpg]]
 
 ## The Persons
 
-![Image:PersonsMetamodel.jpg](PersonsMetamodel.jpg "Image:PersonsMetamodel.jpg")
+[[images/PersonsMetamodel.jpg|Image:PersonsMetamodel.jpg]]
 
 In order to manage to do this, there are a few requirements.
 
@@ -40,7 +40,7 @@ bellow:
 
 -   click on **Help \> Install** New Software...
 
-![Image:InstallNewSoftware_Menu.jpg](InstallNewSoftware_Menu.jpg "Image:InstallNewSoftware_Menu.jpg")
+[[images/InstallNewSoftware_Menu.jpg|Image:InstallNewSoftware_Menu.jpg]]
 
 -   then you have to select an update site, an search for **ATL** on the
     filter field when a list of software is available
@@ -48,7 +48,7 @@ bellow:
     Transformation Language SDK" on the list below, under the Modeling
     node
 
-![Image:ATLInstallation.jpg](ATLInstallation.jpg "Image:ATLInstallation.jpg")
+[[images/ATLInstallation.jpg|Image:ATLInstallation.jpg]]
 
 -   check it, click **Next \>**, and follow the instructions
 
@@ -56,11 +56,11 @@ You can check if ATL is installed by going to **Help \> About Eclipse
 SDK**, then clicking the **Installation Details** button, and under the
 **Plug-ins** tab you should see several lines with ATL.
 
-![Image:AboutEclipse.jpg](AboutEclipse.jpg "Image:AboutEclipse.jpg")
+[[images/AboutEclipse.jpg|Image:AboutEclipse.jpg]]
 
-![Image:InstallationDetails.jpg](InstallationDetails.jpg "Image:InstallationDetails.jpg")
+[[images/InstallationDetails.jpg|Image:InstallationDetails.jpg]]
 
-![Image:ATLPlugins.jpg](ATLPlugins.jpg "Image:ATLPlugins.jpg")
+[[images/ATLPlugins.jpg|Image:ATLPlugins.jpg]]
 
 *If you have any problem, please refer to the [User
 Guide](User_Guide_-_Installation "wikilink") for further information
@@ -73,16 +73,16 @@ After the theory, let's start creating the project.
 To create a new ATL project, you need to go to **File \> New \>
 Other...**
 
-![Image:FileNewOther_Menu.jpg](FileNewOther_Menu.jpg "Image:FileNewOther_Menu.jpg")
+[[images/FileNewOther_Menu.jpg|Image:FileNewOther_Menu.jpg]]
 
 and then select **ATL \> ATL Project...**.
 
-![Image:ATLProject.jpg](ATLProject.jpg "Image:ATLProject.jpg")
+[[images/ATLProject.jpg|Image:ATLProject.jpg]]
 
 Then, click the **Next \>** button. Type a name for the project (say
 "Families2Persons" for our example).
 
-![Image:Families2Persons_Project.jpg](Families2Persons_Project.jpg "Image:Families2Persons_Project.jpg")
+[[images/Families2Persons_Project.jpg|Image:Families2Persons_Project.jpg]]
 
 The project should now appear on your projects list.
 
@@ -101,14 +101,14 @@ To create the Ecore file, go to **File \> New \> Other...**, and then
 select **Eclipse Modeling Framework \> Ecore Model** and click **Next
 \>**.
 
-![Image:EcoreModel.jpg](EcoreModel.jpg "Image:EcoreModel.jpg")
+[[images/EcoreModel.jpg|Image:EcoreModel.jpg]]
 
 Select your Families2Persons project on the list, enter a name for the
 file (Families.ecore for instance), and click **Finish**. An empty file
 is added to your project. Repeat this task for the Persons.ecore
 metamodel.
 
-![Image:FamiliesEcore.jpg](FamiliesEcore.jpg "Image:FamiliesEcore.jpg")
+[[images/FamiliesEcore.jpg|Image:FamiliesEcore.jpg]]
 
 Now we need to fill these files.
 
@@ -126,15 +126,15 @@ also need the **Properties** view, so if it is not already opened, you
 can show it by going on **Window \> Show View \> Other...**, selecting
 **General \> Properties** and clicking **OK**.
 
-![Image:WindowViewOther_Menu.jpg](WindowViewOther_Menu.jpg "Image:WindowViewOther_Menu.jpg")
+[[images/WindowViewOther_Menu.jpg|Image:WindowViewOther_Menu.jpg]]
 
-![Image:GeneralProperties.jpg](GeneralProperties.jpg "Image:GeneralProperties.jpg")
+[[images/GeneralProperties.jpg|Image:GeneralProperties.jpg]]
 
 The Families.ecore file comes in the form of a tree. The root should be:
 "<platform:/resource/Families2Persons/Families.ecore>". If you expand
 it, there is an empty node under it.
 
-![Image:FamiliesEcore_step1.jpg](FamiliesEcore_step1.jpg "Image:FamiliesEcore_step1.jpg")
+[[images/FamiliesEcore_step1.jpg|Image:FamiliesEcore_step1.jpg]]
 
 Click on it, and in the **Properties** view, enter "Families" in the
 value of the "Name" property. This node is where we are going to put
@@ -143,14 +143,14 @@ everything that makes a family.
 So first we create a class "Family", by right clicking on the **Families
 node**, and clicking on **New Child \> EClass**.
 
-![Image:FamiliesEcore_step2.jpg](FamiliesEcore_step2.jpg "Image:FamiliesEcore_step2.jpg")
+[[images/FamiliesEcore_step2.jpg|Image:FamiliesEcore_step2.jpg]]
 
 You can name it the same way you named the node Families above.
 
 Then we give it an attribute (**New Child \> EAttribute**) and name it
 "lastName".
 
-![Image:FamiliesEcore_step3.jpg](FamiliesEcore_step3.jpg "Image:FamiliesEcore_step3.jpg")
+[[images/FamiliesEcore_step3.jpg|Image:FamiliesEcore_step3.jpg]]
 
 We want to have one and only one last name per family, so we control its
 multiplicity: set 1 for the lower bound (that should be set to 0 by
@@ -160,7 +160,7 @@ and **Upper Bound** properties. We can specify a type for this
 attribute, and we want it to be a string. So in the EType property,
 search for the EString type.
 
-![Image:FamiliesEcore_step4.jpg](FamiliesEcore_step4.jpg "Image:FamiliesEcore_step4.jpg")
+[[images/FamiliesEcore_step4.jpg|Image:FamiliesEcore_step4.jpg]]
 
 At this moment, we have a family with its last name. Now we need
 **members** for this family. Therefore we are going to create another
@@ -226,7 +226,7 @@ Family class).
 `  `</ecore:EPackage>
 </xmi:XMI>
 
-![Image:FamiliesEcore_step5.jpg](FamiliesEcore_step5.jpg "Image:FamiliesEcore_step5.jpg")
+[[images/FamiliesEcore_step5.jpg|Image:FamiliesEcore_step5.jpg]]
 
 And here we are with the metamodel for our families!
 
@@ -259,7 +259,7 @@ level than Person. We make them subclasses of Person by setting their
 `  `</ecore:EPackage>
 </xmi:XMI>
 
-![Image:PersonsEcore.jpg](PersonsEcore.jpg "Image:PersonsEcore.jpg")
+[[images/PersonsEcore.jpg|Image:PersonsEcore.jpg]]
 
 And our second metamodel is ready!
 
@@ -279,12 +279,12 @@ object.
 We first need a file to put this code into. So create a new ATL file, by
 going to **File \> New \> Other...**, and then **ATL \> ATL File**.
 
-![Image:ATLFile.jpg](ATLFile.jpg "Image:ATLFile.jpg")
+[[images/ATLFile.jpg|Image:ATLFile.jpg]]
 
 Name it "Families2Persons.atl" for instance, don't forget to select your
 project, and then click **Finish**.
 
-![Image:Families2PersonsATL.jpg](Families2PersonsATL.jpg "Image:Families2PersonsATL.jpg")
+[[images/Families2PersonsATL.jpg|Image:Families2PersonsATL.jpg]]
 
 If you are asked to open the ATL perspective, click **Yes**.
 
@@ -387,11 +387,11 @@ The transformation is ready to be used, we just need a sample model to
 run it on. First create a file in your project in which we will put the
 code of the model. Go to **File \> New \> File**
 
-![Image:FileNewFile_Menu.jpg](FileNewFile_Menu.jpg "Image:FileNewFile_Menu.jpg")
+[[images/FileNewFile_Menu.jpg|Image:FileNewFile_Menu.jpg]]
 
 name it "sample-Families.xmi" for instance
 
-![Image:sample-FamiliesXMI.jpg](sample-FamiliesXMI.jpg "Image:sample-FamiliesXMI.jpg")
+[[images/sample-FamiliesXMI.jpg|Image:sample-FamiliesXMI.jpg]]
 
 and open it with a text editor. Here is some code sample:
 
@@ -422,26 +422,26 @@ configure the launching.
 When you are in the ATL file (Families2Persons.atl), click on **Run \>
 Run** (or Ctrl+F11)
 
-![Image:RunRun_Menu.jpg](RunRun_Menu.jpg "Image:RunRun_Menu.jpg")
+[[images/RunRun_Menu.jpg|Image:RunRun_Menu.jpg]]
 
 A dialog opens. Several pieces of information are already filled in: the
 ATL module (our transformation file, **Families2Persons.atl**), the
 metamodels (**Families.ecore** and **Persons.ecore**), but we need to
 complete the page.
 
-![Image:RunConfiguration_step1.jpg](RunConfiguration_step1.jpg "Image:RunConfiguration_step1.jpg")
+[[images/RunConfiguration_step1.jpg|Image:RunConfiguration_step1.jpg]]
 
 The **Source Models (IN:, conforms to Families)** part is the model we
 want to transform, that is to say our **sample-Families.xmi**; browse
 the workspace to add it.
 
-![Image:RunConfiguration_step2.jpg](RunConfiguration_step2.jpg "Image:RunConfiguration_step2.jpg")
+[[images/RunConfiguration_step2.jpg|Image:RunConfiguration_step2.jpg]]
 
 The **Target Models (Out:, conforms to Persons)** part is the model to
 be generated; browse the workspace to find your project and enter a name
 for the file (say "sample-Persons.xmi").
 
-![Image:RunConfiguration_step3.jpg](RunConfiguration_step3.jpg "Image:RunConfiguration_step3.jpg")
+[[images/RunConfiguration_step3.jpg|Image:RunConfiguration_step3.jpg]]
 
 A useful option can be found in the Common tab of the page: we can save
 our configuration so that ATL can find it the next time we would want to
@@ -449,7 +449,7 @@ run it or if the project is exported. If you check **Shared file** and
 browse within your project, you can save this configuration in a file
 ("Families2Persons.launch" for example).
 
-![Image:RunConfiguration_step4.jpg](RunConfiguration_step4.jpg "Image:RunConfiguration_step4.jpg")
+[[images/RunConfiguration_step4.jpg|Image:RunConfiguration_step4.jpg]]
 
 You can found help on how to compile an ATL file on the User Guide,
 [here](User_Guide_-_The_ATL_Tools#Compiling_an_ATL_file "wikilink").
