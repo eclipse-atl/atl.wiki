@@ -1,6 +1,3 @@
-<div name="The ATL Language">
-</div>
-
 This section is dedicated to the description of the ATL language. As
 introduced in [Overview of the Atlas Transformation
 Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink"),
@@ -81,7 +78,9 @@ This section describes a set of operations that are common to all
 existing data types. The syntax used to call an operation from a
 variable in ATL follows the classical dot notation:
 
-`self.operation_name(parameters)`
+```
+self.operation_name(parameters)
+```
 
 ATL currently provides support for the following OCL-defined operations:
 
@@ -127,8 +126,8 @@ data type aims to represent the ATL unit (either a module or a query)
 that is currently run by the ATL engine. There exists a single instance
 of this data type, and developers can refer to it (in their ATL code)
 using the variable *thisModule*. The *thisModule* variable makes it
-possible to access the [helpers](#Helpers_2 "wikilink") and the
-[attributes](#Attributes "wikilink") that have been declared in the
+possible to access the [helpers](#helpers "wikilink") and the
+[attributes](#attributes "wikilink") that have been declared in the
 context of the ATL module.
 
 The ATL Module data type also provides the *resolveTemp* operation. This
@@ -138,20 +137,22 @@ generated from a given source model element by an ATL matched rule.
 
 The operation *resolveTemp* has the following declaration:
 
-`resolveTemp(var, target_pattern_name)`
+```
+resolveTemp(var, target_pattern_name)
+```
 
-The parameter var corresponds to an ATL variable that contains the
+The parameter `var` corresponds to an ATL variable that contains the
 source model element from which the searched target model element is
 produced. The parameter *target_pattern_name* is a string value that
-encodes the name of the [target pattern](#Matched_Rules "wikilink")
-element that maps the provided source model element (contained by var)
+encodes the name of the [target pattern](#matched-rules "wikilink")
+element that maps the provided source model element (contained by `var`)
 into the searched target model element.
 
 Note that, as it is defined in the scope of the ATL module, this
 operation must be called from the variable *thisModule*. The
 *resolveTemp* operation must not be called before the completion of the
 [matching
-phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink").
+phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#module-execution-semantics "wikilink").
 This means that the operation can be called from:
 
 -   the *target pattern* and *do* sections of any matched rule;
@@ -162,22 +163,24 @@ This means that the operation can be called from:
 ATL developers may note that the operation call does not specify the
 matched rule from which the generated target model element comes from.
 However, as explained in the
-[Rules](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Rules "wikilink")
+[Rules](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#rules "wikilink")
 section, a source model element should not be matched by more than one
 matched rule. As a consequence, the concerned matched rule can be
 derived from the specified source model element.
 
 Here is an example of resolveTemp use:
 
-`rule AtoAnnotedB {`
-`   from`
-`       a : MMA!A`
-`   to`
-`       ann : MMB!Annotation (),`
-`       b : MMB!B (`
-`           annotation <- ann`
-`       )`
-`}`
+```
+rule AtoAnnotedB {
+   from
+       a : MMA!A
+   to
+       ann : MMB!Annotation (),
+       b : MMB!B (
+           annotation <- ann
+       )
+}
+```
 
 In this first rule, an object of type *A* is transformed into two
 objects: a *B* (the *b* variable) instance annoted with an *Annotation*
@@ -191,14 +194,16 @@ from their *A* source. We assume that
 -   the *BRef* type has a reference named *ref* pointing to an *B*
     element
 
-`rule ARefToBRef {`
-`   from`
-`       aRef : MMA!ARef`
-`   to`
-`       bRef : MMB!BRef (`
-`           ref <- thisModule.resolveTemp(aRef.ref, 'b')`
-`       )`
-`}`
+```
+rule ARefToBRef {
+   from
+       aRef : MMA!ARef
+   to
+       bRef : MMB!BRef (
+           ref <- thisModule.resolveTemp(aRef.ref, 'b')
+       )
+}
+```
 
 Notice that the variable name is passed as a String to the resolveTemp
 method.
@@ -240,23 +245,29 @@ returns *true* otherwise.
 
 In this case:
 
-`if (exp1 and exp2)`
-`then ...`
-`else ...`
-`endif`
+```
+if (exp1 and exp2)
+then ...
+else ...
+endif
+```
 
 exp2 will always be evaluated, regardless of the result of the first
 expression. ATL evaluates it like this:
 
-`if (exp1.and(exp2))`
-`then ...`
-`else ...`
-`endif`
+```
+if (exp1.and(exp2))
+then ...
+else ...
+endif
+```
 
 So remember that in this case:
 
-`if (self.attributes->size() > 0`
-`     and self.attributes->first().attr)`
+```
+if (self.attributes->size() > 0
+     and self.attributes->first().attr)
+```
 
 Even though the first member is false, there may be a call of the "attr"
 property on an undefined element, which will cause an error.
@@ -417,7 +428,9 @@ elements that will be contained by the type instances. Whatever the type
 of the contained elements, the declaration of a collection data type has
 to conform to the following scheme:
 
-`collection_type(element_datatype)`
+```
+collection_type(element_datatype)
+```
 
 The supported collection data types are **Set**, **OrderedSet**,
 **Sequence** and **Bag**. The element data type can be any supported
@@ -425,7 +438,9 @@ oclType, including another collection type.
 
 The definition of a collection variable is achieved as follows:
 
-`collection_type{elements}`
+```
+collection_type{elements}
+```
 
 Please note that the brackets used in the type definition must here be
 replaced by curly brackets. Examples of collection type definitions and
@@ -437,7 +452,9 @@ ATL provides a large number of operations in the context of the
 different supported collection types. Note that there exists a specific
 syntax for invoking an operation onto a collection type:
 
-`self->operation_name(parameters)`
+```
+self->operation_name(parameters)
+```
 
 The different kinds of existing OCL collections share a number of common
 operations:
@@ -602,7 +619,9 @@ expression includes:
 
 The syntax used to call an iterative expression is the following:
 
-`source->operation_name(iterators | body)`
+```
+source->operation_name(iterators | body)
+```
 
 ATL currently provides support for the following set of defined
 iterative expressions:
@@ -639,7 +658,8 @@ defined by OCL can simply be achieved with ATL by calling the
 *flatten()* operation onto the result provided by the ATL *collect()*
 iterative expression, as follows:
 
-`source->collect(iterator | body)->flatten()`
+```source->collect(iterator | body)->flatten()
+```
 
 The ATL language introduces another constraint compared to the OCL
 specification. The specification indeed allows declaring multiple
@@ -656,9 +676,11 @@ expression corresponds to the value of the accumulator variable once the
 last iteration has been performed. An iterative expression is defined
 with the following syntax:
 
-`source->iterate(iterator; variable_declaration = init_exp |`
-`   body`
-`)`
+```
+source->iterate(iterator; variable_declaration = init_exp |
+   body
+)
+```
 
 ### Examples
 
@@ -721,12 +743,7 @@ In the following, some operations on collections are illustrated:
     -   evaluates to `true`
 -   computing the sum of the positive integer of a sequence using the
     iterate
-    instruction:`Sequence{8, -1, 2, 2, -3}->iterate(e; res : Integer = 0 |`
-    `if e > 0`
-    `then res + e`
-    `else res`
-    `endif`
-    `)`
+    instruction:`Sequence{8, -1, 2, 2, -3}->iterate(e; res : Integer = 0 | if e > 0 then res + e else res endif)`
     -   evaluates to 12;
     -   is equivalent to
         `Sequence{8, -1, 2, 2, -3}->select(e | e > 0)->sum()`
@@ -767,7 +784,9 @@ Each part of a tuple type is associated with an OclType and is
 identified by a unique name. The declaration of a tuple data type must
 conform to the following syntax:
 
-`TupleType(var_name1 : var_type1, ..., var_nameN : var_typeN)`
+```
+TupleType(var_name1 : var_type1, ..., var_nameN : var_typeN)
+```
 
 Note that the order in which the different parts are declared is not
 significant. As an example, it is possible to consider the declaration
@@ -776,19 +795,25 @@ metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_met
 with a couple of strings encoding the title of a book and the name of
 the editor of this book:
 
-`TupleType(a : MMAuthor!Author, title : String, editor : String)`
+```
+TupleType(a : MMAuthor!Author, title : String, editor : String)
+```
 
 The instantiation of a declared tuple variable has to respect the
 following syntax:
 
-`Tuple{var_name1 [: var_type1]? = init_exp1, ..., var_namen [: var_typen]? = init_expn}`
+```
+Tuple{var_name1 [: var_type1]? = init_exp1, ..., var_namen [: var_typen]? = init_expn}
+```
 
 When declaring a tuple instance, the types of the tuple parts can be
 omitted. As a consequence, the two following tuple instantiations
 corresponding to the tuple type defined above are equivalent:
 
-`Tuple{editor : String = 'ATL Eds.', title : String = 'ATL Manual', a : MMAuthor!Author = anAuthor}`
-`Tuple{title = 'ATL Manual', a = anAuthor, editor = 'ATL Eds.'}`
+```
+Tuple{editor : String = 'ATL Eds.', title : String = 'ATL Manual', a : MMAuthor!Author = anAuthor}
+Tuple{title = 'ATL Manual', a = anAuthor, editor = 'ATL Eds.'}
+```
 
 As for the declaration of a tuple type, the instantiation of the
 different parts of a tuple variable may be performed in any order. The
@@ -797,7 +822,9 @@ notation that is used for the invocation of operations or the access to
 [model element](#Model_element_data_type "wikilink") attributes. Thus,
 the expression
 
-`Tuple{title = 'ATL Manual', a = anAuthor, editor = 'ATL Eds.'}.title`
+```
+Tuple{title = 'ATL Manual', a = anAuthor, editor = 'ATL Eds.'}.title
+```
 
 provides access to the *title* part of the tuple.
 
@@ -818,24 +845,32 @@ for further details).
 
 The declaration of a map type has to conform to the following syntax:
 
-`Map(key_type, value_type)`
+```
+Map(key_type, value_type)
+```
 
 Note that, as a tuple type, a map type is not named, which again implies
 to specify the full type declaration when required. The following map
 declaration associates some Author model element values with integer
 keys:
 
-`Map(Integer, MMAuthor!Author)`
+```
+Map(Integer, MMAuthor!Author)
+```
 
 Instantiating a map variable is achieved according to the following
 syntax:
 
-`Map{(key1, value1), ..., (keyn, valuen)}`
+```
+Map{(key1, value1), ..., (keyn, valuen)}
+```
 
 As an example, the following expression instantiates a two entries map
 corresponding to the map type declared above:
 
-`Map{(0, anAuthor1), (1, anAuthor2)}`
+```
+Map{(0, anAuthor1), (1, anAuthor2)}
+```
 
 Besides the set of common operations, the ATL implementation provides
 the following operations on map data:
@@ -878,7 +913,7 @@ In ATL, the model elements can only be generated by means of the ATL
 rules (either matched or called rules). Initializing a newly generated
 model element consists in initializing its different features. Such
 assignments are operated by means of the bindings of the
-[rules](#ATL_Rules "wikilink") target pattern elements.
+[rules](#atl-rules "wikilink") target pattern elements.
 
 Please note that the operation *oclIsUndefined()*, defined for the
 OclAny data type, tests whether the value of an expression is undefined.
@@ -901,40 +936,48 @@ model transformation language**, as there is no workaround.'
 
 It is also possible to include the full path using the following scheme:
 
-<Package1Name>`::`<Package2Name>`::`<ClassifierName>
+```
+<Package1Name>::<Package2Name>::<ClassifierName>
+```
 
 Actually the ATL Parser doesn't deal well with "::" so we need to
 surround the path using ".
 
 For instance, using the metamodel excerpt given above, we could write:
 
-`MM!"P1::C1"`
-`MM!"P1::P2::C2"`
-`MM!"P3::C3"`
+```
+MM!"P1::C1"
+MM!"P1::P2::C2"
+MM!"P3::C3"
+```
 
 In some cases, full name reference is required to avoid ambiguity due to
 name collision. Let us consider the following metamodel:
 
-`package P1 {`
+```
+package P1 {
 
-`  class C1 {}`
+  class C1 {}
 
-`  package P2 {`
-`    class C1 {}`
-`  }`
-`}`
+  package P2 {
+    class C1 {}
+  }
+}
 
-`package P3 {`
-`  class C1 {}`
-`}`
+package P3 {
+  class C1 {}
+}
+```
 
 Using MM!C1 is incorrect because it cannot reliably me mapped to a
 specific class. If you try to do this, a warning will be reported in the
 ATL console. In this case, it is mandatory to write:
 
-`MM!"P1::C1"`
-`MM!"P1::P2::C1"`
-`MM!"P3::C1"`
+```
+MM!"P1::C1"
+MM!"P1::P2::C1"
+MM!"P3::C1"
+```
 
 ### Examples
 
@@ -944,28 +987,38 @@ They are defined in the context of the
 
 -   collect the names of all MOF classes:
 
-`MOF!Class.allInstances()->collect(e | e.name)`
+```
+MOF!Class.allInstances()->collect(e | e.name)
+```
 
 -   getting the names of all primitive MOF types by filtering:
 
-`MOF!DataType.allInstances()`
-`       ->select(e | e.oclIsTypeOf(MOF!PrimitiveType))`
-`       ->collect(e| e.name)`
+```
+MOF!DataType.allInstances()
+       ->select(e | e.oclIsTypeOf(MOF!PrimitiveType))
+       ->collect(e| e.name)
+```
 
 -   getting the names of all primitive MOF types the simple way:
 
-`MOF!PrimitiveType.allInstances()->collect(e| e.name)`
+```
+MOF!PrimitiveType.allInstances()->collect(e| e.name)
+```
 
 -   an enumeration instance in MOF:
 
-`MOF!VisibilityKind.labels`
+```
+MOF!VisibilityKind.labels
+```
 
 -   getting the names of all classes inheriting from more than one
     class:
 
-`MOF!Class.allInstances()`
-`       ->select(e | e.supertypes->size() > 1)`
-`       ->collect(e | e.name)`
+```
+MOF!Class.allInstances()
+       ->select(e | e.supertypes->size() > 1)
+       ->collect(e | e.name)
+```
 
 # ATL Comments
 
@@ -973,7 +1026,9 @@ In ATL, as in the OCL standard, comments start with two consecutive
 hyphens "--" and end at the end of the line. The ATL editor in Eclipse
 colours comments with dark green, if the standard configuration is used:
 
-`-- this is an example of a comment`
+```
+-- this is an example of a comment
+```
 
 ## Since ATL 3.1
 
@@ -982,9 +1037,11 @@ and rules, which appears in the content assist. To achieve this, simple
 use three consecutive hyphens "---" instead of two, just before the
 documented element.
 
-`--- Evaluates whether the context has the given stereotype or not.`
-`helper context UML!Element def: hasStereotype(stereotype : String) : Boolean =`
-`   self.getAppliedStereotypes() -> collect(st | st.name) -> includes(stereotype);`
+```
+--- Evaluates whether the context has the given stereotype or not.
+helper context UML!Element def: hasStereotype(stereotype : String) : Boolean =
+   self.getAppliedStereotypes() -> collect(st | st.name) -> includes(stereotype);
+```
 
 # OCL Declarative Expressions
 
@@ -1006,12 +1063,14 @@ structure. As an expression, an "if" expression should be evaluated
 of an "if" expression can not be omitted. All "if" expressions must
 conform to the following syntax:
 
-`if condition`
-`then`
-`   exp1`
-`else`
-`       exp2`
-`endif`
+```
+if condition
+then
+   exp1
+else
+       exp2
+endif
+```
 
 The *condition* of the "if" expression is a boolean expression.
 According to the evaluation of this boolean expression, the "if"
@@ -1020,12 +1079,14 @@ expression will return the value corresponding to either *exp1* (in case
 evaluated to false). This is illustrated by the following simple "if"
 expression:
 
-`if 3 > 2`
-`then`
-`   'three is greater than two'`
-`else`
-`   'this case should never occur'`
+```
+if 3 > 2
+then
+   'three is greater than two'
+else
+   'this case should never occur'
 `endif`
+```
 
 Note that the different parts of an "if" expression can, in turn,
 include another composed OCL expression, including operation
@@ -1033,25 +1094,29 @@ invocations, ["let"](#Let_expression "wikilink") expressions or nested
 "if" expressions. As an example, it is possible to consider the
 following example:
 
-`if mySequence->notEmpty()`
-`then`
-`   if mySequence->includes(myElement)`
-`   then`
-`       'the element is at position '`
-`       + mySequence->indexOf(myElement).toString()`
-`   else`
-`       'the sequence does not contain the element'`
-`   endif`
-`else`
-`   'the sequence is empty'`
-`endif`
+```
+if mySequence->notEmpty()
+then
+   if mySequence->includes(myElement)
+   then
+       'the element is at position '
+       + mySequence->indexOf(myElement).toString()
+   else
+       'the sequence does not contain the element'
+   endif
+else
+   'the sequence is empty'
+endif
+```
 
 ## Let expression
 
 The OCL "let" expression enables the definition of variables. A "let"
 expression has to conform to the following syntax:
 
-`let var_name : var_type = var_init_exp in exp`
+```
+let var_name : var_type = var_init_exp in exp
+```
 
 The identifier *var_name* corresponds to the name of the declared
 variable. *var_type* identifies the type of the declared variable. A
@@ -1063,19 +1128,23 @@ declared variable can be used. Again, this expression can be of any
 existing OCL expression type. This is illustrated by the following
 simple example:
 
-`let a : Integer = 1 in a + 1`
+```
+let a : Integer = 1 in a + 1
+```
 
 Several "let" expressions can be enchained in order to declare several
 variables, as in the following example:
 
-`let x : Real =`
-`   if aNumber > 0`
-`   then`
-`       aNumber.sqrt()`
-`   else`
-`       aNumber.square()`
-`   endif`
-`in let y : Real = 2 in x/y`
+```
+let x : Real =
+   if aNumber > 0
+   then
+       aNumber.sqrt()
+   else
+       aNumber.square()
+   endif
+in let y : Real = 2 in x/y
+```
 
 An OCL variable is visible from is declaration to the end of the OCL
 expression it belongs to. Note that, although it is not advised, OCL
@@ -1097,7 +1166,9 @@ visualization during the debugging of the ATL program.
 
 In order to illustrate this point, consider the following expression:
 
-`aSequence->first().square()`
+```
+aSequence->first().square()
+```
 
 It is here assumed that the collection aSequence is a sequence of Real
 elements. In case this sequence is empty, the invocation of the
@@ -1108,7 +1179,9 @@ stage, whether the first element exists or is undefined by storing its
 value in a dedicated variable. This is the purpose of the following
 expression:
 
-`let firstElt : Real = aSequence->first() in firstElt.square()`
+```
+let firstElt : Real = aSequence->first() in firstElt.square()
+```
 
 ## Other expressions
 
@@ -1148,56 +1221,70 @@ has to be fully evaluated. As a consequence, some expressions that
 usually appear to be correct will raise errors in ATL, as illustrated by
 the following example:
 
-`not person.oclIsUndefined() and person.name = 'Isabel'`
+```
+not person.oclIsUndefined() and person.name = 'Isabel'
+```
 
 This expression will therefore raise an error for an undefined person
 model element when evaluating the expression *person.name*. An
 error-free way to express an equivalent logical expression is:
 
-`if person.oclIsUndefined()`
-`then`
-`   false`
-`else`
-`   person.name = 'Isabel'`
-`endif`
+```
+if person.oclIsUndefined()
+then
+   false
+else
+   person.name = 'Isabel'
+endif
+```
 
 The same remark can be applied similarly to the logical expressions that
 use the logical "or" operator, such as:
 
-`person.oclIsUndefined() or person.name = 'Isabel'`
+```
+person.oclIsUndefined() or person.name = 'Isabel'
+```
 
 The correct way to express this logical expression is:
 
-`if person.oclIsUndefined()`
-`then`
-`   true`
-`else`
-`   person.name = 'Isabel'`
-`endif`
+```
+if person.oclIsUndefined()
+then
+   true
+else
+   person.name = 'Isabel'
+endif
+```
 
 Note that the logical expressions that are likely to raise this kind of
 errors may be embedded in more complex OCL expressions:
 
-`collection->select(person | not person.oclIsUndefined() and person.name = 'Isabel')`
+```
+collection->select(person | not person.oclIsUndefined() and person.name = 'Isabel')
+```
 
 Using the same rewriting rule, this expression can be transformed into
 the correct following expression:
 
-`collection->select(person |`
-`   if person.oclIsUndefined()`
-`   then`
-`       false`
-`   else`
-`       person.name = 'Isabel'`
-`   endif`
-`)`
+```
+collection->select(person |
+   if person.oclIsUndefined()
+   then
+       false
+   else
+       person.name = 'Isabel'
+   endif
+)
+```
 
 There may exist several ways to rewrite an incorrect expression. Thus,
 the following expression will compute the same result:
 
-`collection`
-`   ->select(person | not person.oclIsUndefined())`
-`   ->select(person | person.name = 'Isabel')`
+```
+collection
+   ->select(person | not person.oclIsUndefined())
+   ->select(person | person.name = 'Isabel')
+```
 
 Note that the first solution should here be preferred to this one for
 efficient reasons: the first solution iterates the collection only once.
@@ -1224,7 +1311,9 @@ possible to define factorized ATL code that can be called from different
 points of an ATL transformation. An ATL helper is defined according to
 the following scheme:
 
-`helper [context context_type]? def : helper_name(parameters) : return_type = exp;`
+```
+helper [context context_type]? def : helper_name(parameters) : return_type = exp;
+```
 
 Each helper is characterized by its context (context_type), its name
 (helper_name), its set of parameters (parameters) and its return type
@@ -1243,7 +1332,9 @@ specified between brackets after the helper's name. A parameter
 definition includes both the parameter name and the parameter type, as
 specified by the following scheme:
 
-`parameter_name : parameter_type`
+```
+parameter_name : parameter_type
+```
 
 Several parameters can be declared by separating them with a comma
 (","). The name of the parameter (*parameter_name*) is a variable
@@ -1255,8 +1346,10 @@ specified as an OCL expression. This expression can be of any of the
 supported expression types. As an example, it is possible to consider
 the following helper:
 
-`helper def : averageLowerThan(s : Sequence(Integer), value : Real) : Boolean =`
-`   let avg : Real = s->sum()/s->size() in avg < value;`
+```
+helper def : averageLowerThan(s : Sequence(Integer), value : Real) : Boolean =
+   let avg : Real = s->sum()/s->size() in avg < value;
+```
 
 This helper, named *averageLowerThan*, is defined in the context of the
 ATL module (since no context is explicitly specified). It aims to
@@ -1278,13 +1371,17 @@ a super type of the current type.
 
 Suppose you have the following metamodel:
 
-`class A {}`
-`class B extends A {}`
+```
+class A {}
+class B extends A {}
+```
 
 Then you can write:
 
-`helper context A def: test() : Integer = 1;`
-`helper context B def: test() : Integer = super.test() + 1;`
+```
+helper context A def: test() : Integer = 1;
+helper context B def: test() : Integer = super.test() + 1;
+```
 
 ## Attributes
 
@@ -1298,7 +1395,9 @@ The syntax used to define an ATL attribute is very close to the
 definition of functional helpers. The only difference is that the
 attribute syntax does not enable to define any parameter:
 
-`helper [context context_type]? def : attribute_name : return_type = exp;`
+```
+helper [context context_type]? def : attribute_name : return_type = exp;
+```
 
 As for a helper, the context definition can be omitted in the
 declaration of an attribute. In this case, the attribute will be
@@ -1307,17 +1406,19 @@ is related to the [MMPerson
 metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink"),
 can be considered as an example:
 
-`helper def : getYoungest : MMPerson!Person =`
-`   let allPersons : Sequence(MMPerson!Person) =`
-`       MMPerson!Person.allInstances()->asSequence() in`
-`   allPersons->iterate(p; y : MMPerson!Person = allPersons->first() |`
-`       if p.age < y.age`
-`       then`
-`           p`
-`       else`
-`           y`
-`       endif`
-`   );`
+```
+helper def : getYoungest : MMPerson!Person =
+   let allPersons : Sequence(MMPerson!Person) =
+       MMPerson!Person.allInstances()->asSequence() in
+   allPersons->iterate(p; y : MMPerson!Person = allPersons->first() |
+       if p.age < y.age
+       then
+           p
+       else
+           y
+       endif
+   );
+```
 
 This attribute, named *getYoungest*, is defined within the ATL module
 context. It applies to a source metamodel *MMPerson* that contains
@@ -1374,16 +1475,20 @@ in the context of the ATL module. Consider the definition of a helper
 that aims to select among a set of Person model elements those who are
 younger than a given age. This helper should be defined as:
 
-`helper context Set(MMPerson!Person) def : getYoungPersons(age : Integer) :`
-`   Set(MMPerson!Person) =`
-`   self->select(p | p.age < age);`
+```
+helper context Set(MMPerson!Person) def : getYoungPersons(age : Integer) :
+   Set(MMPerson!Person) =
+   self->select(p | p.age < age);
+```
 
 Taking into account the current ATL limitation, this helper can be
 defined as follows:
 
-`helper def : getYoungPersons(s : Set(MMPerson!Person), age : Integer) :`
-`   Set(MMPerson!Person) =`
-`   s->select(p | p.age < age);`
+```
+helper def : getYoungPersons(s : Set(MMPerson!Person), age : Integer) :
+   Set(MMPerson!Person) =
+   s->select(p | p.age < age);
+```
 
 Note that this change has a very limited impact onto the body of the
 helper. The only difference is the self variable used in the previous
@@ -1431,7 +1536,9 @@ attributes that are defined in the context of the ATL module, or to
 target model element features. The syntax of the assignment statement
 conforms to the following scheme:
 
-`target <- exp;`
+```
+target <- exp;
+```
 
 As specified, the *target* of the assignment is either a module
 attribute or an output model element feature. The assigned expression
@@ -1441,25 +1548,33 @@ expressions](#OCL_Declarative_Expressions "wikilink").
 Consider, as a first example, the following attribute definition which
 defines an integer counter in the context of the ATL module:
 
-`helper def: counter : Integer = 0;`
+```
+helper def: counter : Integer = 0;
+```
 
 The value of this *counter* attribute can be incremented in the scope of
 an imperative block using an assignment operation:
 
-`thisModule.counter <- thisModule.counter + 1;`
+```
+thisModule.counter <- thisModule.counter + 1;
+```
 
 The assignment statement can be used in the same way to assign values to
 model element features in the way. For instance, considering a Person
 model element *aPerson*, it is possible to write:
 
-`aPerson.father.age <- aPerson.age + 25;`
+```
+aPerson.father.age <- aPerson.age + 25;
+```
 
 It is possible to initialize the references of a newly generated target
 model element. The following assignment illustrates this with the
 assignment of another locally generated (e.g. in the same rule) model
 element (*anotherPerson*):
 
-`aPerson.father <- anotherPerson;`
+```
+aPerson.father <- anotherPerson;
+```
 
 In the same way, it is also possible to assign to a reference a model
 element that is generated by a different *matched rule*. As described
@@ -1479,12 +1594,14 @@ from this entrypoint.
 The "if" statement enables to define alternative imperative treatments.
 "if" statements have to conform to the following syntax:
 
-`if(condition) {`
-`   statements1`
-`}`
-`[else {`
-`   statements2`
-`}]?`
+```
+if(condition) {
+   statements1
+}
+[else {
+   statements2
+}]?
+```
 
 Each "if" statement defines a *condition*. This condition must be an OCL
 expression that returns a boolean value. An "if" statement must also
@@ -1501,46 +1618,54 @@ when the conditional expression is evaluated to false.
 The following example illustrates the use of an "if" statement limited
 to a simple "then" section:
 
-`if(aPerson.gender = #male) {`
-`   thisModule.menNb <- thisModule.menNb + 1;`
-`   thisModule.men->including(aPerson);`
-`}`
+```
+if(aPerson.gender = #male) {
+   thisModule.menNb <- thisModule.menNb + 1;
+   thisModule.men->including(aPerson);
+}
+```
 
 Next example presents an "if" expression defining both a "then" and an
 "else" sections, with a nested "if" statement:
 
-`if(aPerson.gender = #male) {`
-`   thisModule.fullName <- 'Mr. ' + aPerson.name + ' ' + aPerson.surname;`
-`}`
-`else {`
-`   if(aPerson.isSingle) {`
-`       thisModule.fullName <- 'Miss ' + aPerson.name;`
-`       thisModule.surname <- aPerson.surname;`
-`   }`
-`   else {`
-`       thisModule.fullName <- 'Mrs. ' + aPerson.name;`
-`       thisModule.surname <- aPerson.marriedTo.surname;`
-`   }`
-`   thisModule.fullName <- thisModule.fullName + ' ' + thisModule.surname;`
-`}`
+```
+if(aPerson.gender = #male) {
+   thisModule.fullName <- 'Mr. ' + aPerson.name + ' ' + aPerson.surname;
+}
+else {
+   if(aPerson.isSingle) {
+       thisModule.fullName <- 'Miss ' + aPerson.name;
+       thisModule.surname <- aPerson.surname;
+   }
+   else {
+       thisModule.fullName <- 'Mrs. ' + aPerson.name;
+       thisModule.surname <- aPerson.marriedTo.surname;
+   }
+   thisModule.fullName <- thisModule.fullName + ' ' + thisModule.surname;
+}
+```
 
 Note that the curved brackets delimitating both the "then" and the
 "else" sections may be omitted when the corresponding sections contain a
 single statement, as in the following example:
 
-`if(aPerson.gender = #male)`
-`   thisModule.men->including(aPerson);`
-`else`
-`   thisModule.women->including(aPerson);`
+```
+if(aPerson.gender = #male)
+   thisModule.men->including(aPerson);
+else
+   thisModule.women->including(aPerson);
+```
 
 ### The for statement
 
 The "for" statement enables to define iterative imperative computations.
 A "for" statement has to conform to the following syntax:
 
-`for(iterator in collection) {`
-`   statements`
-`}`
+```
+for(iterator in collection) {
+   statements
+}
+```
 
 The "for" statement defines an iteration variable (iterator) that will
 iterate over the different elements of the reference *collection*. For
@@ -1551,12 +1676,14 @@ The following example, also related to the [MMPerson
 metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink")
 illustrates the use of the "for" imperative statement:
 
-`for(p in MMPerson!Person.allInstances()) {`
-`   if(p.gender = #male)`
-`       thisModule.men->including(aPerson);`
-`   else`
-`       thisModule.women->including(aPerson);`
-`}`
+```
+for(p in MMPerson!Person.allInstances()) {
+   if(p.gender = #male)
+       thisModule.men->including(aPerson);
+   else
+       thisModule.women->including(aPerson);
+}
+```
 
 ### Current limitations
 
@@ -1569,13 +1696,13 @@ blocks. The variables that can be used in the scope of these blocks are:
 -   The variables locally declared (e.g. within the rule);
 -   The attributes declared in the context of the ATL module.
 
-Note that the current implantation does not enable to modify the locally
+Note that the current implementation does not enable to modify the locally
 defined variables from an imperative assignment statement. This means
 that, beside the source and target model elements, the only variables
 that can be modified from an imperative block are the attributes that
 have been defined in the context of the ATL module. As a consequence,
 the modifiable variables that may be required in the scope of an
-imperative bock must, with the current implementation, be declared as
+imperative block must, with the current implementation, be declared as
 ATL module attributes.
 
 ## Matched Rules
@@ -1589,31 +1716,33 @@ target model elements must be initialized from the matched source
 elements. The specification of a matched rule has to conform to the
 following syntax:
 
-`rule rule_name {`
-`   from`
-`       in_var : in_type [in model_name]? [(`
-`           condition`
-`       )]?`
-`   [using {`
-`       var1 : var_type1 = init_exp1;`
-`       ...`
-`       varn : var_typen = init_expn;`
-`   }]?`
-`   to`
-`       out_var1 : out_type1 [in model_name]? (`
-`           bindings1`
-`       ),`
-`       out_var2 : distinct out_type2 foreach(e in collection)(`
-`           bindings2`
-`       ),`
-`       ...`
-`       out_varn : out_typen [in model_name]? (`
-`           bindingsn`
-`       )`
-`   [do {`
-`       statements`
-`   }]?`
-`}`
+```
+rule rule_name {
+   from
+       in_var : in_type [in model_name]? [(
+           condition
+       )]?
+   [using {
+       var1 : var_type1 = init_exp1;
+       ...
+       varn : var_typen = init_expn;
+   }]?
+   to
+       out_var1 : out_type1 [in model_name]? (
+           bindings1
+       ),
+       out_var2 : distinct out_type2 foreach(e in collection)(
+           bindings2
+       ),
+       ...
+       out_varn : out_typen [in model_name]? (
+           bindingsn
+       )
+   [do {
+       statements
+   }]?
+}
+```
 
 Each matched rule is identified by its name (*rule_name*). A matched
 rule name must be unique within an ATL transformation. An ATL matched
@@ -1639,34 +1768,44 @@ elements of the transformation that conform to the specified source type
 will be matched by the rule. The following code excerpt illustrates the
 syntax of the *from* section:
 
-`from`
-`   p : MMPerson!Person (`
-`       p.name = 'Smith'`
-`   )`
+```
+from
+   p : MMPerson!Person (
+       p.name = 'Smith'
+   )
+```
 
 Note that the following excerpt
 
-`from`
-`   p : MMPerson!Person (`
-`       true`
-`   )`
+```
+from
+   p : MMPerson!Person (
+       true
+   )
+```
 
 is equivalent to:
 
-`from`
-`   p : MMPerson!Person`
+```
+from
+   p : MMPerson!Person
+```
 
 The declaration can specify the input model where to match elements
 from. When several input models conform to the same metamodel, the *in*
 keyword allow to get only elements from the specified model name. Here
 is a sample transformation header:
 
-`create ... from IN1 : MMPerson, IN2 : MMPerson;`
+```
+create ... from IN1 : MMPerson, IN2 : MMPerson;
+```
 
 Below is an input pattern which only considers IN2 elements:
 
-`from `
-`       p : MMPerson!Person in IN2`
+```
+from 
+       p : MMPerson!Person in IN2
+```
 
 ### Local variables section
 
@@ -1679,12 +1818,14 @@ its type (*var_typei*), and must be initialized using an OCL expression.
 
 The following code excerpt illustrates the use of the using section:
 
-`from`
-`   c : GeometricElement!Circle`
-`using {`
-`   pi : Real = 3.14;`
-`   area : Real = pi * c.radius.square();`
-`}`
+```
+from
+   c : GeometricElement!Circle
+using {
+   pi : Real = 3.14;
+   area : Real = pi * c.radius.square();
+}
+```
 
 ### Simple target pattern element
 
@@ -1706,7 +1847,9 @@ specified as a set of bindings that define the way the features (either
 attributes or references) of the generated element must be initialized.
 Each binding has to conform to the following syntax:
 
-`feature_name <- exp`
+```
+feature_name <- exp
+```
 
 The name of the initialized feature (*feature_name*) has to refer to a
 feature of the variable associated with the target pattern element, as
@@ -1724,18 +1867,20 @@ As an example, it is possible to consider the following ATL rule, which
 is defined in the context of the Biblio metamodel defined on the [Biblio
 metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"):
 
-`rule Journal2Book {`
-`   from`
-`       j : Biblio!Journal`
-`   to`
-`       b : Biblio!Book (`
-`           title <- j.title + '_(' + j.vol + '):' + j.num,`
-`           authors <- j.articles`
-`                   ->collect(e | e.authors)->flatten()->asSet()`
-`           chapters <- j.articles,`
-`           pagesNb <- j.articles->collect(e | e.pagesNb)->sum()`
-`       )`
-`}`
+```
+rule Journal2Book {
+   from
+       j : Biblio!Journal
+   to
+       b : Biblio!Book (
+           title <- j.title + '_(' + j.vol + '):' + j.num,
+           authors <- j.articles
+                   ->collect(e | e.authors)->flatten()->asSet()
+           chapters <- j.articles,
+           pagesNb <- j.articles->collect(e | e.pagesNb)->sum()
+       )
+}
+```
 
 This rule aims to produce a Book model element from a Journal model
 element. It initializes the *title*, *authors*, *chapters* and *pagesNb*
@@ -1769,17 +1914,19 @@ example in which the rule *Case1* has two target pattern model elements
 (*o_1* and *o_2*), with *o_1* having a reference to a Class2 model
 element defined (*linkToClass2*):
 
-`rule Case1 {`
-`   from`
-`       i : MM_A!ClassA`
-`   to`
-`       o_1 : MM_B!Class1 (`
-`           linkToClass2 <- o_2`
-`       ),`
-`       o_2 : MM_B!Class2 (`
-`           ...`
-`       )`
-`}`
+```
+rule Case1 {
+   from
+       i : MM_A!ClassA
+   to
+       o_1 : MM_B!Class1 (
+           linkToClass2 <- o_2
+       ),
+       o_2 : MM_B!Class2 (
+           ...
+       )
+}
+```
 
 The reference feature is here simply initialized with the local target
 pattern element that corresponds to the target model element.
@@ -1795,24 +1942,26 @@ model element matched by *Case2_R1* has a reference (*linkToClassB*) to
 the relevant *MM_A!ClassB* source model element, this assignment is
 expressed as follows:
 
-`rule Case2_R1 {`
-`   from`
-`       i : MM_A!ClassA`
-`   to`
-`       o_1 : MM_B!Class1 (`
-`           linkToClass2 <- i.linkToClassB`
-`       )`
-`}`
+```
+rule Case2_R1 {
+   from
+       i : MM_A!ClassA
+   to
+       o_1 : MM_B!Class1 (
+           linkToClass2 <- i.linkToClassB
+       )
+}
 
-`rule Case2_R2 {`
-`   from`
-`       i : MM_A!ClassB`
-`   to`
-`       o_1 : MM_B!Class2 (`
-`           ...`
-`       ),`
-`       ...`
-`}`
+rule Case2_R2 {
+   from
+       i : MM_A!ClassB
+   to
+       o_1 : MM_B!Class2 (
+           ...
+       ),
+       ...
+}
+```
 
 The reference is here initialized with the source model element that is
 matched by rule *Case2_R2* when generating the target model element
@@ -1832,28 +1981,30 @@ with the following example, which is similar to the previous one, except
 that the target model element to be assigned is not generated by the
 default target pattern of rule *Case3_R2*.
 
-`rule Case3_R1 {`
-`   from`
-`       i : MM_A!ClassA`
-`   to`
-`       o_1 : MM_B!Class1 (`
-`           linkToClass2 <- thisModule.resolveTemp(i.linkToClassB, 'o_n')`
-`       )`
-`}`
+```
+rule Case3_R1 {
+   from
+       i : MM_A!ClassA
+   to
+       o_1 : MM_B!Class1 (
+           linkToClass2 <- thisModule.resolveTemp(i.linkToClassB, 'o_n')
+       )
+}
 
-`rule Case3_R2 {`
-`   from`
-`       in : MM_A!ClassB`
-`   to`
-`       o_1 : MM_B!Class3 (`
-`           ...`
-`       ),`
-`       ...`
-`       o_n : MM_B!Class2 (`
-`           ...`
-`       ),`
-`       ...`
-`}`
+rule Case3_R2 {
+   from
+       in : MM_A!ClassB
+   to
+       o_1 : MM_B!Class3 (
+           ...
+       ),
+       ...
+       o_n : MM_B!Class2 (
+           ...
+       ),
+       ...
+}
+```
 
 Compared to the previous case, the reference is here initialized by
 invoking the operation *resolveTemp()* with the source model element
@@ -1867,12 +2018,16 @@ When several output models conform to the same metamodel, the *in*
 keyword allow to specify the output model name. Here is a sample
 transformation header:
 
-`create OUT1 : MM_B, OUT2 : MM_B from ... ;`
+```
+create OUT1 : MM_B, OUT2 : MM_B from ... ;
+```
 
 Below is an output pattern which creates elements in the OUT2 model:
 
-`to`
-`    o : MM_B!Class2 in OUT2`
+```
+to
+    o : MM_B!Class2 in OUT2
+```
 
 ### Iterative target pattern element
 
@@ -1896,14 +2051,16 @@ initialized.
 The following example aims to generate a number of distinct Cell model
 elements equal to the size of a collection:
 
-`using {`
-`   coll : Sequence(String) = Sequence{'a', 'b', 'c'};`
-`}`
-`to`
-`   cells : distinct Table!Cell foreach(e in coll)(`
-`       content <- e,`
-`       id <- coll->indexOf(e)`
-`   )`
+```
+using {
+   coll : Sequence(String) = Sequence{'a', 'b', 'c'};
+}
+to
+   cells : distinct Table!Cell foreach(e in coll)(
+       content <- e,
+       id <- coll->indexOf(e)
+   )
+```
 
 Note that the collection operation *indexOf* can be used here to compute
 a unique column *id* because the reference collection (*coll*) does not
@@ -1938,19 +2095,21 @@ to its targeted feature. This has two main consequences:
 The following example illustrates the way to assign a collection to
 feature in the scope of an iterative out pattern element:
 
-`using {`
-`   coll : Sequence(String) = Sequence{'a', 'b', 'c'};`
-`}`
-`to`
-`   lines : distinct Table!Line foreach(e in coll)(`
-`       id <- coll->indexOf(e),`
-`       cell_titles <-`
-`           Sequence{`
-`               Set{'PlayerA_Score1', 'PlayerB_Score1'},`
-`               Set{'PlayerA_Score2', 'PlayerB_Score2'},`
-`               Set{'PlayerA_Total', 'PlayerB_ Total', 'Total'}`
-`           }`
-`   )`
+```
+using {
+   coll : Sequence(String) = Sequence{'a', 'b', 'c'};
+}
+to
+   lines : distinct Table!Line foreach(e in coll)(
+       id <- coll->indexOf(e),
+       cell_titles <-
+           Sequence{
+               Set{'PlayerA_Score1', 'PlayerB_Score1'},
+               Set{'PlayerA_Score2', 'PlayerB_Score2'},
+               Set{'PlayerA_Total', 'PlayerB_ Total', 'Total'}
+           }
+   )
+```
 
 This example is quite similar to the previous one. Instead of generating
 some Cell model elements, it generates a Line model element for each
@@ -1994,20 +2153,22 @@ the target model element generated by the current iteration.
 The following code excerpt illustrates the different ways to refer to
 elements produced by iterative target pattern elements:
 
-`using {`
-`   coll : Sequence(String) = Sequence{'Score1', 'Score2', 'Total'};`
-`}`
-`to`
-`   tab : Table!Table (`
-`       lines <- t_lines`
-`   ),`
-`   t_lines : distinct Table!Line foreach(e in coll)(`
-`       id <- coll->indexOf(e),`
-`       caption <- line_captions`
-`   ),`
-`   line_captions : distinct Table!Caption foreach(e in coll)(`
-`       content <- e`
-`   )`
+```
+using {
+   coll : Sequence(String) = Sequence{'Score1', 'Score2', 'Total'};
+}
+to
+   tab : Table!Table (
+       lines <- t_lines
+   ),
+   t_lines : distinct Table!Line foreach(e in coll)(
+       id <- coll->indexOf(e),
+       caption <- line_captions
+   ),
+   line_captions : distinct Table!Caption foreach(e in coll)(
+       content <- e
+   )
+```
 
 This new example is inspired from the previous ones. The objective is
 here to create a Table model element, itself composed of Line model
@@ -2040,20 +2201,22 @@ related to the [Biblio
 metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"),
 illustrates this point:
 
-`helper def : id : Integer = 0;`
-`...`
-`rule Journal2Book {`
-`   from`
-`       j : Biblio!Journal`
-`   to`
-`       b : Biblio!Book (`
-`           ...`
-`       )`
-`   do {`
-`       thisModule.id <- thisModule.id + 1;`
-`       b.id <- thisModule.id;`
-`   }`
-`}`
+```
+helper def : id : Integer = 0;
+...
+rule Journal2Book {
+   from
+       j : Biblio!Journal
+   to
+       b : Biblio!Book (
+           ...
+       )
+   do {
+       thisModule.id <- thisModule.id + 1;
+       b.id <- thisModule.id;
+   }
+}
+```
 
 In this example, a global id variable is defined in the context of the
 ATL module, and initialized to zero. In order to associate each
@@ -2068,45 +2231,53 @@ element.
 
 Let a simple lazy rule:
 
-` lazy rule getCross {`
-`   from`
-`     i: ecore!EObject`
-`   to `
-`     rel: metamodel!Relationship (`
-`     )`
-` }`
+```
+lazy rule getCross {
+  from
+    i: ecore!EObject
+  to 
+    rel: metamodel!Relationship (
+    )
+}
+```
 
 We can call it from a matched rule as follows:
 
-` rule Example {`
-`   from `
-`     s : ecore!EObject`
-`   to `
-`     t : metamodel!Node (`
-`       name <- s.toString(),`
-`       edges <- thisModule.getCross(s)`
-`     )`
-` }`
+```
+rule Example {
+  from 
+    s : ecore!EObject
+  to 
+    t : metamodel!Node (
+      name <- s.toString(),
+      edges <- thisModule.getCross(s)
+    )
+}
+```
 
 If we want to call lazy rule multiple times:
 
-` rule Example {`
-`   from `
-`     s : ecore!EObject`
-`   to `
-`     t : metamodel!Node (`
-`       name <- s.toString(),`
-`       edges <- ecore!EClass.allInstancesFrom('yourmodel')->collect(e | thisModule.getCross(e))`
-`     )`
-`  }`
+```
+rule Example {
+  from 
+    s : ecore!EObject
+  to 
+    t : metamodel!Node (
+      name <- s.toString(),
+      edges <- ecore!EClass.allInstancesFrom('yourmodel')->collect(e | thisModule.getCross(e))
+    )
+}
+```
 
 ### Unique Lazy Rules
 
 Declaring a lazy rule as *unique*, with the following syntax:
 
-`unique lazy rule Example{`
-`     ...`
-`}`
+```
+unique lazy rule Example{
+     ...
+}
+```
 
 give it the following behavior:
 
@@ -2126,27 +2297,29 @@ Except for the entrypoint/endpoint called rule, this kind of rules must
 be explicitly called from an ATL imperative block. The specification of
 a called rule has to conform to the following syntax:
 
-`[entrypoint | endpoint]? rule rule_name`*`(`*`parameters''){`
-`   [using {`
-`       var1 : var_type1 = init_exp1;`
-`       ...`
-`       varn : var_typen = init_expn;`
-`   }]?`
-`   [to`
-`       out_var1 : out_type1 (`
-`           bindings1`
-`       ),`
-`       out_var2 : distinct out_type2 foreach(e in collection)(`
-`           bindings2`
-`       ),`
-`       ...`
-`       out_varn : out_typen (`
-`           bindingsn`
-`       )]?`
-`   [do {`
-`       statements`
-`   }]?`
-`}`
+```
+[entrypoint | endpoint]? rule rule_name*(*parameters''){
+   [using {
+       var1 : var_type1 = init_exp1;
+       ...
+       varn : var_typen = init_expn;
+   }]?
+   [to
+       out_var1 : out_type1 (
+           bindings1
+       ),
+       out_var2 : distinct out_type2 foreach(e in collection)(
+           bindings2
+       ),
+       ...
+       out_varn : out_typen (
+           bindingsn
+       )]?
+   [do {
+       statements
+   }]?
+}
+```
 
 A called rule is identified by its name (*rule_name*). A called rule
 name has to be unique within an ATL transformation, and must not collide
@@ -2185,15 +2358,17 @@ available sections are similar to those defined for matched rules:
 
 The following code excerpt, provides a called rule example:
 
-`helper def: metamodel : KM3!Metamodel = OclUndefined;`
-`...`
-`entrypoint rule Metamodel() {`
-`   to`
-`       t : KM3!Metamodel`
-`   do {`
-`       thisModule.metamodel <- t;`
-`   }`
-`}`
+```
+helper def: metamodel : KM3!Metamodel = OclUndefined;
+...
+entrypoint rule Metamodel() {
+   to
+       t : KM3!Metamodel
+   do {
+       thisModule.metamodel <- t;
+   }
+}
+```
 
 This called rule is defined as the transformation entry point. This
 means that it is executed between the initialization and the matching
@@ -2208,40 +2383,44 @@ during the transformation.
 There is two keywords introduced by rules inheritance: abstract and
 extends. They can be used like this:
 
-` abstract rule A {`
-`   from [fromA]`
-`   using [usingA]`
-`   to [toA]`
-`   do [doA]`
-` }`
-` rule B extends A {`
-`   from [fromB]`
-`   using [usingB]`
-`   to [toB]`
-`   do [doB]`
-` }`
-` rule C extends B {`
-`   from [fromC]`
-`   using [usingC]`
-`   to [toC]`
-`   do [doC]`
-` }`
+```
+abstract rule A {
+  from [fromA]
+  using [usingA]
+  to [toA]
+  do [doA]
+}
+rule B extends A {
+  from [fromB]
+  using [usingB]
+  to [toB]
+  do [doB]
+}
+rule C extends B {
+  from [fromC]
+  using [usingC]
+  to [toC]
+  do [doC]
+}
+```
 
 When ATL compiles this transformation, it is the same as if you gave
 this as input:
 
-` rule B {`
-`   from [fromB]`
-`   using [usingB]`
-`   to [toA.bindings union toB.bindings]`
-`   do [doB]`
-` }`
-` rule C {`
-`   from [fromC]`
-`   using [usingC]`
-`   to [toA.bindings union toB.bindings union toC.bindings]`
-`   do [doC]`
-` }`
+```
+rule B {
+  from [fromB]
+  using [usingB]
+  to [toA.bindings union toB.bindings]
+  do [doB]
+}
+rule C {
+  from [fromC]
+  using [usingC]
+  to [toA.bindings union toB.bindings union toC.bindings]
+  do [doC]
+}
+```
 
 However, there are some limitations and constraints. First, the compiler
 does not support multiple inheritances and it is not planned to be
@@ -2259,142 +2438,144 @@ implemented. Constraints are the following:
 Here is a complete example to illustrate. It is a KM3-copier, i.e. every
 model element from the source model is copied as-is to the target model:
 
-` module Copy;`
-` create OUT : MM from IN : MM;`
-` `
-` rule CopyDataType extends CopyClassifier {`
-`   from`
-`     s : MM!DataType`
-`   to`
-`     t : MM!DataType`
-` }`
-` `
-` rule CopyEnumeration extends CopyClassifier {`
-`   from`
-`     s : MM!Enumeration`
-`   to`
-`     t : MM!Enumeration (`
-`       literals <- s.literals`
-`     )`
-` }`
-` `
-` rule CopyParameter extends CopyTypedElement {`
-`   from`
-`     s : MM!Parameter`
-`   to`
-`     t : MM!Parameter`
-` }`
-` `
-` rule CopyReference extends CopyStructuralFeature {`
-`   from`
-`     s : MM!Reference`
-`   to`
-`     t : MM!Reference (`
-`       isContainer <- s.isContainer,`
-`       opposite <- s.opposite`
-`     )`
-` }`
-` `
-` rule CopyTypedElement extends CopyModelElement {`
-`   from`
-`     s : MM!TypedElement`
-`   to`
-`     t : MM!TypedElement (`
-`       lower <- s.lower,`
-`       upper <- s.upper,`
-`       isOrdered <- s.isOrdered,`
-`       isUnique <- s.isUnique,`
-`       type <- s.type`
-`     )`
-` }`
-` `
-` rule CopyOperation extends CopyTypedElement {`
-`   from`
-`     s : MM!Operation`
-`   to`
-`     t : MM!Operation (`
-`       parameters <- s.parameters`
-`     )`
-` }`
-` `
-` rule CopyAttribute extends CopyStructuralFeature {`
-`   from`
-`     s : MM!Attribute`
-`   to`
-`     t : MM!Attribute`
-` }`
-` `
-` rule CopyEnumLiteral extends CopyModelElement {`
-`   from`
-`     s : MM!EnumLiteral`
-`   to`
-`     t : MM!EnumLiteral`
-` }`
-` `
-` rule CopyPackage extends CopyModelElement {`
-`   from`
-`     s : MM!Package`
-`   to`
-`     t : MM!Package (`
-`       contents <- s.contents`
-`     )`
-` }`
-` `
-` rule CopyClass extends CopyClassifier {`
-`   from`
-`     s : MM!Class`
-`   to`
-`     t : MM!Class (`
-`       isAbstract <- s.isAbstract,`
-`       supertypes <- s.supertypes,`
-`       structuralFeatures <- s.structuralFeatures,`
-`       operations <- s.operations`
-`     )`
-` }`
-` `
-` rule CopyClassifier extends CopyModelElement {`
-`   from`
-`     s : MM!Classifier`
-`   to`
-`     t : MM!Classifier`
-` }`
-` `
-` abstract rule CopyModelElement extends CopyLocatedElement {`
-`   from`
-`     s : MM!ModelElement`
-`   to`
-`     t : MM!ModelElement (`
-`       name <- s.name`
-`     )`
-` }`
-` `
-` rule CopyMetamodel extends CopyLocatedElement {`
-`   from`
-`     s : MM!Metamodel`
-`   to`
-`     t : MM!Metamodel (`
-`       contents <- s.contents`
-`     )`
-` }`
-` `
-` abstract rule CopyLocatedElement {`
-`   from`
-`     s : MM!LocatedElement`
-`   to`
-`     t : MM!LocatedElement (`
-`       location <- s.location`
-`     )`
-` }`
-` `
-` rule CopyStructuralFeature extends CopyTypedElement {`
-`   from`
-`     s : MM!StructuralFeature`
-`   to`
-`     t : MM!StructuralFeature (`
-`       subsetOf <- s.subsetOf,`
-`       derivedFrom <- s.derivedFrom`
-`     )`
-` }`
+```
+module Copy;
+create OUT : MM from IN : MM;
+
+rule CopyDataType extends CopyClassifier {
+  from
+    s : MM!DataType
+  to
+    t : MM!DataType
+}
+
+rule CopyEnumeration extends CopyClassifier {
+  from
+    s : MM!Enumeration
+  to
+    t : MM!Enumeration (
+      literals <- s.literals
+    )
+}
+
+rule CopyParameter extends CopyTypedElement {
+  from
+    s : MM!Parameter
+  to
+    t : MM!Parameter
+}
+
+rule CopyReference extends CopyStructuralFeature {
+  from
+    s : MM!Reference
+  to
+    t : MM!Reference (
+      isContainer <- s.isContainer,
+      opposite <- s.opposite
+    )
+}
+
+rule CopyTypedElement extends CopyModelElement {
+  from
+    s : MM!TypedElement
+  to
+    t : MM!TypedElement (
+      lower <- s.lower,
+      upper <- s.upper,
+      isOrdered <- s.isOrdered,
+      isUnique <- s.isUnique,
+      type <- s.type
+    )
+}
+
+rule CopyOperation extends CopyTypedElement {
+  from
+    s : MM!Operation
+  to
+    t : MM!Operation (
+      parameters <- s.parameters
+    )
+}
+
+rule CopyAttribute extends CopyStructuralFeature {
+  from
+    s : MM!Attribute
+  to
+    t : MM!Attribute
+}
+
+rule CopyEnumLiteral extends CopyModelElement {
+  from
+    s : MM!EnumLiteral
+  to
+    t : MM!EnumLiteral
+}
+
+rule CopyPackage extends CopyModelElement {
+  from
+    s : MM!Package
+  to
+    t : MM!Package (
+      contents <- s.contents
+    )
+}
+
+rule CopyClass extends CopyClassifier {
+  from
+    s : MM!Class
+  to
+    t : MM!Class (
+      isAbstract <- s.isAbstract,
+      supertypes <- s.supertypes,
+      structuralFeatures <- s.structuralFeatures,
+      operations <- s.operations
+    )
+}
+
+rule CopyClassifier extends CopyModelElement {
+  from
+    s : MM!Classifier
+  to
+    t : MM!Classifier
+}
+
+abstract rule CopyModelElement extends CopyLocatedElement {
+  from
+    s : MM!ModelElement
+  to
+    t : MM!ModelElement (
+      name <- s.name
+    )
+}
+
+rule CopyMetamodel extends CopyLocatedElement {
+  from
+    s : MM!Metamodel
+  to
+    t : MM!Metamodel (
+      contents <- s.contents
+    )
+}
+
+abstract rule CopyLocatedElement {
+  from
+    s : MM!LocatedElement
+  to
+    t : MM!LocatedElement (
+      location <- s.location
+    )
+}
+
+rule CopyStructuralFeature extends CopyTypedElement {
+  from
+    s : MM!StructuralFeature
+  to
+    t : MM!StructuralFeature (
+      subsetOf <- s.subsetOf,
+      derivedFrom <- s.derivedFrom
+    )
+}
+```
 
 ## Rules usage
 
@@ -2452,8 +2633,10 @@ transformations, i.e. when source and target model share the same
 metamodel. Listing below shows how the header of a refactoring
 transformation on a ClassDiagram metamodel may look like.
 
-`module refiningSample;`
-`create OUT : ClassDiagram refining IN : ClassDiagram;`
+```
+module refiningSample;
+create OUT : ClassDiagram refining IN : ClassDiagram;
+```
 
 The ATL2010 compiler implements an in-place strategy, e.g., the changes
 are directly performed on the source model without making any copy of
@@ -2476,25 +2659,27 @@ keyword: DROP. The listing below shows and ATL 2010 refining
 transformation that reverses the prior introduced change in attributes
 visibility using the new *drop* keyword.
 
-`rule PrivateAttribute {`
-`  from`
-`      s : ClassDiagram!Attribute (s.isPrivate and`
-`          s.owner.op->exists(o|o.name = 'get' +`
-`          s.name.toUpperCase() and o.returnType = s.type)`
-`          )`
-`  to`
-`      t : ClassDiagram ! Attribute (`
-`          isPrivate <- false`
-`      )`
-`} `
-`rule DeleteOperation {`
-`  from`
-`      s : ClassDiagram!Operation (s.owner.attr`
-`          ->exists(a|a.name = s.name.toUpperCase().substring(3, s.name->size())`
-`              and a.isPrivate))`
-`  to`
-`      drop`
-`}`
+```
+rule PrivateAttribute {
+  from
+      s : ClassDiagram!Attribute (s.isPrivate and
+          s.owner.op->exists(o|o.name = 'get' +
+          s.name.toUpperCase() and o.returnType = s.type)
+          )
+  to
+      t : ClassDiagram ! Attribute (
+          isPrivate <- false
+      )
+} 
+rule DeleteOperation {
+  from
+      s : ClassDiagram!Operation (s.owner.attr
+          ->exists(a|a.name = s.name.toUpperCase().substring(3, s.name->size())
+              and a.isPrivate))
+  to
+      drop
+}
+```
 
 From the semantic point of view, we have to note that a deletion can
 easily generate a conflict with another modification. This happens
@@ -2544,27 +2729,29 @@ The listing below shows a refining transformation in ATL 2004 compiler
 that change the visibility of attributes and adds the corresponding
 getters.
 
-`rule PublicAttribute {`
-`  from`
-`      s : ClassDiagram!Attribute (`
-`          not s.isPrivate and`
-`          not s.owner.op->exists(o | o.name = 'get' +`
-`            s.name.toUpperCase() and o.returnType = s.type)`
-`      )`
-`  to`
-`      t : ClassDiagram!Attribute (`
-`          name <- s.name,`
-`          owner <- s.owner,`
-`          isPrivate <- true,`
-`          type <- s.type`
-`      ),`
-`      getter : ClassDiagram!Operation (`
-`          name <- 'get' + s.name.toUpperCase(),`
-`          owner <- s.owner,`
-`          isPrivate <- false,`
-`          returnType <- s.type`
-`      )`
-`}`
+```
+rule PublicAttribute {
+  from
+      s : ClassDiagram!Attribute (
+          not s.isPrivate and
+          not s.owner.op->exists(o | o.name = 'get' +
+            s.name.toUpperCase() and o.returnType = s.type)
+      )
+  to
+      t : ClassDiagram!Attribute (
+          name <- s.name,
+          owner <- s.owner,
+          isPrivate <- true,
+          type <- s.type
+      ),
+      getter : ClassDiagram!Operation (
+          name <- 'get' + s.name.toUpperCase(),
+          owner <- s.owner,
+          isPrivate <- false,
+          returnType <- s.type
+      )
+}
+```
 
 -   **ATL 2006:**
 
@@ -2601,7 +2788,9 @@ an ATL query unit must start with the declaration of its query element.
 The specification of this query element has to conform to the following
 syntax:
 
-`query `*`query_name`*` = `*`exp`*`;`
+```
+query <query_name> = <exp>;
+```
 
 There is no constraint on the naming of the query element. However, it
 is advised to give the query element the same name that the file in
@@ -2620,8 +2809,10 @@ primitive data types will have to be cast into strings) on which the
 operation [*writeTo()*](#String_data_type_operations "wikilink") can be
 called. As an example, it is possible to consider the following query:
 
-`query PersonNb =`
-`   MMPerson!Person.allInstances()->size().toString().writeTo('result.txt');`
+```
+query PersonNb =
+   MMPerson!Person.allInstances()->size().toString().writeTo('result.txt');
+```
 
 This query is executed on a MMPerson model containing a number of Person
 entities. The query first gets the set of all existing Person classes in
@@ -2656,14 +2847,16 @@ If required to be used in a different context that their initial one,
 the keywords can be escaped thanks to double quotes to be considered as
 any other strings. For example:
 
-`rule AtoB {`
-`       from`
-`               a : MM!A`
-`       to`
-`               b : MM!B (`
-`                  "from" <- a.source        `
-`               )`
-`}`
+```
+rule AtoB {
+       from
+               a : MM!A
+       to
+               b : MM!B (
+                  "from" <- a.source        
+               )
+}
+```
 
 # ATL Tips & Tricks
 
@@ -2691,47 +2884,24 @@ To solve the problem, the developer has to ensure that *ruleA* only
 matches purely A elements. This is achieved by filtering, in the source
 pattern of *ruleA*, the type of the elements to be matched by the rule:
 
-`rule ruleA {`
-`   from`
-`       a : MM!A (`
-`           a.oclIsTypeOf(MM!A)`
-`       )`
-`   ...`
+```
+rule ruleA {
+   from
+       a : MM!A (
+           a.oclIsTypeOf(MM!A)
+       )
+   ...
+```
 
 The OCL function *oclIsTypeOf* here tests whether the input model
 element is an instance of the metamodel element passed as parameter.
 
-<div style="">
-
 # See Also
 
-</div>
-<div style="">
-
 -   [Introduction](User_Guide_-_Introduction "wikilink")
-
-</div>
-<div style="">
-
 -   [Installation](User_Guide_-_Installation "wikilink")
-
-</div>
-<div style="">
-
 -   [Overview of the Atlas Transformation
     Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
-
-</div>
-<div style="">
-
 -   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
-
-</div>
-<div style="">
-
 -   [Building ATL Files With ANT And
     Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
-
-</div>
-
-[Category:ATL](Category:ATL "wikilink")
