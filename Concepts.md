@@ -137,5 +137,3 @@ using the semantics of the Ecore metametamodel.
 
 -   [Open Model CourseWare (OMCW) Available Resources: Teaching
     Material](https://wiki.eclipse.org/Open_Model_CourseWare_(OMCW))
-
-[Category:ATL](Category:ATL "wikilink")
