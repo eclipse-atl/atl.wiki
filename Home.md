@@ -30,49 +30,25 @@ Troubleshooter](ATL_Language_Troubleshooter "wikilink").
 
 -   [Here](User_Guide_-_Installation "wikilink") you can find
     documentation about ATL installation
--   2023-06-26: [ATL
-    4.8.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.8.0)
--   2023-02-27: [ATL
-    4.7.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.7.0)
--   2022-05-02: [ATL
-    4.6.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.6.0)
--   2021-10-18: [ATL
-    4.5.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.5.0)
--   2021-05-03: [ATL
-    4.4.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.4.0)
--   2021-02-22: [ATL
-    4.3.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.3.0)
--   2020-06-22: [ATL
-    4.2.1](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.2.1)
--   2019-12-18: [ATL
-    4.2.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.2.0)
--   2019-09-02: [ATL
-    4.1.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.1.0)
--   2018-12-10: [ATL
-    4.0.1](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.0.1)
--   2018-06-27: [ATL
-    4.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.0)
--   2017-06-28: [ATL
-    3.8.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/3.8.0)
--   2016-06-22: [ATL
-    3.7.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/3.7.0)
--   2015-06-24: [ATL 3.6.0 New &
-    Noteworthy](ATL_3.6.0_New_and_Noteworthy "wikilink")
--   2014-06-25: [ATL 3.5.0 New &
-    Noteworthy](ATL_3.5.0_New_and_Noteworthy "wikilink")
--   2013-06-26: [ATL 3.4.0 New &
-    Noteworthy](ATL_3.4.0_New_and_Noteworthy "wikilink")
--   2012-06-27: [ATL 3.3.0 New &
-    Noteworthy](ATL_3.3.0_New_and_Noteworthy "wikilink")
--   2011-06-23: [ATL 3.2.0 New &
-    Noteworthy](ATL_3.2.0_New_and_Noteworthy "wikilink")
--   2010-06-23: [ATL 3.1.0 New &
-    Noteworthy](ATL_3.1.0_New_and_Noteworthy "wikilink")
--   2009-06-22: [ATL 3.0.0 New &
-    Noteworthy](ATL_3.0.0_New_and_Noteworthy "wikilink")
--   2008-06-10: [ATL 2.0.0 New &
-    Noteworthy](ATL_2.0.0_New_and_Noteworthy "wikilink")
--   [ATL 2 beta notes](ATL_2_beta_notes "wikilink")
+-   Recent releases are listed on the [ATL project page](https://projects.eclipse.org/projects/modeling.mmt.atl)
+-   Older release notes
+    -   2015-06-24: [ATL 3.6.0 New &
+        Noteworthy](ATL_3.6.0_New_and_Noteworthy "wikilink")
+    -   2014-06-25: [ATL 3.5.0 New &
+        Noteworthy](ATL_3.5.0_New_and_Noteworthy "wikilink")
+    -   2013-06-26: [ATL 3.4.0 New &
+        Noteworthy](ATL_3.4.0_New_and_Noteworthy "wikilink")
+    -   2012-06-27: [ATL 3.3.0 New &
+        Noteworthy](ATL_3.3.0_New_and_Noteworthy "wikilink")
+    -   2011-06-23: [ATL 3.2.0 New &
+        Noteworthy](ATL_3.2.0_New_and_Noteworthy "wikilink")
+    -   2010-06-23: [ATL 3.1.0 New &
+        Noteworthy](ATL_3.1.0_New_and_Noteworthy "wikilink")
+    -   2009-06-22: [ATL 3.0.0 New &
+        Noteworthy](ATL_3.0.0_New_and_Noteworthy "wikilink")
+    -   2008-06-10: [ATL 2.0.0 New &
+        Noteworthy](ATL_2.0.0_New_and_Noteworthy "wikilink")
+    -   [ATL 2 beta notes](ATL_2_beta_notes "wikilink")
 
 ### Using ATL
 
@@ -122,16 +98,12 @@ There are several ways to contribute to ATL:
 
 ### Release Reviews
 
--   [ATL 3.6.0 Release Review
-    materials](https://projects.eclipse.org/projects/modeling.mmt.atl/reviews/3.6.0-release-review)
--   [ATL 3.5.0 Release Review
-    materials](https://projects.eclipse.org/projects/modeling.mmt.atl/reviews/3.5.0-release-review)
--   [ATL 3.4.0 Release Review
-    materials](https://projects.eclipse.org/projects/modeling.mmt.atl/reviews/3.4.0-release-review)
--   [ATL 3.3.0 Release Review
-    materials](ReleaseReview_Juno "wikilink")
--   [ATL 3.2.0 Release Review
-    materials](ReleaseReview_Indigo "wikilink")
+-   Recent release reviews can be accessed from the [ATL project page](https://projects.eclipse.org/projects/modeling.mmt.atl)
+-   Older release reviews
+    -   [ATL 3.3.0 Release Review
+        materials](ReleaseReview_Juno "wikilink")
+    -   [ATL 3.2.0 Release Review
+        materials](ReleaseReview_Indigo "wikilink")
 
 ## Presentations about ATL
 
