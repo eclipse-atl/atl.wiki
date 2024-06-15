@@ -132,7 +132,7 @@ it always includes the latest bugfixes.
 
 First, make sure your Eclipse project has the ATL nature. This can be
 achieved by [creating a new ATL
-project](ATL/User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").
+project](User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").
 
 To use EMFTVM for your ATL transformations, just add
 "`-- @atlcompiler emftvm`" on the first line of your ATL module to
@@ -994,7 +994,7 @@ the EMFTVM runtime:
 ### In-place transformation
 
 ATL/EMFTVM supports in-place transformation through **[refining
-mode](ATL/User_Guide_-_The_ATL_Language#ATL_Refining_Mode "wikilink")**
+mode](User_Guide_-_The_ATL_Language#ATL_Refining_Mode "wikilink")**
 since January 4th, 2013. Refining mode allows one to write an in-place
 transformation as if it were a copy transformation, where all unmatched
 elements are copied by default. This is different from the [recursive
@@ -1232,7 +1232,7 @@ The source data for this graph can be found at
 EMFTVM provides some [additional
 API](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.m2m.atl.doc%2Freferences%2Fjavadoc%2Findex.html)
 over-and-above the [built-in data
-types](ATL/User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
+types](User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
 [ATL Standard Library](ATL_Standard_Library "wikilink").
 
 -   First of all, EMFTVM is based on [OCL
@@ -1315,12 +1315,12 @@ types](ATL/User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     *<expr>* mapped to the Set of elements *e* that produced the
     *<expr>* value (*Map(OclAny, Set(OclAny))*). It is an implementation
     of the [Object
-    indexing](ATL/Design_Patterns#Object_indexing "wikilink") design
+    indexing](Design_Patterns#Object_indexing "wikilink") design
     pattern.
 -   *mappedBySingle(e \| <expr>)* returns a Map of the return values of
     *<expr>* mapped to a single element *e* that produced the *<expr>*
     value (*Map(OclAny, OclAny)*). It is an implementation of the
-    [Object indexing](ATL/Design_Patterns#Object_indexing "wikilink")
+    [Object indexing](Design_Patterns#Object_indexing "wikilink")
     design pattern, meant for situations where only one element *e* in
     the collection produces the specified *<expr>* value.
 
@@ -1338,12 +1338,12 @@ types](ATL/User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     *<expr>* mapped to the Set of elements *e* that produced the
     *<expr>* value (*Map(OclAny, Set(OclAny))*). It is an implementation
     of the [Object
-    indexing](ATL/Design_Patterns#Object_indexing "wikilink") design
+    indexing](Design_Patterns#Object_indexing "wikilink") design
     pattern.
 -   *mappedBySingle(e \| <expr>)* returns a Map of the return values of
     *<expr>* mapped to a single element *e* that produced the *<expr>*
     value (*Map(OclAny, OclAny)*). It is an implementation of the
-    [Object indexing](ATL/Design_Patterns#Object_indexing "wikilink")
+    [Object indexing](Design_Patterns#Object_indexing "wikilink")
     design pattern, meant for situations where only one element *e* in
     the collection produces the specified *<expr>* value.
 
@@ -1361,12 +1361,12 @@ types](ATL/User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     *<expr>* mapped to the Set of elements *e* that produced the
     *<expr>* value (*Map(OclAny, Set(OclAny))*). It is an implementation
     of the [Object
-    indexing](ATL/Design_Patterns#Object_indexing "wikilink") design
+    indexing](Design_Patterns#Object_indexing "wikilink") design
     pattern.
 -   *mappedBySingle(e \| <expr>)* returns a Map of the return values of
     *<expr>* mapped to a single element *e* that produced the *<expr>*
     value (*Map(OclAny, OclAny)*). It is an implementation of the
-    [Object indexing](ATL/Design_Patterns#Object_indexing "wikilink")
+    [Object indexing](Design_Patterns#Object_indexing "wikilink")
     design pattern, meant for situations where only one element *e* in
     the collection produces the specified *<expr>* value.
 
@@ -1399,12 +1399,12 @@ types](ATL/User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     *<expr>* mapped to the Set of elements *e* that produced the
     *<expr>* value (*Map(OclAny, Set(OclAny))*). It is an implementation
     of the [Object
-    indexing](ATL/Design_Patterns#Object_indexing "wikilink") design
+    indexing](Design_Patterns#Object_indexing "wikilink") design
     pattern.
 -   *mappedBySingle(e \| <expr>)* returns a Map of the return values of
     *<expr>* mapped to a single element *e* that produced the *<expr>*
     value (*Map(OclAny, OclAny)*). It is an implementation of the
-    [Object indexing](ATL/Design_Patterns#Object_indexing "wikilink")
+    [Object indexing](Design_Patterns#Object_indexing "wikilink")
     design pattern, meant for situations where only one element *e* in
     the collection produces the specified *<expr>* value.
 

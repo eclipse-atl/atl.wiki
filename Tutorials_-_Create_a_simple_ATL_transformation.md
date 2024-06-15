@@ -63,7 +63,7 @@ SDK**, then clicking the **Installation Details** button, and under the
 ![Image:ATLPlugins.jpg](ATLPlugins.jpg "Image:ATLPlugins.jpg")
 
 *If you have any problem, please refer to the [User
-Guide](ATL/User_Guide_-_Installation "wikilink") for further information
+Guide](User_Guide_-_Installation "wikilink") for further information
 about ATL installation.*
 
 # Create a new ATL project
@@ -88,7 +88,7 @@ The project should now appear on your projects list.
 
 *The User Guide also provides a detailled section for [the creation of a
 new ATL
-project](ATL/User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").*
+project](User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").*
 
 # The metamodels
 
@@ -113,7 +113,7 @@ metamodel.
 Now we need to fill these files.
 
 *(Note that the User Guide shows other [metamodels
-examples](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Examples_metamodels "wikilink").)*
+examples](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Examples_metamodels "wikilink").)*
 
 ## The Families metamodel
 
@@ -378,8 +378,8 @@ second rule, whereas this time it takes only the female members.
 Note that the ATL editor provides syntax highlighting, and indentation
 much better than what you can see above. Besides, you can find help on
 what we saw above on the User Guide,
-[here](ATL/User_Guide_-_The_ATL_Tools#Content_assist "wikilink") and
-[here](ATL/User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink").
+[here](User_Guide_-_The_ATL_Tools#Content_assist "wikilink") and
+[here](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink").
 
 # The sample families model file
 
@@ -452,7 +452,7 @@ browse within your project, you can save this configuration in a file
 ![Image:RunConfiguration_step4.jpg](RunConfiguration_step4.jpg "Image:RunConfiguration_step4.jpg")
 
 You can found help on how to compile an ATL file on the User Guide,
-[here](ATL/User_Guide_-_The_ATL_Tools#Compiling_an_ATL_file "wikilink").
+[here](User_Guide_-_The_ATL_Tools#Compiling_an_ATL_file "wikilink").
 
 # Running the transformation
 
@@ -478,7 +478,7 @@ Here is what you should get if you open it with a text editor:
 </xmi:XMI>
 
 Running an ATL launch configuration is explained on the User Guide,
-[here](ATL/User_Guide_-_The_ATL_Tools#Running_an_ATL_launch_configuration "wikilink")
+[here](User_Guide_-_The_ATL_Tools#Running_an_ATL_launch_configuration "wikilink")
 
 This is the end of this basic example. Further documentation, examples,
 and help can be found on the ATL website: <http://www.eclipse.org/atl/>.
@@ -490,7 +490,7 @@ and help can be found on the ATL website: <http://www.eclipse.org/atl/>.
 </div>
 <div style="">
 
--   [List of the tutorials](ATL/Tutorials "wikilink")
+-   [List of the tutorials](Tutorials "wikilink")
 
 </div>
 

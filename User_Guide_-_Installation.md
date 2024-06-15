@@ -43,7 +43,7 @@ The ATL SDK build enables to:
 -   access the source code of installed ATL plugins
 
 To install ATL from CVS, please refer to the [Developer
-Guide](ATL/Developer_Guide#Install_ATL_from_CVS "wikilink").
+Guide](Developer_Guide#Install_ATL_from_CVS "wikilink").
 
 <div style="">
 
@@ -52,29 +52,29 @@ Guide](ATL/Developer_Guide#Install_ATL_from_CVS "wikilink").
 </div>
 <div style="">
 
--   [Introduction](ATL/User_Guide_-_Introduction "wikilink")
+-   [Introduction](User_Guide_-_Introduction "wikilink")
 
 </div>
 <div style="">
 
 -   [Overview of the Atlas Transformation
-    Language](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Language](ATL/User_Guide_-_The_ATL_Language "wikilink")
+-   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Tools](ATL/User_Guide_-_The_ATL_Tools "wikilink")
+-   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
 
 </div>
 <div style="">
 
 -   [Building ATL Files With ANT And
-    Maven](ATL/User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
+    Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
 
 </div>
 

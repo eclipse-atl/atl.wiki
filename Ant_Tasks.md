@@ -3,7 +3,7 @@ This page describes the obsolete
 [org.eclipse.gmt.am3.tools.ant](http://dev.eclipse.org/viewcvs/indextech.cgi/org.eclipse.gmt/AM3/org.eclipse.gmt.am3.tools.ant/)
 plugin of [AM3](AM3 "wikilink"). The new ATL ant tasks are documented
 [in the ATL user
-guide](ATL/User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
+guide](User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
 Documentation for the standard ant tasks can be found in the [ant
 manual](http://ant.apache.org/manual/).
 

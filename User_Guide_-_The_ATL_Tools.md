@@ -154,7 +154,7 @@ displayed in the Console view.
 
 The Console view displays the messages that may be written from the ATL
 code, using for instance the string operation
-[*println()*](ATL/User_Guide_-_The_ATL_Language#String_data_type_operations "wikilink").
+[*println()*](User_Guide_-_The_ATL_Language#String_data_type_operations "wikilink").
 It also displays the error messages that may be raised by the execution
 of incorrect ATL programs. Note that these displayed error messages may
 provide useful information while trying to identify errors within faulty
@@ -335,7 +335,7 @@ file (an ATL module, query or library), the name of the source and
 target model and metamodel variables as well as the name of the
 libraries that will be required for the ATL program to run. From these
 data, the wizard generates the ATL file with the [header
-section](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
+section](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
 that corresponds to the provided information.
 
 You can optionally set the metamodels URIs or paths in order to directly
@@ -354,7 +354,7 @@ explicitly associated with the *.atl* extension.
 
 Once the ATL file has been created, the developer has to manually edit
 the [header
-section](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
+section](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
 of the ATL file. Note that the constraints on the naming of the declared
 model and metamodel variables still have to be respected when editing an
 ATL header from scratch.
@@ -1097,7 +1097,7 @@ the element in which the context is declared. Except for arguments, the
 set of visible variables is similar in the scope of an ATL attribute.
 
 During the [matching
-phase](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
+phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
 of a transformation execution, the variables visible in the context of a
 matched rule include the source pattern element variable along with the
 variables and iterators that may be declared in the scope of the source
@@ -1141,29 +1141,29 @@ references defined by these elements.
 </div>
 <div style="">
 
--   [Introduction](ATL/User_Guide_-_Introduction "wikilink")
+-   [Introduction](User_Guide_-_Introduction "wikilink")
 
 </div>
 <div style="">
 
--   [Installation](ATL/User_Guide_-_Installation "wikilink")
+-   [Installation](User_Guide_-_Installation "wikilink")
 
 </div>
 <div style="">
 
 -   [Overview of the Atlas Transformation
-    Language](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Language](ATL/User_Guide_-_The_ATL_Language "wikilink")
+-   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
 
 </div>
 <div style="">
 
 -   [Building ATL Files With ANT And
-    Maven](ATL/User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
+    Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
 
 </div>
 

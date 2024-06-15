@@ -11,6 +11,6 @@ website: <http://www.eclipse.org/atl/>.
 # List of the tutorials
 
 -   [Create a simple ATL
-    transformation](ATL/Tutorials_-_Create_a_simple_ATL_transformation "wikilink")
+    transformation](Tutorials_-_Create_a_simple_ATL_transformation "wikilink")
 
 [Category:ATL](Category:ATL "wikilink")

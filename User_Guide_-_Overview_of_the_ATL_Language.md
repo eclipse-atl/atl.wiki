@@ -13,7 +13,7 @@ by means of ATL *modules*. Besides modules, the ATL transformation
 language also enables developers to create model to primitive data type
 programs. These units are called ATL *queries*. The aim of a query is to
 compute a
-[primitive](ATL/User_Guide_-_The_ATL_Language#Primitive_data_types "wikilink")
+[primitive](User_Guide_-_The_ATL_Language#Primitive_data_types "wikilink")
 value, such as a string or an integer, from source models. Finally, the
 ATL language also offers the possibility to develop independent ATL
 *libraries* that can be imported from the different types of ATL units,
@@ -70,7 +70,7 @@ the following elements:
 Helpers and rules do not belong to specific sections in an ATL
 transformation. They may be declared in any order with respect to
 certain conditions (see [ATL
-Helpers](ATL/User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
 section for further details). These four distinct element types are now
 detailed in the following subsections.
 
@@ -142,7 +142,7 @@ maximum of two integer values: the contextual integer and an additional
 integer value which is passed as parameter. The declaration of such a
 helper will look like (detail of the helper code is not interesting at
 this stage, please refer to [ATL
-Helpers](ATL/User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
 section for further details):
 
 `helper context Integer def : max(x : Integer) : Integer = ...;`
@@ -167,7 +167,7 @@ defined above:
 Note that several helpers may have the same name in a single
 transformation. However, helpers with a same name must have distinct
 signatures to be distinguishable by the ATL engine (see [ATL
-Helpers](ATL/User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
 section for further details). The ATL language also makes it possible to
 define attributes. An attribute helper is a specific kind of helper that
 accepts no parameters, and that is defined either in the context of the
@@ -234,7 +234,7 @@ this matching type. In many cases, the developer will be interested in
 matching only a subset of the source elements that conform to the
 matching type. This is simply achieved by specifying an optional
 condition (expressed as an ATL expression, see [OCL Declarative
-Expressions](ATL/User_Guide_-_The_ATL_Language#OCL_Declarative_Expressions "wikilink")
+Expressions](User_Guide_-_The_ATL_Language#OCL_Declarative_Expressions "wikilink")
 section for further details) within the rule source pattern. By this
 mean, the rule will only generate target elements for the source model
 elements that both conform to the matching type and verify the specified
@@ -412,7 +412,7 @@ initialization of these module attributes may make use of attributes
 that are defined in the context of source model elements. This implies
 these new attributes to be also initialized during the module
 initialization phase. If an entry point [called
-rule](ATL/User_Guide_-_The_ATL_Language#Called_Rules "wikilink") has
+rule](User_Guide_-_The_ATL_Language#Called_Rules "wikilink") has
 been defined in the scope of the ATL module, the code of this rule
 (including target model elements generation) is executed after the
 initialization of the ATL module attributes.
@@ -432,7 +432,7 @@ during the previous step. At this stage, each allocated target model
 element is initialized by executing the code of the bindings that are
 associated with the target pattern element the element comes from. Note
 that this phase allows invocations of the
-[resolveTemp()](ATL/User_Guide_-_The_ATL_Language#The_ATL_Module_data_type "wikilink")
+[resolveTemp()](User_Guide_-_The_ATL_Language#The_ATL_Module_data_type "wikilink")
 operation that is defined in the context of the ATL module. The
 imperative code section that can be specified in the scope of a matched
 rule is executed once the rule initialization step has completed. This
@@ -448,7 +448,7 @@ on the source model.
 # ATL Query
 
 An ATL query consists in a model to [primitive
-type](ATL/User_Guide_-_The_ATL_Language#Primitive_data_types "wikilink")
+type](User_Guide_-_The_ATL_Language#Primitive_data_types "wikilink")
 value transformation. An ATL query can be viewed as an operation that
 computes a primitive value from a set of source models. The most common
 use of ATL queries is the generation of a textual output (encoded into a
@@ -521,28 +521,28 @@ within an ATL library.
 </div>
 <div style="">
 
--   [Introduction](ATL/User_Guide_-_Introduction "wikilink")
+-   [Introduction](User_Guide_-_Introduction "wikilink")
 
 </div>
 <div style="">
 
--   [Installation](ATL/User_Guide_-_Installation "wikilink")
+-   [Installation](User_Guide_-_Installation "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Language](ATL/User_Guide_-_The_ATL_Language "wikilink")
+-   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Tools](ATL/User_Guide_-_The_ATL_Tools "wikilink")
+-   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
 
 </div>
 <div style="">
 
 -   [Building ATL Files With ANT And
-    Maven](ATL/User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
+    Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
 
 </div>
 

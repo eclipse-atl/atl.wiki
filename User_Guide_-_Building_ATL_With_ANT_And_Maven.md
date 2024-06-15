@@ -193,23 +193,23 @@ the project's classpath. For example your Manifest.MF may need:
 
 <div style="">
 
--   [Introduction](ATL/User_Guide_-_Introduction "wikilink")
+-   [Introduction](User_Guide_-_Introduction "wikilink")
 
 </div>
 <div style="">
 
 -   [Overview of the Atlas Transformation
-    Language](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Language](ATL/User_Guide_-_The_ATL_Language "wikilink")
+-   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Tools](ATL/User_Guide_-_The_ATL_Tools "wikilink")
+-   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
 
 </div>
 

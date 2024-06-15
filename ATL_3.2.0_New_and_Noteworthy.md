@@ -36,4 +36,4 @@ explicit way to specify in the transformation that a matched element has
 to be removed.
 
 You can find more details about refining mode
-[here](ATL/User_Guide_-_The_ATL_Language#ATL_Refining_Mode "wikilink").
+[here](User_Guide_-_The_ATL_Language#ATL_Refining_Mode "wikilink").

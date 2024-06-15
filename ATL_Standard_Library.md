@@ -21,7 +21,7 @@ part) are implemented in
 
 ## EMFTVM Implementation
 
-In [EMFTVM](ATL/EMFTVM "wikilink"), the ATL standard library is
+In [EMFTVM](EMFTVM "wikilink"), the ATL standard library is
 implemented in classes of the package.
 
 Most operations on concrete collections are implemented in the

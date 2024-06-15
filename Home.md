@@ -6,8 +6,6 @@ Tools). ATL is part of the [AMMA](AMMA "wikilink") platform.
 
 [[AtlLogo.png|ATL Logo]]
 
-__TOC__
-
 ## Questions and Discussions About ATL Usage
 
 Questions and discussions about the usage of ATL should take place on
@@ -80,11 +78,11 @@ Troubleshooter](ATL_Language_Troubleshooter "wikilink").
 
 A number of pages can help you developing transformations in ATL:
 
--   [An Introduction to ATL Concepts](ATL/Concepts "wikilink")
--   [ATL User Documentation](ATL/User_Guide "wikilink")
--   [ATL Developer Documentation](ATL/Developer_Guide "wikilink")
--   [ATL Most Frequently Asked Questions](ATL/Howtos "wikilink")
--   [Tutorials on how to use ATL](ATL/Tutorials "wikilink")
+-   [An Introduction to ATL Concepts](Concepts "wikilink")
+-   [ATL User Documentation](User_Guide "wikilink")
+-   [ATL Developer Documentation](Developer_Guide "wikilink")
+-   [ATL Most Frequently Asked Questions](Howtos "wikilink")
+-   [Tutorials on how to use ATL](Tutorials "wikilink")
 
 And here are some additional wiki pages:
 
@@ -96,18 +94,18 @@ And here are some additional wiki pages:
     Documentation](ATL_Superimposition "wikilink")
 -   [ATL Compatibility](ATL_Compatibility "wikilink"): how to resolve
     ATL compatiblity issues
--   [ATL EMFTVM](ATL/EMFTVM "wikilink"): the ATL research VM & compiler
+-   [ATL EMFTVM](EMFTVM "wikilink"): the ATL research VM & compiler
 
 ### Contributing to ATL
 
 There are several ways to contribute to ATL:
 
 -   [Contributing to the Zoo (or library) of ATL
-    Transformations](ATL/How_to_Contribute_to_ATL_Transformations_Zoo "wikilink").
+    Transformations](How_to_Contribute_to_ATL_Transformations_Zoo "wikilink").
 -   Contributing an [ATL Use
     Case](http://www.eclipse.org/atl/usecases/): you should follow the
     instructions to [contribute to the ATL Transformations
-    Zoo](ATL/How_to_Contribute_to_ATL_Transformations_Zoo "wikilink"),
+    Zoo](How_to_Contribute_to_ATL_Transformations_Zoo "wikilink"),
     and additionally submit an page that describes your use case (see
     for an example).
 -   Contributing code:
@@ -134,9 +132,9 @@ There are several ways to contribute to ATL:
 -   [ATL 3.4.0 Release Review
     materials](https://projects.eclipse.org/projects/modeling.mmt.atl/reviews/3.4.0-release-review)
 -   [ATL 3.3.0 Release Review
-    materials](ATL/ReleaseReview/Juno "wikilink")
+    materials](ReleaseReview/Juno "wikilink")
 -   [ATL 3.2.0 Release Review
-    materials](ATL/ReleaseReview/Indigo "wikilink")
+    materials](ReleaseReview/Indigo "wikilink")
 
 ## Presentations about ATL
 

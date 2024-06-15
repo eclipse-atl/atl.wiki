@@ -12,9 +12,9 @@ The ATL development environment provides several base ways of launching
 transformations:
 
 -   by specifying a [launch
-    configuration](ATL/User_Guide_-_The_ATL_Tools#Setting_up_an_ATL_run_launch_configuration "wikilink"),
+    configuration](User_Guide_-_The_ATL_Tools#Setting_up_an_ATL_run_launch_configuration "wikilink"),
 -   by writing an ant script using the [ATL-specific ANT
-    tasks](ATL/User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
+    tasks](User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
 
 ### ATL API & Services
 
@@ -22,7 +22,7 @@ However, notably for integration purposes in Eclipse solutions, it is
 necessary to launch transformations by mean of Java code.
 
 This is why ATL directly provides in addition a [dedicated API and core
-services](ATL/Developer_Guide#Core_API "wikilink") enabling to run ATL
+services](Developer_Guide#Core_API "wikilink") enabling to run ATL
 transformations programmatically, including the loading (injection) and
 saving (extraction) of corresponding required metamodels and models.
 
@@ -46,7 +46,7 @@ These two ATL transformation/query can be found from
 [here](http://www.eclipse.org/atl/atlTransformations/#KM32DOT).
 
 Then, an ANT script makes use of the
-[atl.saveModel](ATL/User_Guide_-_The_ATL_Tools#Task_atl.saveModel "wikilink")
+[atl.saveModel](User_Guide_-_The_ATL_Tools#Task_atl.saveModel "wikilink")
 task with an ATL extractor pointing to the DOT2Text.atl transformation.
 
 ### Using other tools
@@ -117,7 +117,7 @@ Injecting XML files as XML models or extracting XML models as XML files
 can be performed thanks to the the
 [org.eclipse.m2m.atl.projectors.xml](https://dev.eclipse.org/svnroot/modeling/org.eclipse.mdt.modisco/incubation/trunk/am3/plugins/trunk/org.eclipse.m2m.atl.projectors.xml/)
 plugin and [ATL-specific ANT
-tasks](ATL/User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
+tasks](User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink").
 
 A version of this plugin built for the Juno ATL version can be
 downloaded from
@@ -148,9 +148,9 @@ model that can then be extracted (see documentation of scenario for more
 details and README.txt in zip file for directions). The process of
 transforming a model to XML then extracting it can be automated using
 [ATL-specific ANT
-tasks](ATL/User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink") and the
+tasks](User_Guide_-_The_ATL_Tools#ATL_ant_tasks "wikilink") and the
 *org.eclipse.m2m.atl.projectors.xml* plugin (see [previous
-section](ATL/Howtos#How_can_I_handle_arbitrary_XML_documents? "wikilink")).
+section](Howtos#How_can_I_handle_arbitrary_XML_documents? "wikilink")).
 
 ## How can I implement my own injector or extractor?
 
@@ -161,13 +161,13 @@ injection/extraction.
 
 Injectors and extractors may be then used programmatically or via
 ATL-specific ANT tasks
-[atl.loadModel](ATL/User_Guide_-_The_ATL_Tools#Task_atl.loadModel "wikilink")
+[atl.loadModel](User_Guide_-_The_ATL_Tools#Task_atl.loadModel "wikilink")
 and
-[atl.saveModel](ATL/User_Guide_-_The_ATL_Tools#Task_atl.saveModel "wikilink").
+[atl.saveModel](User_Guide_-_The_ATL_Tools#Task_atl.saveModel "wikilink").
 
 To be usable in practice, an injector/extractor must implement the
 IInjector/IExtractor interface (cf. [ATL Core API
-documentation](ATL/Developer_Guide#Core_API "wikilink")), as shown by
+documentation](Developer_Guide#Core_API "wikilink")), as shown by
 the [XML injector/extractor
 example](https://dev.eclipse.org/svnroot/modeling/org.eclipse.mdt.modisco/incubation/trunk/am3/plugins/trunk/org.eclipse.m2m.atl.projectors.xml/src/org/eclipse/m2m/atl/projectors/xml/)
 for instance. It must also declare explicitly the use of the specific
@@ -186,11 +186,11 @@ ATL allows to transform such UML models as any other EMF models.
 The UML2 metamodel must be loaded from the EMF registry (i.e., by
 namespace URI). This can be done using the "EMF Registry..." button of
 the ATL launch configuration, or using the nsURI attribute of the
-[atl.loadModel](ATL/User_Guide_-_The_ATL_Tools#Task_atl.loadModel "wikilink")
+[atl.loadModel](User_Guide_-_The_ATL_Tools#Task_atl.loadModel "wikilink")
 task.
 
 Usage of [content
-assist](ATL/User_Guide_-_The_ATL_Tools#Content_assist "wikilink") (i.e.,
+assist](User_Guide_-_The_ATL_Tools#Content_assist "wikilink") (i.e.,
 code completion) is especially useful with big metamodels like UML2.
 
 ## How can I retrieve tagged values from stereotyped UML model elements?

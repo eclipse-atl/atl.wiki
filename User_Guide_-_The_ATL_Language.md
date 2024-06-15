@@ -3,7 +3,7 @@
 
 This section is dedicated to the description of the ATL language. As
 introduced in [Overview of the Atlas Transformation
-Language](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink"),
+Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink"),
 the language enables to define three kinds of ATL units: the ATL
 transformation modules, the ATL queries and the ATL libraries. According
 to their type, these different kinds of units may be composed of a
@@ -151,7 +151,7 @@ Note that, as it is defined in the scope of the ATL module, this
 operation must be called from the variable *thisModule*. The
 *resolveTemp* operation must not be called before the completion of the
 [matching
-phase](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink").
+phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink").
 This means that the operation can be called from:
 
 -   the *target pattern* and *do* sections of any matched rule;
@@ -162,7 +162,7 @@ This means that the operation can be called from:
 ATL developers may note that the operation call does not specify the
 matched rule from which the generated target model element comes from.
 However, as explained in the
-[Rules](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Rules "wikilink")
+[Rules](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Rules "wikilink")
 section, a source model element should not be matched by more than one
 matched rule. As a consequence, the concerned matched rule can be
 derived from the specified source model element.
@@ -320,7 +320,7 @@ debugging purposes:
     function writes the new content over this existing file;
 -   *println()* writes the *self* string onto the default output, that
     is the [Eclipse
-    console](ATL/User_Guide_-_The_ATL_Tools#Console "wikilink").
+    console](User_Guide_-_The_ATL_Tools#Console "wikilink").
 
 Note that these two functions are provided as temporary solutions as the
 ATL toolkit does still not provide any integrated solution for the
@@ -772,7 +772,7 @@ conform to the following syntax:
 Note that the order in which the different parts are declared is not
 significant. As an example, it is possible to consider the declaration
 of a tuple type associating an Author model element from the [MMAuthor
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink")
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink")
 with a couple of strings encoding the title of a book and the name of
 the editor of this book:
 
@@ -870,7 +870,7 @@ several metamodel at once.
 A model element has a number of features that can be either attributes
 or references. Both are accessed through the dot notation
 *self.feature*. Thus, in the context of the [MMAuthor
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Author_metamodel "wikilink"),
 the expression *anAuthor.name* enables to access to the attribute *name*
 of the instance *anAuthor* of the Author class.
 
@@ -1084,7 +1084,7 @@ single expression. In such a case, the lastly declared variable will
 hide the other variables having the same name.
 
 The "let" expressions also prove to be very useful at the
-[debugging](ATL/User_Guide_-_The_ATL_Tools#Debugging_ATL "wikilink")
+[debugging](User_Guide_-_The_ATL_Tools#Debugging_ATL "wikilink")
 stage. Indeed, the ATL development tools integrate debugging facilities
 that enable, among other things, to consult the value of the declared
 variables during the execution of an ATL program. In many cases, it
@@ -1214,7 +1214,7 @@ defined in the context of a given data type. However, compared to an
 attribute helper, which is commonly referred to as an attribute, a
 functional helper, referred to as a helper, can accept parameters. This
 difference implies some differences in the [execution
-semantics](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink")
+semantics](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Module_execution_semantics "wikilink")
 of both helper kinds.
 
 ## Helpers
@@ -1304,7 +1304,7 @@ As for a helper, the context definition can be omitted in the
 declaration of an attribute. In this case, the attribute will be
 associated with the ATL module context. The following attribute, which
 is related to the [MMPerson
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink"),
 can be considered as an example:
 
 `helper def : getYoungest : MMPerson!Person =`
@@ -1391,8 +1391,8 @@ version of the helper that has to be replaced by the name of the
 parameter that represents the collection (*s*).
 
 **Note:** All of these limitations have been addressed in
-[ATL/EMFTVM](ATL/EMFTVM "wikilink"), where helpers use [multiple virtual
-dispatch](ATL/EMFTVM#Multiple_dispatch "wikilink"), and any valid ATL
+[ATL/EMFTVM](EMFTVM "wikilink"), where helpers use [multiple virtual
+dispatch](EMFTVM#Multiple_dispatch "wikilink"), and any valid ATL
 type can be used as context.
 
 # ATL Rules
@@ -1548,7 +1548,7 @@ each of these elements, the sequence of *statements* contained by the
 "for" statement will be executed.
 
 The following example, also related to the [MMPerson
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink")
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Person_metamodel "wikilink")
 illustrates the use of the "for" imperative statement:
 
 `for(p in MMPerson!Person.allInstances()) {`
@@ -1722,7 +1722,7 @@ these default values.
 
 As an example, it is possible to consider the following ATL rule, which
 is defined in the context of the Biblio metamodel defined on the [Biblio
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"):
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"):
 
 `rule Journal2Book {`
 `   from`
@@ -2037,7 +2037,7 @@ or to modify some already initialized features.
 The imperative block provides a convenient way to simply assign a unique
 id to each of the generated model elements. The following example,
 related to the [Biblio
-metamodel](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"),
+metamodel](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Biblio_metamodel "wikilink"),
 illustrates this point:
 
 `helper def : id : Integer = 0;`
@@ -2157,7 +2157,7 @@ rule. Compared to the other called rules, the entrypoint called rule
 does not need to be explicitly called: it is implicitly invoked at the
 beginning of the transformation execution, once the [module
 initialization
-phase](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
+phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
 has completed. In a similar way, an ATL transformation can include one
 endpoint called rule. The endpoint called rule also does not need to be
 explicitly called, being implicitly invoked as the last rule of the
@@ -2511,9 +2511,9 @@ blocks, Lazy rules, multiple input elements and Iterative output
 patterns. Covering these advanced features as well as providing new
 refining features (like cloning) are in the future plans.
 
-Note that the [ATL/EMFTVM](ATL/EMFTVM "wikilink") research VM also
+Note that the [ATL/EMFTVM](EMFTVM "wikilink") research VM also
 supports refining mode through [in-place
-transformation](ATL/EMFTVM#In-place_transformation "wikilink"), but
+transformation](EMFTVM#In-place_transformation "wikilink"), but
 without any language restrictions, and with support for implicit element
 deletion.
 
@@ -2708,29 +2708,29 @@ element is an instance of the metamodel element passed as parameter.
 </div>
 <div style="">
 
--   [Introduction](ATL/User_Guide_-_Introduction "wikilink")
+-   [Introduction](User_Guide_-_Introduction "wikilink")
 
 </div>
 <div style="">
 
--   [Installation](ATL/User_Guide_-_Installation "wikilink")
+-   [Installation](User_Guide_-_Installation "wikilink")
 
 </div>
 <div style="">
 
 -   [Overview of the Atlas Transformation
-    Language](ATL/User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
 
 </div>
 <div style="">
 
--   [The ATL Tools](ATL/User_Guide_-_The_ATL_Tools "wikilink")
+-   [The ATL Tools](User_Guide_-_The_ATL_Tools "wikilink")
 
 </div>
 <div style="">
 
 -   [Building ATL Files With ANT And
-    Maven](ATL/User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
+    Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
 
 </div>
 
