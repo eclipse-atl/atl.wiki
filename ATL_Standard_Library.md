@@ -8,8 +8,6 @@ some extensions have been made (see
 This page describes how the ATL standard library is implemented in the
 three ATL Virtual Machines (VMs) available from *Eclipse.org*.
 
-__TOC__
-
 ## EMF VM Implementation
 
 In EMFVM, the ATL standard library is mostly implemented in the Java

@@ -3,8 +3,6 @@ This page contains a list of requested features for the
 three lists depending on their status: unimplemented, being currently
 implemented, and being currently tested.
 
-__TOC__
-
 ## Unimplemented Features
 
 ### Language Enhancements

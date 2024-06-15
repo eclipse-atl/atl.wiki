@@ -3,8 +3,6 @@ FAQ](http://www.eclipse.org/gmt/atl/faq/) ([archived
 version](http://web.archive.org/web/http://www.eclipse.org/m2m/atl/faq/))
 have not been copied here yet.
 
-__TOC__
-
 ## Metamodels declared in the header (after the `create` keyword) of transformation models have to be named. What name should be used?
 
 Usually, the name given to a metamodel is used in several places: the

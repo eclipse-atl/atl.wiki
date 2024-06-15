@@ -2,8 +2,6 @@ This page contains a list of common questions related to the use of
 [ATL](Home "wikilink"). It gives hints towards solutions as well as links
 to some concrete examples.
 
-__TOC__
-
 ## How do I launch transformations programmatically?
 
 ### ATL-specific launch configurations and ANT tasks
