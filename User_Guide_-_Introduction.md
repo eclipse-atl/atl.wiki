@@ -24,16 +24,15 @@ ATL defines an additional model querying facility that enables to
 specify requests onto models. ATL also allows code factorization through
 the definition of ATL libraries.
 
-Developed over the Eclipse platform, the [ATL Integrated Development
-Environment
-(IDE)](http://www.sciences.univ-nantes.fr/lina/atl/bibliography/AllilaireIdrissi0001)
-provides a number of standard development tools (syntax highlighting,
-debugger, etc.) that aim to ease the design of ATL transformations. The
-ATL development environment also offers a number of additional
-facilities dedicated to models and metamodels handling. These features
-include a simple textual notation dedicated to the specification of
-metamodels, but also a number of standard bridges between common textual
-syntaxes and their corresponding model representations.
+Developed over the Eclipse platform, the ATL Integrated Development
+Environment (IDE) provides a number of standard development tools
+(syntax highlighting, debugger, etc.) that aim to ease the design of
+ATL transformations. The ATL development environment also offers a
+number of additional facilities dedicated to models and metamodels
+handling. These features include a simple textual notation dedicated to
+the specification of metamodels, but also a number of standard bridges
+between common textual syntaxes and their corresponding model
+representations.
 
 [ATL Installation](User_Guide_-_Installation "wikilink")
 
@@ -42,7 +41,7 @@ syntaxes and their corresponding model representations.
 -   [ATL Concepts](Concepts "wikilink") : this section introduces
     you to the **fundamental concepts of model transformation**
 -   [ATL
-    Overview](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Overview](User_Guide_-_Overview_of_the_ATL_Language "wikilink")
     : the section is a description of the **very basic elements of ATL**
 -   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink") :
     this section will provide you the **reference documentation of the
@@ -62,5 +61,3 @@ syntaxes and their corresponding model representations.
     Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
     : this section describes how to automate the compilation of .atl
     files to .asm files.
-
-[Category:ATL](Category:ATL "wikilink")

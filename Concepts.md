@@ -14,7 +14,7 @@ developers with a set of operations dedicated to the manipulation of
 models.
 
 In this context, [model
-transformation](#Model_Transformation "wikilink") appears to be a
+transformation](#model-transformation "wikilink") appears to be a
 central operation for model handling: it aims to make it possible to
 specify the way to produce a number of target models based on a set of
 source models. In the scope of the model-driven engineering, it is
@@ -24,12 +24,12 @@ models.
 
 This section aims to provide an overview of the main MDE concepts, with
 a particular focus on model transformation. To this end, it first
-presents [the organization](#The_Model-Driven_Architecture "wikilink")
-of the model-driven architecture. This first section addresses the model
-definition mechanisms that constitute the core of the MDE area: it
-introduces the notions of **models**, **metamodels** and
-**metametamodels**, as well as the conformance relation that relates
-these different artifacts. The second part of the section more
+presents the organization of [model-driven
+engineering](#model-driven-engineering "wikilink"). This first section
+addresses the model definition mechanisms that constitute the core of
+the MDE area: it introduces the notions of **models**, **metamodels**
+and **metametamodels**, as well as the conformance relation that
+relates these different artifacts. The second part of the section more
 particularly deals with model transformation. It provides an overview of
 the conceptual model transformation architecture and details the way
 this conceptual architecture is matched to the ATL language.
@@ -41,7 +41,7 @@ Models constitute the basic pieces of the Model Driven Engineering
 semantics of a model of models, also called a *metamodel*. A model that
 respects the semantics defined by a metamodel is said to *conform* to
 this metamodel. As an example, [Figure
-1](#Figure_1._Conformance_relation "wikilink") illustrates the
+1](#figure-1-conformance_relation "wikilink") illustrates the
 conformance relation between a Petri net model and the Petri Nets
 metamodel.
 
@@ -66,7 +66,7 @@ same way a model conforms to its metamodel, there exists a relation
 between the elements of a model and those of its metamodel. This
 relation, called *meta*, associates each element of a model with the
 metamodel element it instantiates. [Figure
-2](#Figure_2._Meta_relations "wikilink") illustrates some of the
+2](#figure-2-meta-relations "wikilink") illustrates some of the
 existing meta relations between elements of the Petri net model and
 those of the Petri net metamodel.
 
@@ -74,7 +74,7 @@ At this stage, it must be recalled that, before being a metamodel, a
 metamodel is a model. This implies for it to conform to its own
 metamodel. To this end, the model-driven architecture defines a third
 modelling level which corresponds to the *metametamodel*, as illustrated
-in [Figure 3](#Figure_3._Model_Driven_Engineering "wikilink").
+in [Figure 3](#figure-3-model-driven-engineering "wikilink").
 
 A metametamodel aims to introduce the semantics that are required to
 specify metamodels. As a model with its metamodel, a metamodel conforms
@@ -136,6 +136,6 @@ using the semantics of the Ecore metametamodel.
 # See also
 
 -   [Open Model CourseWare (OMCW) Available Resources: Teaching
-    Material](Open_Model_CourseWare_(OMCW)/resources "wikilink")
+    Material](https://wiki.eclipse.org/Open_Model_CourseWare_(OMCW))
 
 [Category:ATL](Category:ATL "wikilink")
