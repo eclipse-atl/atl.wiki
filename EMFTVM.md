@@ -510,7 +510,7 @@ The
 [API](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.m2m.atl.doc%2Freferences%2Fjavadoc%2Findex.html)
 pattern for using EMFTVM from Java looks like this:
 
-```
+```java
 ExecEnv env = EmftvmFactory.eINSTANCE.createExecEnv();
 ResourceSet rs = new ResourceSetImpl();
 
@@ -562,7 +562,7 @@ cannot access it via the ExecEnvPool. Only when your thread returns the
 ExecEnv to the pool, another thread can retrieve it again from the pool.
 This is how to use it:
 
-```
+```java
 // pool initialisation
 final ExecEnvPool pool = new ExecEnvPool();
 final Metamodel ecoreMetamodel = EmftvmFactory.eINSTANCE.createMetamodel();
@@ -609,7 +609,7 @@ ATL also has a snapshot maven repository at
 <https://repo.eclipse.org/content/groups/atl>. Add the following to your
 maven pom.xml to use EMFTVM (the EMF entries come from maven central):
 
-```
+```xml
 <properties>
    <atl.version>3.6.0-SNAPSHOT</atl.version>
    <emf.version>2.10.0-v20140514-1158</emf.version>
@@ -664,7 +664,7 @@ Instead of the DefaultModuleResolver, which uses EMF URI prefixes, you
 can also use the ClassModuleResolver that loads modules using Java class
 resource streams, like so:
 
-```
+```java
 ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);
 ```
 
@@ -672,7 +672,7 @@ If you want to use multiple ExecEnv instances in parallel, running the
 same transformation on different models, you can use an ExecEnvPool
 instance:
 
-```
+```java
 ExecEnvPool pool = new ExecEnvPool();
 Metamodel metamodel = EmftvmFactory.eINSTANCE.createMetamodel();
 metamodel.setResource(EcorePackage.eINSTANCE.eResource());
@@ -685,7 +685,7 @@ pool.loadModule("EcoreCopy");
 The created pool can be shared between threads, and is used within one
 thread or session like this:
 
-```
+```java
 ExecEnv env = pool.getExecEnv();
 
 TimingData td = new TimingData();
@@ -708,8 +708,10 @@ you can use the SingletonModuleResolverFactory instead of the
 DefaultModuleResolverFactory (no new ModuleResolver needs to be created
 for each ExecEnv instance with a ClassModuleResolver):
 
-`ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);`
-`ModuleResolverFactory mrf = new SingletonModuleResolverFactory(mr);`
+```java
+ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);
+ModuleResolverFactory mrf = new SingletonModuleResolverFactory(mr);
+```
 
 In addition to the default generated code EMF models, EMFTVM can also
 work with "POJO models", which are
