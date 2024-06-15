@@ -39,13 +39,13 @@ We elaborated from this document to solve the following issues:
     latest version of OCL 2.0 specification probably solves most of
     these but ATL predates it.
 -   We simplified the metamodel and syntax so that it works with
-    [TCS](TCS "wikilink") (or more precisely the version of TCS at that
+    [TCS](https://wiki.eclipse.org/TCS) (or more precisely the version of TCS at that
     time).
 
 The last step (simplification of metamodel and syntax) was necessary but
 did not impact the result too much in our opinion. It mostly resulted in
 forbiding some of OCL syntactical shortcuts. For instance, iterators and
-`self` must be specified explicitely in ATL whereas this is optional in
+`self` must be specified explicitly in ATL whereas this is optional in
 OCL.
 
 We are confident that ATL is really close to OCL 2.0. Moreover, it is
@@ -68,74 +68,86 @@ defined in subpackages:
 Let us, for instance, consider the following metamodel defined in file
 MM.km3:
 
-`package P1 {`
+```
+package P1 {
 
-`  class C1 {}`
+  class C1 {}
 
-`  package P2 {`
-`    class C2 {}`
-`  }`
-`}`
+  package P2 {
+    class C2 {}
+  }
+}
 
-`package P3 {`
-`  class C3 {}`
-`}`
+package P3 {
+  class C3 {}
+}
+```
 
 ATL code can refer to these classes simply by prefixing their name by
 the metamodel name (declared in the transformation header), and an
 exclamation mark (!):
 
-`MM!C1`
-`MM!C2`
-`MM!C3`
+```
+MM!C1
+MM!C2
+MM!C3
+```
 
 ### Full name reference to metamodel classes
 
 It is also possible to include the full path using the following scheme:
 
+```
 <Package1Name>::<Package2Name>::<ClassifierName>
+```
 
 Actually the ATL Parser doesn't deal well with "::" so we need to
 surround the path using ".
 
 For instance, using the metamodel excerpt given above, we could write:
 
-`MM!"P1::C1"`
-`MM!"P1::P2::C2"`
-`MM!"P3::C3"`
+```
+MM!"P1::C1"
+MM!"P1::P2::C2"
+MM!"P3::C3"
+```
 
 In some cases, full name reference is required to avoid ambiguity due to
 name collision. Let us consider the following metamodel:
 
-`-- Note: the following KM3 excerpt is not valid because KM3 does`
-`-- not allow several classes with the same name, even in different`
-`-- packages. However, the structure described here can be found`
-`-- in some pre-existing Ecore or MOF 1.4 metamodels.`
-`package P1 {`
+```
+-- Note: the following KM3 excerpt is not valid because KM3 does
+-- not allow several classes with the same name, even in different
+-- packages. However, the structure described here can be found
+-- in some pre-existing Ecore or MOF 1.4 metamodels.
+package P1 {
 
-`  class C1 {}`
+  class C1 {}
 
-`  package P2 {`
-`    class C1 {}`
-`  }`
-`}`
+  package P2 {
+    class C1 {}
+  }
+}
 
-`package P3 {`
-`  class C1 {}`
-`}`
+package P3 {
+  class C1 {}
+}
+```
 
 Using MM!C1 is incorrect because it cannot reliably me mapped to a
 specific class. If you try to do this, a warning will be reported in the
 ATL console. In this case, it is mandatory to write:
 
-`MM!"P1::C1"`
-`MM!"P1::P2::C1"`
-`MM!"P3::C1"`
+```
+MM!"P1::C1"
+MM!"P1::P2::C1"
+MM!"P3::C1"
+```
 
 ## I can use KM3 to create metamodels, but what about models?
 
 Please see the answer to [How to create a terminal
-model?](ATL_FAQ#How_to_create_a_terminal_model? "wikilink")
+model?](#how-to-create-a-terminal-model "wikilink")
 
 ## How to create a terminal model?
 
@@ -146,8 +158,8 @@ metamodel, i.e. it conforms to its reference metamodel. It is a
 representation of a "real world" system.
 
 If you design your own DSL from scratch, you should first define the
-abstract syntaxt of this DSL i.e. the metamodel. To create your
-metamodel, you can use [KM3](KM3 "wikilink").
+abstract syntax of this DSL i.e. the metamodel. To create your
+metamodel, you can use [KM3](https://wiki.eclipse.org/KM3).
 
 **Definition**'
 
@@ -254,19 +266,19 @@ Grammarware) from the Model Engineering Technical Space.
 An extractor is a tool implementing an extraction.
 
 Injectors and extractors may be used when respectively
-[loading](AM3_Ant_Tasks#Task_am3.loadModel "wikilink") and
-[saving](AM3_Ant_Tasks#Task_am3.saveModel "wikilink") models using the
+[loading](AM3_Ant_Tasks#task-am3loadmodel "wikilink") and
+[saving](AM3_Ant_Tasks#task-am3savemodel "wikilink") models using the
 [AM3 ant tasks](AM3_Ant_Tasks "wikilink"). To be usable from the AM3 Ant
 Tasks an injector (resp. extractor) must implement the
-[Injector](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/injectors/Injector.java?root=Modeling_Project&view=markup)
+[Injector](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/injectors/Injector.java)
 (resp.
-[extractor](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/extractors/Extractor.java?revision=1.2&root=Modeling_Project&view=markup)
+[extractor](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/extractors/Extractor.java?revision=1.2&root=Modeling_Project&view=markup)
 interface. Some injectors and extractors are already available:
-[XMLInjector](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/injectors/xml/XMLInjector.java?root=Modeling_Project&view=markup),
-[XMLExtractor](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/extractors/xml/XMLExtractor.java?root=Modeling_Project&view=markup),
-[TCSInjector](http://dev.eclipse.org/viewcvs/indextech.cgi/org.eclipse.gmt/org.eclipse.gmt.tcs/plugins/org.eclipse.gmt.tcs.injector/src/org/eclipse/gmt/tcs/injector/TCSInjector.java?view=markup),
+[XMLInjector](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/injectors/xml/XMLInjector.java),
+[XMLExtractor](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/extractors/xml/XMLExtractor.java),
+[TCSInjector](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.emf4atl/src/org/eclipse/m2m/atl/drivers/emf4atl/tcs/injector/TCSInjector.java),
 and
-[TCSExtractor](http://dev.eclipse.org/viewcvs/indextech.cgi/org.eclipse.gmt/org.eclipse.gmt.tcs/plugins/org.eclipse.gmt.tcs.extractor/src/org/eclipse/gmt/tcs/extractor/TCSExtractor.java?view=markup).
+[TCSExtractor](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.emf4atl/src/org/eclipse/m2m/atl/drivers/emf4atl/tcs/extractor/TCSExtractor.java).
 
 ## What's this ATL feature called "superimposition"?
 
@@ -278,7 +290,7 @@ Superimposition](ATL_Superimposition "wikilink") wiki page, the
 [corrresponding bug
 report](https://bugs.eclipse.org/bugs/show_bug.cgi?id=156095) and some
 [example
-transformations](http://ssel.vub.ac.be/ssel/research:mdd:casestudies#model_transformations_for_uml_2).
+transformations](https://github.com/dwagelaar/UML2CaseStudies/wiki/Model-Transformations-for-UML-2).
 
 **Q:** *I read in the corresponding bug report that it is now possible
 to use a feature called superimposition. Is a superimposed module aware
@@ -313,15 +325,17 @@ statement should be used for this case.
 
 **Q:** *Assume I have the following rules in the root module:*
 
-` rule A {`
-`    ...`
-` }`
-` `
-` rule B extends A {`
-`    ...`
-` }`
+```
+rule A {
+   ...
+}
 
-*1. Is it possible to mask B in another module and still extending A
+rule B extends A {
+   ...
+}
+```
+
+**Q:** *1. Is it possible to mask B in another module and still extending A
 from the root module?* - Markus Herrmannsdoerfer
 
 **A:** No, this is not possible. The "extends" statement is a
@@ -350,17 +364,21 @@ You can also instruct EMF to use named references, i.e. *ref=n*. Here,
 *n* is the value of an attribute of the referenced Ecore class which has
 the EMF option *ID* set to *true*. So you get something like (*n*=14):
 
-`   `<structuralElements xsi:type="meta:Package" id="13" name="" ingoing="14"/>
-`   `<structuralElements xsi:type="meta:StructuralDependency" id="14" src="10" dst="13"/>
+```xml
+   <structuralElements xsi:type="meta:Package" id="13" name="" ingoing="14"/>
+   <structuralElements xsi:type="meta:StructuralDependency" id="14" src="10" dst="13"/>
+```
 
 The closest km3 definition would be:
 
-`   ...`
-`   reference ... ingoing ... : StructuralDependency ...`
-`   ...`
-`   --@ID`
-`   attribute id : String;`
-`   ...`
+```
+   ...
+   reference ... ingoing ... : StructuralDependency ...
+   ...
+   --@ID
+   attribute id : String;
+   ...
+```
 
 The *@ID* comment instructs the KM3 compiler to set the EMF option *ID*
 to *true*. It is not yet implemented (EMF 2.3.0.v20070626, ATL
@@ -385,17 +403,19 @@ Tester](http://atlanmod.emn.fr/atldemo/oclonline/) web service.
 Yes, it is possible. Let us, for instance, consider the following
 example to explain how to use this mechanism:
 
-`lazy abstract rule A {`
-`  ...`
-`}`
+```
+lazy abstract rule A {
+  ...
+}
 
-`lazy rule B extends A {`
-`  ...`
-`}`
+lazy rule B extends A {
+  ...
+}
 
-`lazy rule C extends A {`
-`  ...`
-`}`
+lazy rule C extends A {
+  ...
+}
+```
 
 In your transformation, you can call lazy rules B or C with the
 following syntax `thisModule.A(element)`. They will be called depending
@@ -443,30 +463,38 @@ but **as simple as possible**".
     -   Only use resolveTemp if necessary.
     -   Prefer iterators (e.g., select, collect) over iterate.
 
-## How boolean expressions are evaluated?
+## How are boolean expressions evaluated?
 
 In this case:
 
-`if (exp1 and exp2)`
-`then ...`
-`else ...`
-`endif`
+```
+if (exp1 and exp2)
+then ...
+else ...
+endif
+```
 
 exp2 will always be evaluated, regardless of the result of the first
 expression. ATL evaluates it like this:
 
-`if (exp1.and(exp2))`
-`then ...`
-`else ...`
-`endif`
+```
+if (exp1.and(exp2))
+then ...
+else ...
+endif
+```
 
 So remember that in this case:
 
-`if (self.attributes->size() > 0`
-`     and self.attributes->first().attr)`
+```
+if (self.attributes->size() > 0
+     and self.attributes->first().attr)
+```
 
 Even though the first member is false, there may be a call of the "attr"
 property on an undefined element, which will cause an error.
 
-[Category:ATL](Category:ATL "wikilink")
-[Category:FAQ](Category:FAQ "wikilink")
+**NOTE:** [EMFTVM](EMFTVM "wikilink") does NOT perform strict evaluation of
+boolean expressions as illustrated above, but rather does lazy/short-circuit
+evaluation. This matches EMFTVM's [lazy
+collections](EMFTVM#lazy-collections "wikilink") semantics.

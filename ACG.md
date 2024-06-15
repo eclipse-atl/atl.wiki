@@ -719,8 +719,8 @@ syntax and a compiler if the semantics relies on the ATL VM).
 The source of ACG is provided as the [language
 project](TCS/Language_Project "wikilink"), which contains:
 
--   The in [KM3](KM3 "wikilink").
--   The in [TCS](TCS "wikilink").
+-   The in [KM3](https://wiki.eclipse.org/KM3).
+-   The in [TCS](https://wiki.eclipse.org/TCS).
 -   The in [ACG](ACG "wikilink").
 
 ## List of Existing ACG Specifications
