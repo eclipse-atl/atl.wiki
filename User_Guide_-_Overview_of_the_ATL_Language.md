@@ -13,7 +13,7 @@ by means of ATL *modules*. Besides modules, the ATL transformation
 language also enables developers to create model to primitive data type
 programs. These units are called ATL *queries*. The aim of a query is to
 compute a
-[primitive](User_Guide_-_The_ATL_Language#Primitive_data_types "wikilink")
+[primitive](User_Guide_-_The_ATL_Language#primitive-data-types "wikilink")
 value, such as a string or an integer, from source models. Finally, the
 ATL language also offers the possibility to develop independent ATL
 *libraries* that can be imported from the different types of ATL units,
@@ -61,7 +61,7 @@ the following elements:
 -   A header section that defines some attributes that are relative to
     the transformation module;
 -   An optional import section that enables to import some existing [ATL
-    libraries](#ATL_Library "wikilink");
+    libraries](#atl-library "wikilink");
 -   A set of helpers that can be viewed as an ATL equivalent to Java
     methods;
 -   A set of rules that defines the way target models are generated from
@@ -70,7 +70,7 @@ the following elements:
 Helpers and rules do not belong to specific sections in an ATL
 transformation. They may be declared in any order with respect to
 certain conditions (see [ATL
-Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#atl-helpers "wikilink")
 section for further details). These four distinct element types are now
 detailed in the following subsections.
 
@@ -112,7 +112,7 @@ create OUT : Publication from IN : Book;
 ### Import section
 
 The optional import section enables to declare which [ATL
-libraries](#ATL_Library "wikilink") have to be imported. The declaration
+libraries](#atl-library "wikilink") have to be imported. The declaration
 of an ATL library is achieved as follows:
 
 ```
@@ -150,7 +150,7 @@ maximum of two integer values: the contextual integer and an additional
 integer value which is passed as parameter. The declaration of such a
 helper will look like (detail of the helper code is not interesting at
 this stage, please refer to [ATL
-Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#atl-helpers "wikilink")
 section for further details):
 
 ```
@@ -181,7 +181,7 @@ helper def : max(x1 : Integer, x2 : Integer) : Integer = ...;
 Note that several helpers may have the same name in a single
 transformation. However, helpers with a same name must have distinct
 signatures to be distinguishable by the ATL engine (see [ATL
-Helpers](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink")
+Helpers](User_Guide_-_The_ATL_Language#atl-helpers "wikilink")
 section for further details). The ATL language also makes it possible to
 define attributes. An attribute helper is a specific kind of helper that
 accepts no parameters, and that is defined either in the context of the
@@ -206,7 +206,7 @@ consequence, declaring an ATL attribute is more efficient than defining
 an ATL helper that will be executed as many times as it is called. Note
 that the ATL attributes that are defined in the context of the ATL
 module are initialized (during the [initialization
-phase](#Default_mode_execution_semantics "wikilink")) in the order they
+phase](#default-mode-execution-semantics "wikilink")) in the order they
 have been declared in the ATL file. This implies that the order of
 declaration of this kind of attribute is of some importance: an
 attribute defined in the context of the ATL module has to be declared
@@ -350,7 +350,7 @@ imperative code section. The target pattern allocates a Person class
 each time the rule is called, and initializes the *name* attribute of
 the allocated model element. The imperative code section is executed
 after the initialization of the allocated element (see [Default mode
-execution semantics](#Default_mode_execution_semantics "wikilink")
+execution semantics](#default-mode-execution-semantics "wikilink")
 section for further details on execution semantics). In this example,
 the imperative code sets the *surname* attribute of the generated Person
 model element to the value of the parameter *s_na*.
