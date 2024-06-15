@@ -9,15 +9,15 @@ features include:
     ([emftvm.ecore](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/model/emftvm.ecore))
 -   [Compiler defined as higher-order ATL
     transformation](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm.compiler/transformations/ATLtoEMFTVM.atl)
--   [Multiple rule inheritance](#Rule_Inheritance "wikilink")
+-   [Multiple rule inheritance](#rule-inheritance "wikilink")
 -   [Module import that works with rule
     inheritance](#Module_import "wikilink")
 -   [Multiple dispatch for helper
     methods](#Multiple_dispatch "wikilink")
 -   [Lazy implementation of OCL
     collections](#Lazy_collections "wikilink")
--   [Advanced tracing](#Advanced_tracing "wikilink")
--   [In-place transformation](#In-place_transformation "wikilink")
+-   [Advanced tracing](#advanced-tracing "wikilink")
+-   [In-place transformation](#in-place-transformation "wikilink")
 -   [Closures (or Lambda
     expressions)](https://github.com/dwagelaar/simpleocl)
 -   [Recursive in-place transformation
