@@ -6,54 +6,54 @@ the ATL source code.
 ## Plug-ins organization
 
 Below is the list of the [ATL
-plugins](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/):
+plugins](https://github.com/eclipse-atl/atl/tree/master/plugins/):
 
 -   **ATL Core**: provides APIs to launch and extend ATL
-    -   [org.eclipse.m2m.atl.common](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.common/):
+    -   [org.eclipse.m2m.atl.common](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.common/):
         provide common utilities
-    -   [org.eclipse.m2m.atl.core](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/):
-        defines the [ATL Core API](#Core "wikilink") (launching, model
+    -   [org.eclipse.m2m.atl.core](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/):
+        defines the [ATL Core API](#core-api "wikilink") (launching, model
         handling)
-    -   [org.eclipse.m2m.atl.core.emf](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.emf/):
+    -   [org.eclipse.m2m.atl.core.emf](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.emf/):
         EMF implementation of the Core API
-    -   [org.eclipse.m2m.atl.core.ui.vm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ui.vm/):
+    -   [org.eclipse.m2m.atl.core.ui.vm](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ui.vm/):
         defines a wrapper which allow to launch the ATL Regular VM using
         the Core API
-    -   [org.eclipse.m2m.atl.core.ant](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ant/):
+    -   [org.eclipse.m2m.atl.core.ant](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ant/):
         provides the ATL ant tasks, based on the Core API
 
 <!-- -->
 
 -   **ADT** ***(ATL Development Tools)***: Eclipse integration plugins:
-    -   [org.eclipse.m2m.atl.core.ui](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ui/):
+    -   [org.eclipse.m2m.atl.core.ui](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ui/):
         provides the ATL launch configuration, based on the Core API
-    -   [org.eclipse.m2m.atl.adt](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt/):
+    -   [org.eclipse.m2m.atl.adt](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.adt/):
         provides ATL nature and builder
-    -   [org.eclipse.m2m.atl.adt.ui](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.ui/):
+    -   [org.eclipse.m2m.atl.adt.ui](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.adt.ui/):
         provides ATL perspective and wizards (new file, new project)
-    -   [org.eclipse.m2m.atl.adt.debug](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.debug/):
+    -   [org.eclipse.m2m.atl.adt.debug](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.adt.debug/):
         the ATL Regular VM debugger
-    -   [org.eclipse.m2m.atl.adt.editor](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.editor/):
+    -   [org.eclipse.m2m.atl.adt.editor](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.adt.editor/):
         the ATL textual editor
 
 <!-- -->
 
 -   **ATL Parser and Compiler**:
-    -   [org.eclipse.m2m.atl.dsls](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.dsls/):
+    -   [org.eclipse.m2m.atl.dsls](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.dsls/):
         provides the syntaxic/semantic definition of ATL and ACG
-    -   [org.eclipse.m2m.atl.engine](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine/):
+    -   [org.eclipse.m2m.atl.engine](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine/):
         provides ATL compiling and parsing utilities
 
 <!-- -->
 
 -   **ATL Virtual Machines**:
-    -   [org.eclipse.m2m.atl.engine.emfvm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine.emfvm/):
+    -   [org.eclipse.m2m.atl.engine.emfvm](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.emfvm/):
         the ATL EMF-specific VM
-    -   [org.eclipse.m2m.atl.engine.vm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine.vm/):
+    -   [org.eclipse.m2m.atl.engine.vm](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/):
         the ATL Regular VM, using model handlers:
-        -   [org.eclipse.m2m.atl.drivers.emf4atl](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.drivers.emf4atl/):
+        -   [org.eclipse.m2m.atl.drivers.emf4atl](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.emf4atl/):
             the ATL Regular VM model handler for EMF
-        -   [org.eclipse.m2m.atl.drivers.uml24atl](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.drivers.uml24atl/):
+        -   [org.eclipse.m2m.atl.drivers.uml24atl](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.uml24atl/):
             the ATL Regular VM model handler for UML2
 
 ## External dependencies
@@ -125,11 +125,11 @@ files into the "plugins" directory. After that you can restart Eclipse.
 
 The ATL architecture consists on:
 
--   a [Core](#Core "wikilink"), which describes ATL concepts in an
+-   a [Core](#core-api "wikilink"), which describes ATL concepts in an
     abstract way
--   a [Parser](#Parser "wikilink") and a
-    [Compiler](#Compiler "wikilink")
--   [Virtual Machines](#ATL_Virtual_Machine "wikilink"), allowing to
+-   a [Parser](#parser "wikilink") and a
+    [Compiler](#compiler "wikilink")
+-   [Virtual Machines](#atl-virtual-machine "wikilink"), allowing to
     execute transformations
 -   an IDE: editor, debugger, perspective, all based on previous
     components
@@ -151,25 +151,25 @@ like LaunchConfigurations, Ant tasks.
 [[images/ATL_Core_Architecture.png|Image:ATL_Core_Architecture.png]]
 
 -   An
-    [IModel](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IModel.java)
+    [IModel](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IModel.java)
     is an adapted representation of a model, suitable for ATL
     transformations. It provides methods to lookup elements, create new
     ones, etc...
 -   The
-    [IReferenceModel](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IReferenceModel.java)
+    [IReferenceModel](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IReferenceModel.java)
     interface extends the IModel one, and is a specific version of an
     IModel which symbolizes metamodels. It defines metamodel-specific
     operations which are useful for ATL transformations
 -   The
-    [ModelFactory](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/ModelFactory.java)
+    [ModelFactory](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/ModelFactory.java)
     is dedicated for model and reference model creation
 -   The
-    [IInjector](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IInjector.java),
-    [IExtractor](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IExtractor.java)
+    [IInjector](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IInjector.java),
+    [IExtractor](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/IExtractor.java)
     interfaces provide a way to load and save models previously created
     by the modelFactory
 -   The
-    [ILauncher](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/launch/ILauncher.java)
+    [ILauncher](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/launch/ILauncher.java)
     interface is dedicated to be implemented by ATL virtual machines: it
     defines methods to parametrize and launch a transformation
 
@@ -177,9 +177,9 @@ like LaunchConfigurations, Ant tasks.
 
 To simplify the use of ATL Core and reduce code duplication, two
 services are provided:
-[CoreService](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/service/CoreService.java)
+[CoreService](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/service/CoreService.java)
 and
-[LauncherService](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/service/LauncherService.java&view=log).
+[LauncherService](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core/src/org/eclipse/m2m/atl/core/service/LauncherService.java&view=log).
 
 #### CoreService
 
@@ -189,10 +189,12 @@ be registered into the CoreService for a standalone use. For instance,
 here we register the extensions needed to launch a transformation using
 EMF-specific VM, in standalone:
 
-`CoreService.registerLauncher(new EMFVMLauncher());`
-`CoreService.registerFactory("EMF", EMFModelFactory.class); `
-`CoreService.registerExtractor("EMF", new EMFExtractor());`
-`CoreService.registerInjector("EMF", new EMFInjector()); `
+```java
+CoreService.registerLauncher(new EMFVMLauncher());
+CoreService.registerFactory("EMF", EMFModelFactory.class); 
+CoreService.registerExtractor("EMF", new EMFExtractor());
+CoreService.registerInjector("EMF", new EMFInjector()); 
+```
 
 #### LauncherService
 
@@ -205,7 +207,7 @@ the transformation on any virtual machine.
 
 The main implementation of the ATL Core is the EMF one, which is used by
 ATL itself for parsing and compilation. It is defined under the
-[org.eclipse.m2m.atl.core.emf](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.emf/)
+[org.eclipse.m2m.atl.core.emf](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.emf/)
 plugin.
 
 Here is an explanation about the use ATL EMF-specific
@@ -216,20 +218,24 @@ Resources:
 |----------------------|-----------------------------|---------------------------------------------------------------|
 | File system Resource | <file:/><path>              | <file:/D:/eclipse/workspace/mmproject/sample_metamodel.ecore> |
 | EMF uri              | <uri>                       | <http://www.eclipse.org/uml2/2.1.0/UML>                       |
-| pathmap              | pathmap:<path>              | pathmap://PROFILE/sample_profile.uml#_0                      |
+| pathmap              | pathmap:<path>              | pathmap://PROFILE/sample_profile.uml#_0                       |
 | Workspace Resource   | <platform:/resource/><path> | <platform:/resource/mmproject/sample_metamodel.ecore>         |
 | Plug-in Resource     | <platform:/plugin/><path>   | <platform:/plugin/mmproject/sample_metamodel.ecore>           |
 
 Here is an example of usage:
 
-`ModelFactory factory = CoreService.createModelFactory("EMF");`
-`IReferenceModel umlMetamodel = factory.newReferenceModel();`
-`injector.inject(umlMetamodel, "`[`http://www.eclipse.org/uml2/2.1.0/UML`](http://www.eclipse.org/uml2/2.1.0/UML)`");`
+```java
+ModelFactory factory = CoreService.createModelFactory("EMF");
+IReferenceModel umlMetamodel = factory.newReferenceModel();
+injector.inject(umlMetamodel, "[http://www.eclipse.org/uml2/2.1.0/UML](http://www.eclipse.org/uml2/2.1.0/UML)");
+```
 
 According to the previous table, you can use another notation to load
 the model:
 
-`injector.inject(sampleMetamodel, "`[`file:/D:/eclipse/workspace/mmproject/sample_metamodel.ecore`](file:/D:/eclipse/workspace/mmproject/sample_metamodel.ecore)`");`
+```java
+injector.inject(sampleMetamodel, "[file:/D:/eclipse/workspace/mmproject/sample_metamodel.ecore](file:/D:/eclipse/workspace/mmproject/sample_metamodel.ecore)");
+```
 
 ### Examples of use (run ATL transformations in Java)
 
@@ -239,26 +245,26 @@ the model:
     including the loading (injection) and saving (extraction) of
     corresponding required metamodels and models.
 -   The [ATL launch configuration
-    delegate](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ui/src/org/eclipse/m2m/atl/core/ui/launch/AtlLaunchConfigurationDelegate.java)
+    delegate](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ui/src/org/eclipse/m2m/atl/core/ui/launch/AtlLaunchConfigurationDelegate.java)
     and the [ATL non-regression
-    test](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/tests/org.eclipse.m2m.atl.tests/src/org/eclipse/m2m/atl/tests/unit/TestNonRegressionTransfo.java)
+    test](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.tests/src/org/eclipse/m2m/atl/tests/unit/TestNonRegressionTransfo.java)
     are examples of launching using the [Launcher
     Service](#LauncherService "wikilink").
 -   The public2private example ([UI
-    part](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/examples/org.eclipse.m2m.atl.examples.public2private.ui/src/org/eclipse/m2m/atl/examples/public2private/ui/PrivatizeAction.java))
+    part](https://github.com/eclipse-atl/atl/tree/master/examples/org.eclipse.m2m.atl.examples.public2private.ui/src/org/eclipse/m2m/atl/examples/public2private/ui/PrivatizeAction.java))
     shows how to directly use the Core
 
 ## ATL Virtual Machine
 
-The ATL VM is a [byte code](#ASM_format "wikilink") interpreter which
+The ATL VM is a [byte code](#asm-format "wikilink") interpreter which
 manages OCL and ATL types hierarchy. A complete ATL VM specification is
 available :
 [ATL_VMSpecification](http://www.eclipse.org/m2m/atl/doc/ATL_VMSpecification%5Bv00.01%5D.pdf).
 This specification consists on a precise description of the ATL VM
 functionalities, but doesn't describe the implementation. The intent is
 to allow any developer to create an ATL VM in any language. The [Native
-Library](http://wiki.eclipse.org/ATL_Standard_Library)
-(org.eclipse.m2m.atl.engine.vm.nativelib package) gathers all basic type
+Library](ATL_Standard_Library)
+(`org.eclipse.m2m.atl.engine.vm.nativelib` package) gathers all basic type
 definitions used by the ATL VM : OCL types and ATL specific types. Both
 are defined at the same level, and use reflexion. OCL appears at several
 levels in the ATL architecture :
@@ -292,20 +298,20 @@ The Regular VM is the first version of the ATL Virtual Machine. The
 implementation is abstracted from the used model management framework,
 using model handlers. Model Handlers consists on an abstraction layer
 dedicated to model access. This access is implemented by two classes :
-ASMModel et ASMModelElement.
+`ASMModel` and `ASMModelElement`.
 
 ATL contains three plugins drivers corresponding to different Model
 Handlers : EMF, MDR, UML2. Each plugin implements those abstract classes
 :
 
--   AtlModelHandler : implementation of the basic tasks "newModel",
+-   `AtlModelHandler` : implementation of the basic tasks "newModel",
     "saveModel", "loadModel"
--   ASMModel : getElementsByType implementation, framework oriented
+-   `ASMModel` : getElementsByType implementation, framework oriented
     "newModelElement" method, etc...
--   ASMModelElement : "allInstances" implementation, etc...
+-   `ASMModelElement` : "allInstances" implementation, etc...
 
 Input and output models are loaded using the same API and are
-differenciated with an "isTarget" property. That API implements the
+differentiated with an "isTarget" property. That API implements the
 "getMetaElementsByName" method which correspond to the "findme" ASM
 instruction.
 
@@ -376,7 +382,7 @@ produces errors interpreted by the editor and translated into markers,
 visible on the ATL file on each compilation.
 
 To manually parse (or extract) ATL files, see the
-[ATLParser](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine/src/org/eclipse/m2m/atl/engine/parser/AtlParser.java)
+[ATLParser](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine/src/org/eclipse/m2m/atl/engine/parser/AtlParser.java)
 class.
 
 Note that as ATL parser implements IInjector and IExtractor interfaces,
@@ -388,17 +394,17 @@ extract atl files (just specify "ATL" as injector/extractor name).
 
 Two versions of the ATL compiler are available : 2004 and
 [2006](ATL_2006 "wikilink"). The 2006 version of ATL compiler uses
-[ACG](#ACG_.28ATL_VM_Code_Generator.29 "wikilink"). The 2004 version
+[ACG](#acg-atl-vm-code-generator "wikilink"). The 2004 version
 uses ATP, the historical ACG predecessor.
 
 To manually compile ATL files, see the
-[AtlDefaultCompiler](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine/src/org/eclipse/m2m/atl/engine/compiler/AtlDefaultCompiler.java)
+[AtlDefaultCompiler](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine/src/org/eclipse/m2m/atl/engine/compiler/AtlDefaultCompiler.java)
 class.
 
 ### ACG (ATL VM Code Generator)
 
 ACG is a compiler-oriented DSL, which intends to make easier to create a
-compiler targeting the [ATL VM](#ATL_Virtual_Machine "wikilink"). A
+compiler targeting the [ATL VM](#atl-virtual-machine "wikilink"). A
 compiler described with ACG generates ASM files and contains a
 description of ASM instructions to generate for each type of input
 elements, coming from a compiled file. Therefore the input of this kind
@@ -415,48 +421,3 @@ A [complete ACG documentation](ACG "wikilink") is available.
 The following schema places ACG in the AMMA platform.
 
 [[images/AMMA_bootstrap.JPG|Image:AMMA_bootstrap.JPG]]
-
-# ATL Bugzilla
-
-[Here](https://bugs.eclipse.org/bugs/buglist.cgi?bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&product=M2M&order=Reuse+same+sort+as+last+time&component=ATL-Contribution&component=ATL-Doc&component=ATL-emfvm&component=ATL-Engine&component=ATL-UI&component=ATL-Website)
-is a link to query the ATL bugzilla for opened bugs.
-
--   To report a new bug about a specific ATL component, please use the
-    table below:
-
-| Bugzilla Component                                                                                                                           | Related Plug-in                                                                                                                      |
-|----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| [ATL-UI](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-UI)                                                           | [org.eclipse.m2m.atl.core.ui](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ui/)           |
-| [org.eclipse.m2m.atl.adt](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt/)                           |                                                                                                                                      |
-| [org.eclipse.m2m.atl.adt.ui](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.ui/)                     |                                                                                                                                      |
-| [org.eclipse.m2m.atl.adt.debug](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.debug/)               |                                                                                                                                      |
-| [org.eclipse.m2m.atl.adt.editor](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.adt.editor/)             |                                                                                                                                      |
-| [ATL-Engine](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-Engine)                                                   | [org.eclipse.m2m.atl.common](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.common/)             |
-| [org.eclipse.m2m.atl.core](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core/)                         |                                                                                                                                      |
-| [org.eclipse.m2m.atl.core.emf](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.emf/)                 |                                                                                                                                      |
-| [org.eclipse.m2m.atl.core.ui.vm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ui.vm/)             |                                                                                                                                      |
-| [org.eclipse.m2m.atl.core.ant](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.core.ant/)                 |                                                                                                                                      |
-| [org.eclipse.m2m.atl.dsls](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.dsls/)                         |                                                                                                                                      |
-| [org.eclipse.m2m.atl.engine](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine/)                     |                                                                                                                                      |
-| [org.eclipse.m2m.atl.engine.vm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine.vm/)               |                                                                                                                                      |
-| [org.eclipse.m2m.atl.drivers.emf4atl](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.drivers.emf4atl/)   |                                                                                                                                      |
-| [org.eclipse.m2m.atl.drivers.uml24atl](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.drivers.uml24atl/) |                                                                                                                                      |
-| [ATL-emfvm](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-emfvm)                                                     | [org.eclipse.m2m.atl.engine.emfvm](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.engine.emfvm/) |
-
--   To contribute something to ATL, use the
-    [ATL-Contribution](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-Contribution)
-    component.
-
-<!-- -->
-
--   To report a bug about ATL documentation, use the
-    [ATL-Doc](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-Doc)
-    component.
-
-<!-- -->
-
--   To report a bug about ATL website, use the
-    [ATL-Website](https://bugs.eclipse.org/bugs/enter_bug.cgi?product=M2M&component=ATL-Website)
-    component.
-
-[Category:ATL](Category:ATL "wikilink")
