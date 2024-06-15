@@ -1,7 +1,7 @@
-This page presents the [ATL](ATL "wikilink") textual syntax.
+This page presents the [ATL](Home "wikilink") textual syntax.
 
 The authoritative ATL syntax is its specification in
-[TCS](TCS "wikilink"): . The following EBNF grammar has been
+[TCS](https://wiki.eclipse.org/TCS): . The following EBNF grammar has been
 automatically generated from this specification and manually beautified.
 
 Identifiers like `unit` and `module` denote non-terminals. Terminals are
