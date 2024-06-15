@@ -224,14 +224,14 @@ create OUT : targetMetamodel from IN : UML, INPROFILE : profile;
 
 After that you can use operations like:
 
--   getAppliedStereotype(sterotypeName : String) on a UML element to get
+-   `getAppliedStereotype(sterotypeName : String)` on a UML element to get
     the stereotype with the name "stereotypeName" applied on this
     element. This operation needs the fully qualifed name of the
-    stereotype so it looks like: profileName::sterotypeName.
--   getValue(stereotype : Stereotype, propertyName : String) to get the
+    stereotype so it looks like: `profileName::sterotypeName`.
+-   `getValue(stereotype : Stereotype, propertyName : String)` to get the
     Value of the tagged value with name "propertyName" on the stereotype
     "stereotype" (the sterotype can be retrieved by
-    getAppliedStereotype).
+    `getAppliedStereotype`).
 
 A helper like:
 
