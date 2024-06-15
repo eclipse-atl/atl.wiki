@@ -7,8 +7,8 @@ specific to the use of ATL.
 ### Object indexing
 
 If you find yourself executing the following code many times, for
-example within the body of a matched rule, the Object indexing pattern
-[1](http://www.thinkmind.org/download.php?articleid=icsea_2011_11_30_10112)
+example within the body of a matched rule, the [Object indexing
+pattern](http://www.thinkmind.org/download.php?articleid=icsea_2011_11_30_10112)
 may be useful to you:
 
 ```
