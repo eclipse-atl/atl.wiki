@@ -134,13 +134,6 @@ There are several ways to contribute to ATL:
 
 ## Presentations about ATL
 
-[EclipseCon
+- [EclipseCon
 2008](http://www.eclipsecon.org/2008/index.php?page=sub/&id=402)
-[EclipseCon 2009](http://www.eclipsecon.org/2009/sessions?id=511)
-
-[Category:Modeling](Category:Modeling "wikilink")
-[Category:MDD](Category:MDD "wikilink")
-[Category:MMT](Category:MMT "wikilink")
-[Category:GMT](Category:GMT "wikilink")
-[Category:ATL](Category:ATL "wikilink")
-[Category:AMMA](Category:AMMA "wikilink")
+- [EclipseCon 2009](http://www.eclipsecon.org/2009/sessions?id=511)
