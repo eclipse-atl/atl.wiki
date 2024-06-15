@@ -47,6 +47,6 @@ Superimposition from AM3 Ant scripts. An example Ant script can be found
 See also the [ATL FAQ entry on
 Superimposition](ATL_FAQ#whats-this-atl-feature-called-superimposition "wikilink").
 
-[[images/ATL_Run_UML2Profiles-common.png|475 px]]
+[[images/ATL_Run_UML2Profiles-common.png|ATL_Run_UML2Profiles-common]]
 
-[[images/ATL_Run_UML2Profiles-models.png|475 px]]
+[[images/ATL_Run_UML2Profiles-models.png|ATL_Run_UML2Profiles-models]]
