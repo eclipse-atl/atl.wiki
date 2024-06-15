@@ -1,6 +1,6 @@
 This is the [ATL](Home "wikilink") wiki FAQ. The entries of the [old ATL
-FAQ](http://www.eclipse.org/gmt/atl/faq/) ([archived
-version](http://web.archive.org/web/http://www.eclipse.org/m2m/atl/faq/))
+FAQ](https://www.eclipse.org/gmt/atl/faq/) ([archived
+version](https://web.archive.org/web/https://www.eclipse.org/atl/faq/))
 have not been copied here yet.
 
 ## Metamodels declared in the header (after the `create` keyword) of transformation models have to be named. What name should be used?
@@ -215,7 +215,7 @@ creation of an advanced editor could be cost-effective.
 If your DSL already has a visual syntax or if you want to have one,
 there are some powerful editor generators to do it. With a project like
 GMF, you can generate a graphical editor from your metamodel.
-[GMF](http://www.eclipse.org/gmf/) (Graphical Modeling Framework)
+[GMF](https://www.eclipse.org/gmf/) (Graphical Modeling Framework)
 provides a generative component and runtime infrastructure for
 developing graphical editors based on EMF and GEF. A tutorial is
 available at: <http://wiki.eclipse.org/index.php/GMF_Tutorial>.
@@ -224,7 +224,7 @@ available at: <http://wiki.eclipse.org/index.php/GMF_Tutorial>.
 
 If your DSL already has a textual syntax or if you want to have one,
 with TCS you can generate a textual editor from your metamodel.
-[TCS](http://www.eclipse.org/gmt/tcs/) (Textual Concrete Syntax) enables
+[TCS](https://www.eclipse.org/gmt/tcs/) (Textual Concrete Syntax) enables
 the specification of textual concrete syntaxes for Domain-Specific
 Languages (DSLs) by attaching syntactic information to metamodels. With
 TCS, it is possible to parse (text-to-model) and pretty-print
@@ -241,7 +241,7 @@ conforms to the XML metamodel. Then you can create a model
 transformation from the XML metamodel to your metamodel. This
 transformation generates terminal models conform to your metamodel. You
 can find an example using this mechanism in the [RSS to
-ATOM](http://www.eclipse.org/m2m/atl/atlTransformations/#RSS2ATOM) use
+ATOM](https://www.eclipse.org/atl/atlTransformations/#RSS2ATOM) use
 case (see XML2RSS.atl or XML2ATOM.atl transformations available from the
 ATL Transformation Zoo).
 
@@ -391,9 +391,9 @@ Now you can use ATL with models using named references.
 
 Several ATL transformations have been deployed as web services:
 
-| Use Case ([ATL](http://www.eclipse.org/m2m/atl/usecases/) or [AMW](http://www.eclipse.org/gmt/amw/usecases/)) | Web Service \|-                                          | [Compiling a new formal verification language to LOTOS (ISO 8807)](http://www.eclipse.org/m2m/atl/usecases/FIACRE2LOTOS/) | [FIACRE2LOTOS](http://atlanmod.emn.fr/atldemo/fiacre2lotos/)                                            |
+| Use Case ([ATL](https://www.eclipse.org/atl/usecases/) or [AMW](https://www.eclipse.org/gmt/amw/usecases/)) | Web Service \|-                                          | [Compiling a new formal verification language to LOTOS (ISO 8807)](https://www.eclipse.org/atl/usecases/FIACRE2LOTOS/) | [FIACRE2LOTOS](http://atlanmod.emn.fr/atldemo/fiacre2lotos/)                                            |
 |---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| [Implementing two business rule languages: PRR and IRL](http://www.eclipse.org/m2m/atl/usecases/PRR2IRL/)     | [PRR2IRL](http://atlanmod.emn.fr/atldemo/prronline/) \|- | [Models Measurement](http://www.eclipse.org/m2m/atl/usecases/ModelsMeasurement/)                                          | [Measure your models complexity on line with MC-meter...](http://www.mdworkbench.com/measuring.php) \|- |
+| [Implementing two business rule languages: PRR and IRL](https://www.eclipse.org/atl/usecases/PRR2IRL/)     | [PRR2IRL](http://atlanmod.emn.fr/atldemo/prronline/) \|- | [Models Measurement](https://www.eclipse.org/atl/usecases/ModelsMeasurement/)                                          | [Measure your models complexity on line with MC-meter...](http://www.mdworkbench.com/measuring.php) \|- |
 
 Moreover, it is possible to try OCL queries with ATL using the [OCL Web
 Tester](http://atlanmod.emn.fr/atldemo/oclonline/) web service.
