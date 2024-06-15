@@ -510,38 +510,40 @@ The
 [API](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.m2m.atl.doc%2Freferences%2Fjavadoc%2Findex.html)
 pattern for using EMFTVM from Java looks like this:
 
-`ExecEnv env = EmftvmFactory.eINSTANCE.createExecEnv();`
-`ResourceSet rs = new ResourceSetImpl();`
+```
+ExecEnv env = EmftvmFactory.eINSTANCE.createExecEnv();
+ResourceSet rs = new ResourceSetImpl();
 
-`// Load metamodels`
-`Metamodel metaModel = EmftvmFactory.eINSTANCE.createMetamodel();`
-`metaModel.setResource(rs.getResource(URI.createURI("`[`http://www.eclipse.org/m2m/atl/2011/EMFTVM`](http://www.eclipse.org/m2m/atl/2011/EMFTVM)`"), true));`
-`env.registerMetaModel("METAMODEL", metaModel);`
+// Load metamodels
+Metamodel metaModel = EmftvmFactory.eINSTANCE.createMetamodel();
+metaModel.setResource(rs.getResource(URI.createURI("[http://www.eclipse.org/m2m/atl/2011/EMFTVM](http://www.eclipse.org/m2m/atl/2011/EMFTVM)"), true));
+env.registerMetaModel("METAMODEL", metaModel);
 
-`// Load models`
-`Model inModel = EmftvmFactory.eINSTANCE.createModel();`
-`inModel.setResource(rs.getResource(URI.createURI("input.xmi", true), true));`
-`env.registerInputModel("IN", inModel);`
+// Load models
+Model inModel = EmftvmFactory.eINSTANCE.createModel();
+inModel.setResource(rs.getResource(URI.createURI("input.xmi", true), true));
+env.registerInputModel("IN", inModel);
 
-`Model inOutModel = EmftvmFactory.eINSTANCE.createModel();`
-`inOutModel.setResource(rs.getResource(URI.createURI("inout.xmi", true), true));`
-`env.registerInOutModel("INOUT", inOutModel);`
+Model inOutModel = EmftvmFactory.eINSTANCE.createModel();
+inOutModel.setResource(rs.getResource(URI.createURI("inout.xmi", true), true));
+env.registerInOutModel("INOUT", inOutModel);
 
-`Model outModel = EmftvmFactory.eINSTANCE.createModel();`
-`outModel.setResource(rs.createResource(URI.createFileURI("out.xmi")));`
-`env.registerOutputModel("OUT", outModel);`
+Model outModel = EmftvmFactory.eINSTANCE.createModel();
+outModel.setResource(rs.createResource(URI.createFileURI("out.xmi")));
+env.registerOutputModel("OUT", outModel);
 
-`// Load and run module`
-`ModuleResolver mr = new DefaultModuleResolver("`[`platform:/plugin/my.plugin.id/transformations/`](platform:/plugin/my.plugin.id/transformations/)`", new ResourceSetImpl());`
-`TimingData td = new TimingData();`
-`env.loadModule(mr, "Module");`
-`td.finishLoading();`
-`env.run(td);`
-`td.finish();`
+// Load and run module
+ModuleResolver mr = new DefaultModuleResolver("[platform:/plugin/my.plugin.id/transformations/](platform:/plugin/my.plugin.id/transformations/)", new ResourceSetImpl());
+TimingData td = new TimingData();
+env.loadModule(mr, "Module");
+td.finishLoading();
+env.run(td);
+td.finish();
 
-`// Save models`
-`inOutModel.getResource().save(Collections.emptyMap());`
-`outModel.getResource().save(Collections.emptyMap());`
+// Save models
+inOutModel.getResource().save(Collections.emptyMap());
+outModel.getResource().save(Collections.emptyMap());
+```
 
 Note that it is possible to reuse an ExecEnv instance. While you cannot
 load other metamodels or transformation modules into an existing ExecEnv
@@ -560,134 +562,146 @@ cannot access it via the ExecEnvPool. Only when your thread returns the
 ExecEnv to the pool, another thread can retrieve it again from the pool.
 This is how to use it:
 
-` // pool initialisation`
-` final ExecEnvPool pool = new ExecEnvPool();`
-` final Metamodel ecoreMetamodel = EmftvmFactory.eINSTANCE.createMetamodel();`
-` ecoreMetamodel.setResource(EcorePackage.eINSTANCE.eResource());`
-` pool.registerMetaModel("ECORE", ecoreMetamodel); // ECORE is built-in, so this is not strictly necessary`
-` final ModuleResolverFactory mrf = new DefaultModuleResolverFactory("`[`platform:/plugin/my.plugin.id/transformations/`](platform:/plugin/my.plugin.id/transformations/)`");`
-` pool.setModuleResolverFactory(mrf);`
-` pool.loadModule("EcoreCopy");`
-` `
-` // use pool`
-` final ExecEnv env = pool.getExecEnv();`
-` `
-` final TimingData td = new TimingData();`
-` final ResourceSet rs = new ResourceSetImpl();`
-` final Model in = EmftvmFactory.eINSTANCE.createModel();`
-` in.setResource(rs.getResource(URI.createURI("in.ecore"), true));`
-` final Model out = EmftvmFactory.eINSTANCE.createModel();`
-` out.setResource(rs.createResource(URI.createURI("out.ecore")));`
-` env.registerInputModel("IN", in);`
-` env.registerOutputModel("OUT", out);`
-` td.finishLoading();`
-` env.run(td);`
-` td.finish();`
-` `
-` pool.returnExecEnv(env);`
+```
+// pool initialisation
+final ExecEnvPool pool = new ExecEnvPool();
+final Metamodel ecoreMetamodel = EmftvmFactory.eINSTANCE.createMetamodel();
+ecoreMetamodel.setResource(EcorePackage.eINSTANCE.eResource());
+pool.registerMetaModel("ECORE", ecoreMetamodel); // ECORE is built-in, so this is not strictly necessary
+final ModuleResolverFactory mrf = new DefaultModuleResolverFactory("[platform:/plugin/my.plugin.id/transformations/](platform:/plugin/my.plugin.id/transformations/)");
+pool.setModuleResolverFactory(mrf);
+pool.loadModule("EcoreCopy");
+
+// use pool
+final ExecEnv env = pool.getExecEnv();
+
+final TimingData td = new TimingData();
+final ResourceSet rs = new ResourceSetImpl();
+final Model in = EmftvmFactory.eINSTANCE.createModel();
+in.setResource(rs.getResource(URI.createURI("in.ecore"), true));
+final Model out = EmftvmFactory.eINSTANCE.createModel();
+out.setResource(rs.createResource(URI.createURI("out.ecore")));
+env.registerInputModel("IN", in);
+env.registerOutputModel("OUT", out);
+td.finishLoading();
+env.run(td);
+td.finish();
+
+pool.returnExecEnv(env);
+```
 
 ### Standalone use
 
 EMFTVM can also run outside Eclipse. To do this, add the following
 plug-in jars to your classpath (based on Mars):
 
-`org.objectweb.asm_5.0.1.v201404251740.jar`
-`org.eclipse.emf.common_2.11.0.v20150805-0538.jar`
-`org.eclipse.emf.ecore_2.11.1.v20150805-0538.jar`
-`org.eclipse.emf.ecore.xmi_2.11.1.v20150805-0538.jar`
-`org.eclipse.m2m.atl.common_3.6.0.v201510251352.jar`
-`org.eclipse.m2m.atl.emftvm_3.6.0.v201510251352.jar`
-`org.eclipse.m2m.atl.emftvm.trace_3.6.0.v201510251352.jar`
+```
+org.objectweb.asm_5.0.1.v201404251740.jar
+org.eclipse.emf.common_2.11.0.v20150805-0538.jar
+org.eclipse.emf.ecore_2.11.1.v20150805-0538.jar
+org.eclipse.emf.ecore.xmi_2.11.1.v20150805-0538.jar
+org.eclipse.m2m.atl.common_3.6.0.v201510251352.jar
+org.eclipse.m2m.atl.emftvm_3.6.0.v201510251352.jar
+org.eclipse.m2m.atl.emftvm.trace_3.6.0.v201510251352.jar
+```
 
 ATL also has a snapshot maven repository at
 <https://repo.eclipse.org/content/groups/atl>. Add the following to your
 maven pom.xml to use EMFTVM (the EMF entries come from maven central):
 
+```
 <properties>
-`   <atl.version>3.6.0-SNAPSHOT</atl.version>`
-`   <emf.version>2.10.0-v20140514-1158</emf.version>`
+   <atl.version>3.6.0-SNAPSHOT</atl.version>
+   <emf.version>2.10.0-v20140514-1158</emf.version>
 </properties>
 <dependencies>
-`   `<dependency>
-`       `<groupId>`org.eclipse.m2m.atl`</groupId>
-`       `<artifactId>`org.eclipse.m2m.atl.common`</artifactId>
-`       `<version>`${atl.version}`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.eclipse.m2m.atl`</groupId>
-`       `<artifactId>`org.eclipse.m2m.atl.emftvm`</artifactId>
-`       `<version>`${atl.version}`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.eclipse.m2m.atl`</groupId>
-`       `<artifactId>`org.eclipse.m2m.atl.emftvm.trace`</artifactId>
-`       `<version>`${atl.version}`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.ow2.asm`</groupId>
-`       `<artifactId>`asm`</artifactId>
-`       `<version>`[5.0.1,6.0)`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.eclipse.emf`</groupId>
-`       `<artifactId>`org.eclipse.emf.common`</artifactId>
-`       `<version>`${emf.version}`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.eclipse.emf`</groupId>
-`       `<artifactId>`org.eclipse.emf.ecore`</artifactId>
-`       `<version>`${emf.version}`</version>
-`   `</dependency>
-`   `<dependency>
-`       `<groupId>`org.eclipse.emf`</groupId>
-`       `<artifactId>`org.eclipse.emf.ecore.xmi`</artifactId>
-`       `<version>`${emf.version}`</version>
-`   `</dependency>
+   <dependency>
+       <groupId>org.eclipse.m2m.atl</groupId>
+       <artifactId>org.eclipse.m2m.atl.common</artifactId>
+       <version>${atl.version}</version>
+   </dependency>
+   <dependency>
+       <groupId>org.eclipse.m2m.atl</groupId>
+       <artifactId>org.eclipse.m2m.atl.emftvm</artifactId>
+       <version>${atl.version}</version>
+   </dependency>
+   <dependency>
+       <groupId>org.eclipse.m2m.atl</groupId>
+       <artifactId>org.eclipse.m2m.atl.emftvm.trace</artifactId>
+       <version>${atl.version}</version>
+   </dependency>
+   <dependency>
+       <groupId>org.ow2.asm</groupId>
+       <artifactId>asm</artifactId>
+       <version>[5.0.1,6.0)</version>
+   </dependency>
+   <dependency>
+       <groupId>org.eclipse.emf</groupId>
+       <artifactId>org.eclipse.emf.common</artifactId>
+       <version>${emf.version}</version>
+   </dependency>
+   <dependency>
+       <groupId>org.eclipse.emf</groupId>
+       <artifactId>org.eclipse.emf.ecore</artifactId>
+       <version>${emf.version}</version>
+   </dependency>
+   <dependency>
+       <groupId>org.eclipse.emf</groupId>
+       <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+       <version>${emf.version}</version>
+   </dependency>
 </dependencies>
 <repositories>
-`   `<repository>
-`       `<id>`atl`</id>
-`       `<name>`ATL Repository`</name>
-`       `<url>[`https://repo.eclipse.org/content/groups/atl`](https://repo.eclipse.org/content/groups/atl)</url>
-`   `</repository>
+   <repository>
+       <id>atl</id>
+       <name>ATL Repository</name>
+       <url>[https://repo.eclipse.org/content/groups/atl](https://repo.eclipse.org/content/groups/atl)</url>
+   </repository>
 </repositories>
+```
 
 Instead of the DefaultModuleResolver, which uses EMF URI prefixes, you
 can also use the ClassModuleResolver that loads modules using Java class
 resource streams, like so:
 
-`ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);`
+```
+ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);
+```
 
 If you want to use multiple ExecEnv instances in parallel, running the
 same transformation on different models, you can use an ExecEnvPool
 instance:
 
-`ExecEnvPool pool = new ExecEnvPool();`
-`Metamodel metamodel = EmftvmFactory.eINSTANCE.createMetamodel();`
-`metamodel.setResource(EcorePackage.eINSTANCE.eResource());`
-`pool.registerMetaModel("ECORE", metamodel);`
-`ModuleResolverFactory mrf = new DefaultModuleResolverFactory(PLUGIN_URI + "/test-data/EcoreCopy/");`
-`pool.setModuleResolverFactory(mrf);`
-`pool.loadModule("EcoreCopy");`
+```
+ExecEnvPool pool = new ExecEnvPool();
+Metamodel metamodel = EmftvmFactory.eINSTANCE.createMetamodel();
+metamodel.setResource(EcorePackage.eINSTANCE.eResource());
+pool.registerMetaModel("ECORE", metamodel);
+ModuleResolverFactory mrf = new DefaultModuleResolverFactory(PLUGIN_URI + "/test-data/EcoreCopy/");
+pool.setModuleResolverFactory(mrf);
+pool.loadModule("EcoreCopy");
+```
 
 The created pool can be shared between threads, and is used within one
 thread or session like this:
 
-`ExecEnv env = pool.getExecEnv();`
+```
+ExecEnv env = pool.getExecEnv();
 
-`TimingData td = new TimingData();`
-`ResourceSet rs = new ResourceSetImpl();`
-`Model in = EmftvmFactory.eINSTANCE.createModel();`
-`in.setResource(rs.getResource(URI.createPlatformPluginURI(EMFTVM_PLUGIN_ID + "/model/emftvm.ecore", true), true));`
-`Model out = EmftvmFactory.eINSTANCE.createModel();`
-`out.setResource(rs.createResource(URI.createURI("out.ecore")));`
-`env.registerInputModel("IN", in);`
-`env.registerOutputModel("OUT", out);`
-`td.finishLoading();`
-`env.run(td);`
-`td.finish();`
+TimingData td = new TimingData();
+ResourceSet rs = new ResourceSetImpl();
+Model in = EmftvmFactory.eINSTANCE.createModel();
+in.setResource(rs.getResource(URI.createPlatformPluginURI(EMFTVM_PLUGIN_ID + "/model/emftvm.ecore", true), true));
+Model out = EmftvmFactory.eINSTANCE.createModel();
+out.setResource(rs.createResource(URI.createURI("out.ecore")));
+env.registerInputModel("IN", in);
+env.registerOutputModel("OUT", out);
+td.finishLoading();
+env.run(td);
+td.finish();
 
-`pool.returnExecEnv(env);`
+pool.returnExecEnv(env);
+```
 
 When using the ClassModuleResolver instead of the DefaultModuleResolver,
 you can use the SingletonModuleResolverFactory instead of the
@@ -726,10 +740,12 @@ and cannot easily be changed. Therefore, the EMFTVM compiler introduces
 support for a rule inheritance `@extends` annotation, which supports
 multiple inheritance between rules situated in any module:
 
-`-- @extends SuperRule1, SuperRule2`
-**`rule`**` SubRule {`
-`    ....`
-`}`
+```
+-- @extends SuperRule1, SuperRule2
+rule SubRule {
+    ....
+}
+```
 
 To use this annotation, the regular ATL **extends** keyword must not be
 used: the regular ATL **extends** keyword will override the `@extends`
@@ -773,19 +789,21 @@ context/parameter type (not only the context is virtual, but also all
 parameters). To illustrate how this works, look at the following ATL
 code:
 
-*`--`` ``These`` ``helpers`` ``check`` ``for`` ``value`` ``equality`` ``(as`` ``opposed`` ``to`` ``object`` ``identity`` ``equality).`*
-*`--`` ``The`` ``base`` ``case`` ``checks`` ``meta-type`` ``equality,`` ``and`` ``covers`*
-*`--`` ``comparison`` ``of`` ``different`` ``element`` ``types,`` ``including`` ``OclUndefined.`*
-**`helper`` ``context`**` OclAny `**`def`**` : sameAs(other : OclAny) : Boolean =`
-`   `**`self`**`.oclType() = other.oclType();`
+```
+-- These helpers check for value equality (as opposed to object identity equality).
+-- The base case checks meta-type equality, and covers
+-- comparison of different element types, including OclUndefined.
+helper context OclAny def : sameAs(other : OclAny) : Boolean =
+   self.oclType() = other.oclType();
 
-**`helper`` ``context`**` OCL!"OclType" `**`def`**` : sameAs(other : OCL!"OclType") : Boolean =`
-`   `**`super`**`.sameAs(other) `**`and`**
-`   `**`self`**`.name = other.name;`
+helper context OCL!"OclType" def : sameAs(other : OCL!"OclType") : Boolean =
+   super.sameAs(other) and
+   self.name = other.name;
 
-**`helper`` ``context`**` OCL!CollectionType `**`def`**` : sameAs(other : OCL!CollectionType) : Boolean =`
-`   `**`super`**`.sameAs(other) `**`and`**
-`   `**`self`**`.elementType.sameAs(other.elementType);`
+helper context OCL!CollectionType def : sameAs(other : OCL!CollectionType) : Boolean =
+   super.sameAs(other) and
+   self.elementType.sameAs(other.elementType);
+```
 
 In regular ATL, you cannot assume the parameter types to be correct: you
 must make sure you invoke the helpers with the correct parameter types.
@@ -802,13 +820,15 @@ parameter are of type "OCL!OclType". Otherwise, it will invoke the first
 "sameAs". As a comparison, the second "sameAs" would have to look like
 this in regular ATL:
 
-**`helper`` ``context`**` OCL!"OclType" `**`def`**` : sameAs(other : OclAny) : Boolean =`
-`   `**`if`**` other.oclIsKindOf(OCL!"OclType") `**`then`**
-`       `**`super`**`.sameAs(other) `**`and`**
-`       `**`self`**`.name = other.name`
-`   `**`else`**
-`       `**`super`**`.sameAs(other)`
-`   `**`endif`**`;`
+```
+helper context OCL!"OclType" def : sameAs(other : OclAny) : Boolean =
+   if other.oclIsKindOf(OCL!"OclType") then
+       super.sameAs(other) and
+       self.name = other.name
+   else
+       super.sameAs(other)
+   endif;
+```
 
 ### Lazy collections
 
@@ -819,17 +839,19 @@ collection operations will only be evaluated partially, depending on how
 much of the collection you evaluate. To illustrate how this works, look
 at the following example code:
 
-**`query`**` lazytest = (100).run()->collect(x | x.expensive())->last();`
+```
+query lazytest = (100).run()->collect(x | x.expensive())->last();
 
-**`helper`` ``context`**` Integer `**`def`**` : run() : Sequence(Integer) =`
-`   `**`if`**` self <= 0 `**`then`**
-`       Sequence{0}`
-`   `**`else`**
-`       (`**`self`**` - 1).run()->append(`**`self`**`)`
-`   `**`endif`**`;`
+helper context Integer def : run() : Sequence(Integer) =
+   if self <= 0 then
+       Sequence{0}
+   else
+       (self - 1).run()->append(self)
+   endif;
 
-**`helper`` ``context`**` Integer `**`def`**` : expensive() : Integer =`
-`   (`**`self`**` * `**`self`**`).debug('expensive');`
+helper context Integer def : expensive() : Integer =
+   (self  self).debug('expensive');
+```
 
 The above query will first invoke "run" on 100, which creates a Sequence
 of all numbers from 0 to 100. Then, the query invokes "collect" on that
@@ -848,9 +870,11 @@ operation on the last element of the input Sequence. As a result,
 Of course, the above example does not seem a very practical one.
 However, the following OCL patterns probably do ring a bell for you:
 
-`mySequence->select(x | x.oclIsKindOf(MM!MyType))->first()`
+```
+mySequence->select(x | x.oclIsKindOf(MM!MyType))->first()
 
-`MM!MyType.allInstances()->first()`
+MM!MyType.allInstances()->first()
+```
 
 In regular ATL, all elements are computed before invoking "first". In
 EMFTVM, only the first element of each sequence is evaluated. In fact,
@@ -893,32 +917,34 @@ can navigate this TraceLinkSet to find the tracing information you need.
 The following example code is part of the "UML2Copy.atl" transformation
 module, and reflectively copies all stereotype applications:
 
-**`lazy`` ``rule`**` ApplyStereotypes {`
-`   `**`from`**` s : UML2!"uml::Element" `**`in`**` IN`
-`   `**`using`**` {`
-`       t : UML2!"uml::Element" = s.resolve();`
-`   }`
-`   `**`do`**` {`
-`       `**`for`**` (st `**`in`**` s.getAppliedStereotypes()) {`
-`           t.applyStereotype(st);`
-`           `**`for`**` (a `**`in`**` st.getAllAttributes()) {`
-`               `**`if`**` (`**`not`**` a.name.startsWith('base_') `**`and`**` s.hasValue(st, a.name)) {`
-`                   t.setValue(st, a.name, s.getValue(st, a.name));`
-`               }`
-`           }`
-`       }`
-`   }`
-`}`
+```
+lazy rule ApplyStereotypes {
+   from s : UML2!"uml::Element" in IN
+   using {
+       t : UML2!"uml::Element" = s.resolve();
+   }
+   do {
+       for (st in s.getAppliedStereotypes()) {
+           t.applyStereotype(st);
+           for (a in st.getAllAttributes()) {
+               if (not a.name.startsWith('base_') and s.hasValue(st, a.name)) {
+                   t.setValue(st, a.name, s.getValue(st, a.name));
+               }
+           }
+       }
+   }
+}
 
-**`endpoint`` ``rule`**` ApplyAllStereotypes() {`
-`   `**`do`**` {`
-`       `**`for`**` (element `**`in`` ``thisModule`**`.traces.defaultSourceElements`
-`               ->collect(e|e.object)`
-`               ->select(o|o.oclIsKindOf(UML2!"uml::Element"))) {`
-`           `**`thisModule`**`.ApplyStereotypes(element);`
-`       }`
-`   }`
-`}`
+endpoint rule ApplyAllStereotypes() {
+   do {
+       for (element in thisModule.traces.defaultSourceElements
+               ->collect(e|e.object)
+               ->select(o|o.oclIsKindOf(UML2!"uml::Element"))) {
+           thisModule.ApplyStereotypes(element);
+       }
+   }
+}
+```
 
 The "**thisModule**.traces" field is used to iterate over all
 transformed elements (represented by the "defaultSourceElements"). Then,
@@ -938,12 +964,14 @@ for a model, because EMF will work this out by itself.
 Apart from navigating the trace model yourself, you can use one of these
 built-in helper operations as well:
 
-**`helper`` ``def`**` : resolveTemp(var : OclAny, target_pattern_name : String) : OclAny`
-**`helper`` ``def`**` : resolveTemp(var : OclAny, rule_name : String, target_pattern_name : String) : OclAny`
-**`helper`` ``context`**` OclAny `**`def`**` : resolve() : OclAny`
-**`helper`` ``context`**` OclAny `**`def`**` : resolve(rule : String) : OclAny`
-**`helper`` ``context`**` Collection(OclAny) `**`def`**` : resolve() : Sequence(OclAny)`
-**`helper`` ``context`**` Collection(OclAny) `**`def`**` : resolve(rule : String) : Sequence(OclAny)`
+```
+helper def : resolveTemp(var : OclAny, target_pattern_name : String) : OclAny
+helper def : resolveTemp(var : OclAny, rule_name : String, target_pattern_name : String) : OclAny
+helper context OclAny def : resolve() : OclAny
+helper context OclAny def : resolve(rule : String) : OclAny
+helper context Collection(OclAny) def : resolve() : Sequence(OclAny)
+helper context Collection(OclAny) def : resolve(rule : String) : Sequence(OclAny)
+```
 
 The first "resolveTemp" operation is well-known, and resolves a named
 target element for a given source element, using the default traces. The
@@ -1006,25 +1034,29 @@ provides full ATL language support.
 In order to use refining mode, use the **refining** keyword instead of
 the **from** keyword in the **create** clause:
 
-**`create`**` OUT : EMFTVM `**`refining`**` IN : EMFTVM;`
+`create OUT : EMFTVM refining IN : EMFTVM;`
 
 You can now adapt the "copying" behaviour by adding rules. The following
 rule adapts the name of all EMFTVM!Rule elements:
 
-**`rule`**` RuleAppendedName {`
-`  `**`from`**` s : EMFTVM!Rule`
-`  `**`to`**` t : EMFTVM!Rule (`
-`    name <- s.name + 'Appended')`
-`}`
+```
+rule RuleAppendedName {
+  from s : EMFTVM!Rule
+  to t : EMFTVM!Rule (
+    name <- s.name + 'Appended')
+}
+```
 
 In addition to the standard situation, where properties of an existing
 model element are changed, you can also delete elements. This is done by
 leaving out the **to** part. The following rule will match and delete
 instances of EMFTVM!Delete:
 
-**`rule`**` Delete {`
-`  `**`from`**` s : EMFTVM!Delete`
-`}`
+```
+rule Delete {
+  from s : EMFTVM!Delete
+}
+```
 
 Finally, it is possible to replace an existing element by another
 element. This feature is new to ATL, and allows you to implement
@@ -1033,11 +1065,13 @@ element, just specify a different metaclass for the output element. The
 following rule replaces all instances of EMFTVM!Set with instances of
 EMFTVM!Add:
 
-**`rule`**` SetToAdd {`
-`  `**`from`**` s : EMFTVM!"Set"`
-`  `**`to`**` t : EMFTVM!Add (`
-`    fieldname <- s.fieldname)`
-`}`
+```
+rule SetToAdd {
+  from s : EMFTVM!"Set"
+  to t : EMFTVM!Add (
+    fieldname <- s.fieldname)
+}
+```
 
 The above rule also takes care of any existing references to "s" in the
 loaded models. Each reference to "s" is remapped to "t" instead. As a
@@ -1061,21 +1095,23 @@ implementation of graph transformation semantics (i.e. SimpleGT). For
 example, the following rule matches recursively against distinct source
 elements:
 
-`-- @recursive`
-`-- @distinct`
-**`rule`**` AddNestedPackages {`
-`  `**`from`**
-`    s : ECORE!EPackage (`
-`      s.eSubpackages->size() < 3 `**`and`**
-`      s.name.size() < 30)`
-`  `**`to`**
-`    t : ECORE!EPackage (`
-`      eSubpackages <- s.eSubpackages->append(n)),`
-`      n : ECORE!EPackage (`
-`      name <- s.name + '_nested',`
-`      nsPrefix <- s.nsPrefix + '_nested',`
-`      nsURI <- s.nsURI + '_nested')`
-`}`
+```
+-- @recursive
+-- @distinct
+rule AddNestedPackages {
+  from
+    s : ECORE!EPackage (
+      s.eSubpackages->size() < 3 and
+      s.name.size() < 30)
+  to
+    t : ECORE!EPackage (
+      eSubpackages <- s.eSubpackages->append(n)),
+      n : ECORE!EPackage (
+      name <- s.name + '_nested',
+      nsPrefix <- s.nsPrefix + '_nested',
+      nsURI <- s.nsURI + '_nested')
+}
+```
 
 ### Local search plans
 
@@ -1090,18 +1126,20 @@ without having to iterate over the entire source model. Consider the
 following matched rule that creates EPackage instances for each
 combination of an EPackage and a contained EAnnotation:
 
-**`rule`**` PackageAnnotation {`
-`  `**`from`**
-`    p : ECORE!EPackage,`
-`    a : ECORE!EAnnotation (`
-`      p.eAnnotations->includes(a)`
-`    )`
-`  `**`to`**
-`    t : ECORE!EPackage (`
-`      name <- p.name + '_' + a.source,`
-`      eAnnotations <- Sequence{thisModule.Annotation(a)}`
-`    )`
-`}`
+```
+rule PackageAnnotation {
+  from
+    p : ECORE!EPackage,
+    a : ECORE!EAnnotation (
+      p.eAnnotations->includes(a)
+    )
+  to
+    t : ECORE!EPackage (
+      name <- p.name + '_' + a.source,
+      eAnnotations <- Sequence{thisModule.Annotation(a)}
+    )
+}
+```
 
 In this case, the entire OCL input filter expression:
 
@@ -1127,23 +1165,25 @@ expression can act as a guard (in the case of a conjuction) or set up a
 precondition (in the case of side-effects) for the expression that
 follows. Consider the following rule:
 
-**`rule`**` AttributeTypeParameter {`
-`  `**`from`**
-`    a : ECORE!EAttribute,`
-`    tp : ECORE!ETypeParameter (`
-`      `**`not`**` a.eAttributeType.oclIsUndefined() `**`and`**
-`      a.eAttributeType.eTypeParameters->includes(tp)`
-`    )`
-`  `**`to`**
-`    t : ECORE!EPackage (`
-`      name <- 'EAtttribute ' + a.name + '_' + tp.name`
-`    )`
-`}`
+```
+rule AttributeTypeParameter {
+  from
+    a : ECORE!EAttribute,
+    tp : ECORE!ETypeParameter (
+      not a.eAttributeType.oclIsUndefined() and
+      a.eAttributeType.eTypeParameters->includes(tp)
+    )
+  to
+    t : ECORE!EPackage (
+      name <- 'EAtttribute ' + a.name + '_' + tp.name
+    )
+}
+```
 
 Because the first conjunction term from the OCL input filter expression
 tests for an `OclUndefined` condition:
 
-**`not`**` a.eAttributeType.oclIsUndefined()`
+`not a.eAttributeType.oclIsUndefined()`
 
 it acts as a guard for the second conjunction term:
 
@@ -1182,16 +1222,20 @@ using the "::" separator. Both the metamodel and the type name should be
 quoted because of the special characters used ('#' and '::'). The
 following example will return a random integer:
 
-` `**`let`**` rnd : "#native"!"java::util::Random" = "#native"!"java::util::Random".newInstance() `**`in`**
-` rnd.nextInt()`
+```
+let rnd : "#native"!"java::util::Random" = "#native"!"java::util::Random".newInstance() in
+rnd.nextInt()
+```
 
 Static method invocation must be done through reflection, because ATL
 has no direct support for this. The following example will return a
 random UUID as String value:
 
-` --- Returns a random UUID for the given object.`
-` `**`helper`` ``context`**` OclAny def : randomUUID : String =`
-`   "#native"!"java::util::UUID".refInvokeStaticOperation('randomUUID', Sequence{}).toString();`
+```
+--- Returns a random UUID for the given object.
+helper context OclAny def : randomUUID : String =
+  "#native"!"java::util::UUID".refInvokeStaticOperation('randomUUID', Sequence{}).toString();
+```
 
 Apart from the built-in JRE methods, you can access any Java code
 reachable from your classpath. When running within Eclipse, this
@@ -1199,8 +1243,10 @@ includes all installed Eclipse plug-ins and OSGi bundles. The following
 example assumes you've copied the [Joda](http://www.joda.org/joda-time/)
 jar file (an OSGi bundle) into your Eclipse "dropins" folder:
 
-` `**`helper`` ``context`**` String `**`def`**` : toDate(format : String) : "#native"!"java::util::Date" =`
-`   "#native"!"org::joda::time::format::DateTimeFormat".refInvokeStaticOperation('forPattern', Sequence{format}).parseDateTime(self).toDate();`
+```
+helper context String def : toDate(format : String) : "#native"!"java::util::Date" =
+  "#native"!"org::joda::time::format::DateTimeFormat".refInvokeStaticOperation('forPattern', Sequence{format}).parseDateTime(self).toDate();
+```
 
 ## Performance
 
