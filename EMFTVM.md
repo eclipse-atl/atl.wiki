@@ -6,9 +6,9 @@ features include:
 
 -   [New bytecode format with explicit representation of
     rules](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/plain/plugins/org.eclipse.m2m.atl.emftvm/doc/EMFTVM.html)
-    ([emftvm.ecore](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/model/emftvm.ecore))
+    ([emftvm.ecore](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/model/emftvm.ecore))
 -   [Compiler defined as higher-order ATL
-    transformation](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm.compiler/transformations/ATLtoEMFTVM.atl)
+    transformation](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm.compiler/transformations/ATLtoEMFTVM.atl)
 -   [Multiple rule inheritance](#rule-inheritance "wikilink")
 -   [Module import that works with rule
     inheritance](#Module_import "wikilink")
@@ -23,7 +23,7 @@ features include:
 -   [Recursive in-place transformation
     rules](https://github.com/dwagelaar/simplegt)
 -   [JIT compiler from EMFTVM bytecode to Java
-    bytecode](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/jit/CodeBlockJIT.java)
+    bytecode](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/jit/CodeBlockJIT.java)
 
 ## Who uses EMFTVM?
 
@@ -137,7 +137,7 @@ project](User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").
 To use EMFTVM for your ATL transformations, just add
 "`-- @atlcompiler emftvm`" on the first line of your ATL module to
 compile them to EMFTVM. An example ATL file can be found at
-[3](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/tests/org.eclipse.m2m.atl.emftvm.tests/test-data/TestQuery.atl).
+[3](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/test-data/TestQuery.atl).
 
 ### Running EMFTVM modules
 
@@ -490,7 +490,7 @@ saving files (e.g. ".xmi").</li>
 </table>
 
 See
-[4](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/tests/org.eclipse.m2m.atl.emftvm.tests/anttest/build.xml)
+[4](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/anttest/build.xml)
 for example uses of these Ant tasks. To run an Ant script with EMFTVM
 tasks, do the following:
 
@@ -723,7 +723,7 @@ and
 annotated POJOs with model transformation. To make this work, EMFTVM can
 work with regular List and Set instances instead of just EList instances
 for the representation of multiple attributes/references. See
-[5](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/tests/org.eclipse.m2m.atl.emftvm.tests/src/org/eclipse/m2m/atl/emftvm/tests/pojo)
+[5](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/src/org/eclipse/m2m/atl/emftvm/tests/pojo)
 for more info.
 
 For more information and example code for standalone use of ATL/EMFTVM,
@@ -1272,7 +1272,7 @@ complex code blocks. It also allows for reuse of a pre-loaded VM
 instance (when invoking from Java), which is useful when invoking the
 same transformation on different models many times over. Finally, it
 uses an [adaptive rule matching
-algorithm](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/impl/RuleImpl.java#n2271)
+algorithm](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/impl/RuleImpl.java#n2271)
 that configures itself against the metamodels and transformation modules
 used on the first run of the VM. Below is a graph that shows the
 performance of copying the "emftvm.ecore" model:

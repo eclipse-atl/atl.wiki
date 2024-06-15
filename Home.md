@@ -117,7 +117,8 @@ There are several ways to contribute to ATL:
         requirements about the ATL source code quality.
 -   Contributing a non regression test: the [ATL VM
     Testing](ATL_VM_Testing "wikilink") page provides a way to improve
-    developments around the .
+    developments around the [emfvm](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.emfvm/).
+-   [Virtual Machine Comparison](ATL_VM_Testing "wikilink")
 
 ### Release Reviews
 

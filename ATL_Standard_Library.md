@@ -24,11 +24,11 @@ implemented in classes of the package.
 
 Most operations on concrete collections are implemented in the
 corresponding Java classes:
-[LazyBag](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyBag.java),
-[LazyList](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyList.java),
-[LazyOrderedSet](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyOrderedSet.java),
+[LazyBag](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyBag.java),
+[LazyList](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyList.java),
+[LazyOrderedSet](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazyOrderedSet.java),
 and
-[LazySet](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/tree/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazySet.java)
+[LazySet](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/src/org/eclipse/m2m/atl/emftvm/util/LazySet.java)
 respectively for OCL collection types Bag, Sequence, OrderedSet, and
 Set. Other operations (e.g., operations on primitive types, operations
 on the Collection abstract type) are implemented in the Java class.
