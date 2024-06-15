@@ -531,7 +531,7 @@ explicitly associated with a given context.
 Compared to both modules and queries, an ATL library cannot be executed
 independently. This currently means that a library is not associated
 with any initialization step at execution time (as described in [Module
-execution semantics](#Module_execution_semantics "wikilink")). Due to
+execution semantics](#module-execution-semantics "wikilink")). Due to
 this lack of initialization step, attribute helpers cannot be defined
 within an ATL library.
 
