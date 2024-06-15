@@ -11,7 +11,9 @@ example within the body of a matched rule, the Object indexing pattern
 [1](http://www.thinkmind.org/download.php?articleid=icsea_2011_11_30_10112)
 may be useful to you:
 
-`METAMODEL!MetaClass.allInstances()->any(e | e.property = variable.property)`
+```
+METAMODEL!MetaClass.allInstances()->any(e | e.property = variable.property)
+```
 
 This code is expensive if executed more than once, because it has to
 iterate over all instances of METAMODEL!MetaClass every time (*O(n)*).
@@ -29,7 +31,9 @@ helper def : metaClassByProperty : Map(OclAny, METAMODEL!MetaClass) =
 Building the Map still runs in *O(n)*, but after that, you can write the
 initial code as follows:
 
-`thisModule.metaClassByProperty.get(variable.property)`
+```
+thisModule.metaClassByProperty.get(variable.property)
+```
 
 Because this is a hash map lookup, it runs in *O(1)*.
 
@@ -217,7 +221,9 @@ built-in tracing mechanism -- for example when using called rules -- you
 can use the Custom Tracing pattern. It consists of keeping a Map of
 transformed model elements:
 
-`helper def : elementsMap : Map(IN!in_element, OUT!out_element) = Map{};`
+```
+helper def : elementsMap : Map(IN!in_element, OUT!out_element) = Map{};
+```
 
 The Map is kept up-to-date in an imperative **do** block within the
 (called) rule:

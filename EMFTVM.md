@@ -995,11 +995,15 @@ returns the source elements is maintained in the output.
 
 Fun fact:
 
-`target_property <- s.source_property`
+```
+target_property <- s.source_property
+```
 
 is equivalent to
 
-`target_property <:= s.source_property.resolve()`
+```
+target_property <:= s.source_property.resolve()
+```
 
 #### mapsTo
 
@@ -1036,7 +1040,9 @@ provides full ATL language support.
 In order to use refining mode, use the **refining** keyword instead of
 the **from** keyword in the **create** clause:
 
-`create OUT : EMFTVM refining IN : EMFTVM;`
+```
+create OUT : EMFTVM refining IN : EMFTVM;
+```
 
 You can now adapt the "copying" behaviour by adding rules. The following
 rule adapts the name of all EMFTVM!Rule elements:
@@ -1145,13 +1151,17 @@ rule PackageAnnotation {
 
 In this case, the entire OCL input filter expression:
 
-`p.eAnnotations->includes(a)`
+```
+p.eAnnotations->includes(a)
+```
 
 is used as a local search plan for source element **a** by evaluating
 the following part of the expression to find values for **a**, given a
 match for **p**:
 
-`p.eAnnotations`
+```
+p.eAnnotations
+```
 
 Because the number of elements returned by the above expression is
 typically much lower than the total amount of model elements in the
@@ -1185,11 +1195,15 @@ rule AttributeTypeParameter {
 Because the first conjunction term from the OCL input filter expression
 tests for an `OclUndefined` condition:
 
-`not a.eAttributeType.oclIsUndefined()`
+```
+not a.eAttributeType.oclIsUndefined()
+```
 
 it acts as a guard for the second conjunction term:
 
-`a.eAttributeType.eTypeParameters->includes(tp)`
+```
+a.eAttributeType.eTypeParameters->includes(tp)
+```
 
 This code relies on lazy evaluation to never execute the second term
 whenever the first term already evaluates to `false`, and EMFTVM would
