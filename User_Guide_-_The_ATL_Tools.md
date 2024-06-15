@@ -1,6 +1,3 @@
-<div name="The ATL Tools">
-</div>
-
 This section provide a complete description of the ATL Tools, then aims
 to explain their usage.
 
