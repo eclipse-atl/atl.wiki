@@ -30,7 +30,7 @@ Troubleshooter](ATL_Language_Troubleshooter "wikilink").
 
 ### Getting ATL
 
--   [Here](ATL/User_Guide_-_Installation "wikilink") you can find
+-   [Here](User_Guide_-_Installation "wikilink") you can find
     documentation about ATL installation
 -   2023-06-26: [ATL
     4.8.0](https://projects.eclipse.org/projects/modeling.mmt.atl/releases/4.8.0)
