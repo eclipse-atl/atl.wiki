@@ -109,13 +109,9 @@ There are several ways to contribute to ATL:
     and additionally submit an page that describes your use case (see
     for an example).
 -   Contributing code:
-    -   The [ATL Wish List](ATL_Wish_List "wikilink") contains a list of
-        requested features. This is a place where you may: add your own
-        requests, or find ideas of features to implement.
-    -   The list of [opened
-        bugs](https://bugs.eclipse.org/bugs/buglist.cgi?query_format=advanced&short_desc_type=allwordssubstr&short_desc=&product=M2M&component=ATL-Contribution&component=ATL-Doc&component=ATL-Engine&component=ATL-UI&component=ATL-Website&long_desc_type=allwordssubstr&long_desc=&bug_file_loc_type=allwordssubstr&bug_file_loc=&status_whiteboard_type=allwordssubstr&status_whiteboard=&keywords_type=allwords&keywords=&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&emailtype1=substring&email1=&emailtype2=substring&email2=&bugidtype=include&bug_id=&votes=&chfieldfrom=&chfieldto=Now&chfieldvalue=&cmdtype=doit&order=Reuse+same+sort+as+last+time&field0-0-0=noop&type0-0-0=noop&value0-0-0=)
+    -   The list of [opened bugs](https://github.com/eclipse-atl/atl/issues)
         contains problems that need to be worked on.
-    -   The [ATL Developer Doc](ATL_Developer_Doc "wikilink") provides
+    -   The [ATL Developer Doc](Developer_Guide "wikilink") provides
         some information about the implementation of ATL.
     -   The [ATL Coding Chart](ATL_Coding_Chart "wikilink") defines
         requirements about the ATL source code quality.
@@ -132,9 +128,9 @@ There are several ways to contribute to ATL:
 -   [ATL 3.4.0 Release Review
     materials](https://projects.eclipse.org/projects/modeling.mmt.atl/reviews/3.4.0-release-review)
 -   [ATL 3.3.0 Release Review
-    materials](ReleaseReview/Juno "wikilink")
+    materials](ReleaseReview_Juno "wikilink")
 -   [ATL 3.2.0 Release Review
-    materials](ReleaseReview/Indigo "wikilink")
+    materials](ReleaseReview_Indigo "wikilink")
 
 ## Presentations about ATL
 
