@@ -76,7 +76,7 @@ typing of ATL transformations. This editor is the default editor for
 defined breakpoints, but also performs runtime parsing, compilation and
 error detection. The problems that are detected at compile-time are
 underlined by the ATL Editor. Details about these problems are displayed
-in the [Problems view](#Problems "wikilink"). These details include the
+in the [Problems view](#problems "wikilink"). These details include the
 type of detected problem (Error, Warning or Style), a textual
 description of the problem and the positioning of this problem (line and
 column numbers) in the compiled file. Note that saving modifications of
@@ -87,7 +87,7 @@ the compiled code of the corresponding ATL file.
 
 Note that, when editing an ATL file by means of the ATL Editor, an
 outline of the ATL transformation is simultaneously displayed within the
-[Outline view](#Outline "wikilink").
+[Outline view](#outline "wikilink").
 
 ### Outline
 
@@ -151,7 +151,7 @@ displayed in the Console view.
 
 The Console view displays the messages that may be written from the ATL
 code, using for instance the string operation
-[*println()*](User_Guide_-_The_ATL_Language#String_data_type_operations "wikilink").
+[*println()*](User_Guide_-_The_ATL_Language#string-data-type-operations "wikilink").
 It also displays the error messages that may be raised by the execution
 of incorrect ATL programs. Note that these displayed error messages may
 provide useful information while trying to identify errors within faulty
@@ -173,7 +173,7 @@ This section focuses on the organisation of the ATL Debug perspective
 and the role of the different views that are part of this perspective.
 For a detailed description of the debugging facilities offered by the
 perspective, refer to the [Debugging ATL
-section](#Debugging_ATL "wikilink"). The ATL Debug perspective is
+section](#debugging-atl "wikilink"). The ATL Debug perspective is
 structured into seven distinct views: the Debug, the Variables, the
 Breakpoints, the Editors, the Outline, the Console and the Tasks views.
 Here is a screenshot of the ATL Debug perspective.
@@ -197,7 +197,7 @@ threads. Note here that an ATL transformation is executed within a
 single thread. In the scope of this thread, the Debug view displays the
 stack of called operations.
 
-In the previous [screenshot](#ATL_Debug_perspective "wikilink"), the
+In the previous [screenshot](#atl-debug-perspective "wikilink"), the
 Debug view provides information on a single ATL execution of the
 Author2Person transformation. The call stack of the executed thread
 contains three operations. The operation currently being executed is
@@ -209,11 +209,11 @@ The Debug view also provides useful shortcuts for the common debugging
 operations (Resume, Terminate, Step Into, Step Over, Step return, etc.).
 These shortcuts are provides as buttons on the right of the view title
 bar. Their use is further described in the section dedicated to the
-[debugging of ATL programs](#Debugging_ATL "wikilink").
+[debugging of ATL programs](#debugging-atl "wikilink").
 
 ### Variables
 
-As previously [illustrated](#ATL_Debug_perspective "wikilink"), the
+As previously [illustrated](#atl-debug-perspective "wikilink"), the
 Variables view is divided into two distinct parts. The top part of the
 view displays the values of the variables that are visible from the
 operation currently being selected in the Debug view. This view offers
@@ -290,13 +290,15 @@ the file into the workspace.
 
 Here is the top of an UML2AnyMM transformation :
 
-`-- @path AnyMM=/AnyProject/AnyFolder/AnyMM.ecore`
-`-- @nsURI UML=`[`http://www.eclipse.org/uml2/2.1.0/UML`](http://www.eclipse.org/uml2/2.1.0/UML)
+```
+-- @path AnyMM=/AnyProject/AnyFolder/AnyMM.ecore
+-- @nsURI UML=[http://www.eclipse.org/uml2/2.1.0/UML](http://www.eclipse.org/uml2/2.1.0/UML)
 
-`module Class2Relational;`
-`create OUT : AnyMM from IN : UML;`
+module Class2Relational;
+create OUT : AnyMM from IN : UML;
 
-`-- ...transformation helpers and rules`
+-- ...transformation helpers and rules
+```
 
 Completion is triggered with the Ctrl + space keys, or when typing a
 space in a context where some content assist is available.
@@ -332,7 +334,7 @@ file (an ATL module, query or library), the name of the source and
 target model and metamodel variables as well as the name of the
 libraries that will be required for the ATL program to run. From these
 data, the wizard generates the ATL file with the [header
-section](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
+section](User_Guide_-_Overview_of_the_ATL_Language#Header_section "wikilink")
 that corresponds to the provided information.
 
 You can optionally set the metamodels URIs or paths in order to directly
@@ -351,7 +353,7 @@ explicitly associated with the *.atl* extension.
 
 Once the ATL file has been created, the developer has to manually edit
 the [header
-section](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Header_section "wikilink")
+section](User_Guide_-_Overview_of_the_ATL_Language#Header_section "wikilink")
 of the ATL file. Note that the constraints on the naming of the declared
 model and metamodel variables still have to be respected when editing an
 ATL header from scratch.
@@ -461,18 +463,18 @@ eachother. The end result is a transformation module that contains the
 union of all transformation rules and all helpers, where it is possible
 for a transformation module to override rules and helpers from the
 transformation modules underneath. Below is an example of a typical use
-case for superimposition: the transformation rules of the UML2Copy
-[1](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-transformations/UML2Copy.atl?view=markup)
-module are reused and overridden where necessary by the UML2Profiles
-[2](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-transformations/UML2Profiles.atl?view=markup)
+case for superimposition: the transformation rules of the
+[UML2Copy](https://github.com/dwagelaar/UML2CaseStudies/blob/master/uml2cs-transformations/transformations/UML2Copy.atl)
+module are reused and overridden where necessary by the
+[UML2Profiles](https://github.com/dwagelaar/UML2CaseStudies/blob/master/uml2cs-transformations/transformations/UML2Profiles.atl)
 module.
 
 [[images/ATL_Superimposition-example.png|Image:ATL_Superimposition-example.png]]
 
 The UML2Copy transformation module includes a transformation rule for
 every meta-class instance it must copy. This amounts to approximately
-200 rules for the entire UML2 meta-model
-[3](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-transformations/metamodels/UML.ecore?view=markup).
+200 rules for the entire [UML2
+meta-model](https://github.com/dwagelaar/UML2CaseStudies/blob/master/uml2cs-transformations/metamodels/UML.ecore).
 
 Any refinement transformation basically needs to copy all meta-class
 instances, except for the few meta-class instances that are refined. The
@@ -490,8 +492,8 @@ rules from the above figure that have not been striked through.
 
 Note that superimposition is a load-time construct: there is no real
 transformation module that represents the result of superimposing
-several modules on top of eachother. Instead, several modules are simply
-loaded on top of eachother, overriding existing rules and adding new
+several modules on top of each other. Instead, several modules are simply
+loaded on top of each other, overriding existing rules and adding new
 rules.
 
 ### Usage
@@ -499,11 +501,11 @@ rules.
 ATL Superimposition is configured in the Eclipse "Run..." dialog, in the
 Advanced tab to be exact. You can also use Superimposition from AM3 Ant
 scripts. An example Ant script can be found
-[here](http://ssel.vub.ac.be/viewcvs/viewcvs.py/UML2CaseStudies/uml2cs-instantmessenger-model/outmodels/common/build.xml?rev=5633&view=markup)
+[here](https://github.com/dwagelaar/UML2CaseStudies/blob/master/uml2cs-instantmessenger-model/outmodels/common/build.xml)
 (see the "profiles" macro).
 
 See also the [ATL FAQ entry on
-Superimposition](ATL_FAQ#What.27s_this_ATL_feature_called_.22superimposition.22.3F "wikilink").
+Superimposition](ATL_FAQ#whats-this-atl-feature-called-superimposition "wikilink").
 
 NOTE: when adding superimposed modules in the Advanced tab, they
 override the "main" module specified in the ATL Main Configuration Tab.
@@ -525,7 +527,7 @@ option within the Display in favourites menu section.
 
 This section describes the
 [ant](http://en.wikipedia.org/wiki/Apache_Ant) tasks provided by the
-[org.eclipse.m2m.atl.core.ant](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.core.ant/?root=Modeling_Project)
+[org.eclipse.m2m.atl.core.ant](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ant/)
 plugin of ATL. Documentation for the standard ant tasks can be found in
 the [ant manual](http://ant.apache.org/manual/).
 
@@ -545,7 +547,7 @@ ATL ant tasks are useful to:
 ## Task atl.loadModel
 
 This task (implemented in class
-[LoadModelTask](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/LoadModelTask.java?root=Modeling_Project&view=markup))
+[LoadModelTask](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/LoadModelTask.java))
 is used to load a model with injectors. This model may be a terminal
 model or a metamodel. MOF special name is contextually the
 metametamodel.
@@ -571,35 +573,43 @@ Core](http://wiki.eclipse.org/ATL/Developer_Guide#Core). You need to use
 the injector name you specified when defining it. This sample shows how
 to load an ATL file as an ATL model:
 
-`<atl.loadModel modelHandler="EMF" name="ATL" metamodel="MOF" path="metamodels/ATL.ecore" />`
+```xml
+<atl.loadModel modelHandler="EMF" name="ATL" metamodel="MOF" path="metamodels/ATL.ecore" />
 
-`<atl.loadModel name="myATL" metamodel="ATL" path="inputs/MySample.atl">`
-` `<injector name="ATL" />
-`</atl.loadModel>`
+<atl.loadModel name="myATL" metamodel="ATL" path="inputs/MySample.atl">
+ <injector name="ATL" />
+</atl.loadModel>
+```
 
 ### Examples
 
 Loading of a metamodel with EMF (and Ecore as metametamodel):
 
-`<atl.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="metamodel/News.ecore" />`
+```xml
+<atl.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="metamodel/News.ecore" />
+```
 
 Equivalent to
 
-`<atl.loadModel modelHandler="EMF" name="News" metamodel="%EMF" path="metamodels/News.ecore" />`
+```xml
+<atl.loadModel modelHandler="EMF" name="News" metamodel="%EMF" path="metamodels/News.ecore" />
+```
 
 Loading of a terminal model conforming to the previously loaded
 metamodel:
 
-`<atl.loadModel modelHandler="EMF" name="SampleNews" metamodel="News" path="models/MyInput-News.xmi" />`
+```xml
+<atl.loadModel modelHandler="EMF" name="SampleNews" metamodel="News" path="models/MyInput-News.xmi" />
+```
 
 ## Task atl.saveModel
 
 This task (implemented in class
-[SaveModelTask](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/SaveModelTask.java?root=Modeling_Project&view=markup))
+[SaveModelTask](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/SaveModelTask.java))
 is used to save a model, optionally with extractors. It is possible to
 save any model: terminal models, metamodels or metametamodels.
 
-The atl.saveModel can have the following parameters:
+The `atl.saveModel` can have the following parameters:
 
 | Attribute | Description                                                                                                                                                                             | Required | Default value |
 |-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|---------------|
@@ -610,7 +620,9 @@ The atl.saveModel can have the following parameters:
 
 Saving of the previously loaded News metamodel:
 
-`<atl.saveModel model="News" path="outputs/NewsMM.ecore" />`
+```xml
+<atl.saveModel model="News" path="outputs/NewsMM.ecore" />
+```
 
 You can see that the model attribute is the same as the name attribute
 of the previous atl.loadModel tasks. Once they are loaded, models are
@@ -623,17 +635,19 @@ instance, if you have a model conforming to ATL (i.e. a model of an ATL
 source code), it can be interesting to use the ATL extractor to save it
 as a .atl file:
 
-`<atl.saveModel model="myATL" path="outputs/SavingMySample.atl">`
-` `<extractor name="ATL"/>
-`</atl.saveModel>`
+```xml
+<atl.saveModel model="myATL" path="outputs/SavingMySample.atl">
+ <extractor name="ATL"/>
+</atl.saveModel>
+```
 
 ## Task atl.launch
 
 The purpose of this task (implemented in class
-[ATLModelTransformationTask](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/ATLModelTransformationTask.java?root=Modeling_Project&view=markup))
+[ATLModelTransformationTask](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ant/src_ant/org/eclipse/m2m/atl/core/ant/tasks/ATLModelTransformationTask.java))
 is to execute an ATL transformation. The models used by a transformation
 are referenced by their name as defined at with the
-[atl.loadModel](#Task_atl.loadModel "wikilink") task (name attribute).
+[atl.loadModel](#task-atlloadmodel "wikilink") task (name attribute).
 
 ### Parameters specified as attributes
 
@@ -652,27 +666,31 @@ ATL module. There is three kinds of nested parameters:
 
 For instance, if you have this module header:
 
-`module Families2Persons;`
-`create OUT : Persons from IN : Families;`
-`uses myLib;`
+```
+module Families2Persons;
+create OUT : Persons from IN : Families;
+uses myLib;
+```
 
 You have to create one inModel parameter (for IN), one outModel (for
 OUT) and one library (for myLib). For instance:
 
-`<atl.launch path="ATLFiles/MyTransformation.asm">`
-` `<inmodel name="IN" model="..."/>`          `
-` `<outmodel name="OUT" model="..." metamodel="Persons"/>
-` `<library name="strings" path="lib/mylib.atl" />
-`</atl.launch>`
+```xml
+<atl.launch path="ATLFiles/MyTransformation.asm">
+ <inmodel name="IN" model="..."/>          
+ <outmodel name="OUT" model="..." metamodel="Persons"/>
+ <library name="strings" path="lib/mylib.atl" />
+</atl.launch>
+```
 
 Each parameter has a name that MUST be exactly the same as in the module
-header (case sensitive). For inmodel parameters, model attribute refers
-to a name of a previously loaded model with atl.loadModel for instance.
-The attribute model of outmodel do NOT refer a loaded model as it has
-not been yet created. The value of this attribute should be used latter
-as an identifier for the atl.saveModel task.
+header (case sensitive). For `inmodel` parameters, model attribute refers
+to a name of a previously loaded model with `atl.loadModel` for instance.
+The attribute model of `outmodel` does NOT refer to a loaded model as it has
+not been yet created. The value of this attribute should be used later
+as an identifier for the `atl.saveModel` task.
 
-Every attributes for each nested parameters are summed here:
+Every attribute for each nested parameter are listed below:
 
 ### Parameters specified as nested elements
 
@@ -717,9 +735,9 @@ Every attributes for each nested parameters are summed here:
 Options are passed to the ATL Virtual Machine. Available options are
 defined:
 
--   [here](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.core.ui.vm/plugin.xml?root=Modeling_Project&view=markup)
+-   [here](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.core.ui.vm/plugin.xml)
     for the Regular-VM
--   [here](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/plugins/org.eclipse.m2m.atl.engine.emfvm/plugin.xml?root=Modeling_Project&view=markup)
+-   [here](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.emfvm/plugin.xml)
     for the EMF-specific VM
 
 (see options into the org.eclipse.m2m.atl.core.launcher extension)
@@ -731,12 +749,14 @@ VM) you have to specify it as a property in the ant project.
 EMF-specific VM is selected by default. For instance, to use Regular VM
 instead:
 
+```xml
 <?xml version="1.0"?>
 
 <project name="test.types" default="run" basedir=".">
-`    `<property name="atl.launcher" value="Regular VM (with debugger)"/>
-`    ...`
+    <property name="atl.launcher" value="Regular VM (with debugger)"/>
+    ...
 </project>
+```
 
 ### Making ATL transformations chains without intermediate serialization
 
@@ -749,29 +769,37 @@ an input to the B2C transformation like this:
 
 Loading metamodels:
 
-`<atl.loadModel metamodel="%EMF" name="A" path="..."/> `
-`<atl.loadModel metamodel="%EMF" name="B" path="..."/>`
-`<atl.loadModel metamodel="%EMF" name="C" path="..."/>`
+```xml
+<atl.loadModel metamodel="%EMF" name="A" path="..."/> 
+<atl.loadModel metamodel="%EMF" name="B" path="..."/>
+<atl.loadModel metamodel="%EMF" name="C" path="..."/>
+```
 
 Loading source model:
 
-`<atl.loadModel metamodel="A" name="myModel-A" path="..."/>  `
+```xml
+<atl.loadModel metamodel="A" name="myModel-A" path="..."/>
+```
 
 First transformation:
 
-`<atl.launch path="...">`
-` `
-` `<inmodel name="SourceM" model="myModel-A"/>`           `
-` `<outmodel name="'''TargetM'''" model="'''myModel-B'''" metamodel="B"/>
-`</atl.launch >`
+```xml
+<atl.launch path="...">
+ 
+ <inmodel name="SourceM" model="myModel-A"/>           
+ <outmodel name="'''TargetM'''" model="'''myModel-B'''" metamodel="B"/>
+</atl.launch>
+```
 
 Second transformation:
 
-`<atl.launch path="...">`
-` `
-` `<inmodel name="'''SourceM'''" model="'''myModel-B'''"/>`           `
-` `<outmodel name="TargetM" model="myModel-C" metamodel="C"/>
-`</atl.launch >`
+```xml
+<atl.launch path="...">
+ 
+ <inmodel name="'''SourceM'''" model="'''myModel-B'''"/>           
+ <outmodel name="TargetM" model="myModel-C" metamodel="C"/>
+</atl.launch>
+```
 
 Note that myModel-B is available to the second transformation as if it
 has been loaded by an atl.loadModel call.
@@ -779,30 +807,34 @@ has been loaded by an atl.loadModel call.
 Serializing the output of the second transformation only (model
 myModel-C)
 
-`<atl.saveModel model="myModel-C" path="..." />`
+```xml
+<atl.saveModel model="myModel-C" path="..." />
+```
 
 ### Examples
 
 Refining transformation (fully available
-[here](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.m2m/org.eclipse.m2m.atl/examples/org.eclipse.m2m.atl.examples.public2private/?root=Modeling_Project)),
+[here](https://github.com/eclipse-atl/atl/tree/master/examples/org.eclipse.m2m.atl.examples.public2private/)),
 launched on EMF-specific VM:
 
+```xml
 <?xml version="1.0"?>
 
 <project name="Public2Private" default="run" basedir=".">
-`   `<property name="samplePath" value="../model/sample.uml" />
+   <property name="samplePath" value="../model/sample.uml" />
 
-`   `<target name="run">
-`       <atl.loadModel name="UML" metamodel="MOF" nsUri="`[`http://www.eclipse.org/uml2/2.1.0/UML`](http://www.eclipse.org/uml2/2.1.0/UML)`" />`
-`       <atl.loadModel name="sample" metamodel="UML" path="${samplePath}" />`
+   <target name="run">
+       <atl.loadModel name="UML" metamodel="MOF" nsUri="[http://www.eclipse.org/uml2/2.1.0/UML](http://www.eclipse.org/uml2/2.1.0/UML)" />
+       <atl.loadModel name="sample" metamodel="UML" path="${samplePath}" />
 
-`       <atl.launch path="../transformation/public2private.asm" refining="true">`
-`           `<inoutmodel model="sample" name="IN" />
-`       </atl.launch>`
+       <atl.launch path="../transformation/public2private.asm" refining="true">
+           <inoutmodel model="sample" name="IN" />
+       </atl.launch>
 
-`       <atl.saveModel model="sample" path="${samplePath}" />`
-`   `</target>
+       <atl.saveModel model="sample" path="${samplePath}" />
+   </target>
 </project>
+```
 
 ## Mapping with AM3 ant tasks
 
@@ -811,26 +843,28 @@ ant tasks](http://wiki.eclipse.org/AM3_Ant_Tasks), adapted to the
 ATL3.0.x APIs. Here is a list of mappings and changes between AM3 and
 ATL tasks:
 
--   [am3.loadModel](http://wiki.eclipse.org/AM3_Ant_Tasks#Task_am3.loadModel)
-    -\> [atl.loadModel](#Task_atl.loadModel "wikilink")
--   [am3.saveModel](http://wiki.eclipse.org/AM3_Ant_Tasks#Task_am3.saveModel)
-    -\> [atl.saveModel](#Task_atl.saveModel "wikilink")
--   [am3.atl](http://wiki.eclipse.org/AM3_Ant_Tasks#Task_am3.atl) -\>
-    [atl.launch](#Task_atl.launch "wikilink")
+-   [am3.loadModel](http://wiki.eclipse.org/AM3_Ant_Tasks#task-am3loadmodel)
+    -\> [atl.loadModel](#task-atlloadmodel "wikilink")
+-   [am3.saveModel](http://wiki.eclipse.org/AM3_Ant_Tasks#task-am3savemodel)
+    -\> [atl.saveModel](#task-atlsavemodel "wikilink")
+-   [am3.atl](http://wiki.eclipse.org/AM3_Ant_Tasks#task-am3atl) -\>
+    [atl.launch](#task-atllaunch "wikilink")
     -   allowInterModelReferences parameter doesn't exist anymore, it
         must be passed as an option:
 
-`<atl.launch path="test.asm">`
-`    `<option name="allowInterModelReferences" value="true"/>
-`    `<inmodel model="sample" name="IN" />
-`    ...`
-`</atl.launch>`
+```xml
+<atl.launch path="test.asm">
+    <option name="allowInterModelReferences" value="true"/>
+    <inmodel model="sample" name="IN" />
+    ...
+</atl.launch>
+```
 
--   -   in the atl.launch task, you don't need to add metamodels as
-        input models (there will be ignored)
+-   in the `atl.launch` task, you don't need to add metamodels as
+    input models (there will be ignored)
 
--   [am3.query](http://wiki.eclipse.org/AM3_Ant_Tasks#Task_am3.query)
-    -\> not available. You can run queries using atl.launch task
+-   [am3.query](http://wiki.eclipse.org/AM3_Ant_Tasks#task-am3query)
+    -\> not available. You can run queries using `atl.launch` task
 
 NOTE: AM3 injector/extractors like XML, KM3 are not embedded into ATL
 
@@ -990,7 +1024,7 @@ run launch configuration of an ATL unit has been configured, there is no
 need for creating a new launch configuration dedicated to the debug
 mode. The second consequence is that both kinds of launch configuration
 must be
-[configured](#Setting_up_an_ATL_run_launch_configuration "wikilink") in
+[configured](#setting-up-an-atl-run-launch-configuration "wikilink") in
 the same way (except for the disassembly mode option, see below).
 
 The Disassembly mode option available in the ATL Configuration tab of
@@ -1010,7 +1044,7 @@ button.
 
 As for the run mode, there exists another option which consists in
 defining a debug shortcut for this configuration. This could be achieved
-from the [Common tab](#The_Common_tab "wikilink") of the ATL launch
+from the [Common tab](#the-common-tab "wikilink") of the ATL launch
 configuration by selecting the Debug option within the Display in
 favourites menu section.
 
@@ -1094,7 +1128,7 @@ the element in which the context is declared. Except for arguments, the
 set of visible variables is similar in the scope of an ATL attribute.
 
 During the [matching
-phase](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Default_mode_execution_semantics "wikilink")
+phase](User_Guide_-_Overview_of_the_ATL_Language#default-mode-execution-semantics "wikilink")
 of a transformation execution, the variables visible in the context of a
 matched rule include the source pattern element variable along with the
 variables and iterators that may be declared in the scope of the source
@@ -1131,37 +1165,12 @@ of collection variables. It also makes it possible to navigate the
 source and, at some point, the target model elements using the
 references defined by these elements.
 
-<div style="">
-
 # See Also
 
-</div>
-<div style="">
-
 -   [Introduction](User_Guide_-_Introduction "wikilink")
-
-</div>
-<div style="">
-
 -   [Installation](User_Guide_-_Installation "wikilink")
-
-</div>
-<div style="">
-
 -   [Overview of the Atlas Transformation
-    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
-
-</div>
-<div style="">
-
+    Language](User_Guide_-_Overview_of_the_ATL_Language "wikilink")
 -   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
-
-</div>
-<div style="">
-
 -   [Building ATL Files With ANT And
     Maven](User_Guide_-_Building_ATL_With_ANT_And_Maven "wikilink")
-
-</div>
-
-[Category:ATL](Category:ATL "wikilink")
