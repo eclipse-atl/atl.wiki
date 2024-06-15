@@ -4,7 +4,7 @@ transformation tools. These include some sample ATL transformations, an
 ATL transformation engine, and an IDE for ATL (ADT: ATL Development
 Tools). ATL is part of the [AMMA](AMMA "wikilink") platform.
 
-[[images/AtlLogo.png|ATL Logo]]
+[[AtlLogo.png|ATL Logo]]
 
 __TOC__
 
