@@ -375,34 +375,41 @@ In the following, some usage examples of OCL operations on primitive
 data types are illustrated:
 
 -   testing whether a string is of type OclAny:
-    `'test'.oclIsTypeOf(OclAny)`
+    -   `'test'.oclIsTypeOf(OclAny)`
     -   evaluates to `false`
 -   testing whether a string is of kind OclAny:
-    `'test'.oclIsKindOf(OclAny)`
+    -   `'test'.oclIsKindOf(OclAny)`
     -   evaluates to `true`
--   boolean operations: `true` or `false`
+-   boolean operations:
+    -   `true` or `false`
     -   evaluates to `true`
--   computing a substring of a given string: `'test'.substring(2, 3)`
+-   computing a substring of a given string:
+    -   `'test'.substring(2, 3)`
     -   evaluates to 'es'
--   casting a string into upper case: `'test'.toUpper()`
+-   casting a string into upper case:
+    -   `'test'.toUpper()`
     -   evaluates to 'TEST'
--   casting a string into a sequence: `'test'.toSequence()`
+-   casting a string into a sequence:
+    -   `'test'.toSequence()`
     -   evaluates to `Sequence{'t', 'e', 's', 't'}`
 -   checking whether a string ends by a given substring:
-    `'test'.endsWith('ast')`
+    -   `'test'.endsWith('ast')`
     -   evaluates to `false`
 -   getting last index of character "t" in string "test":
-    `'test'.lastIndexOf('t')`
+    -   `'test'.lastIndexOf('t')`
     -   evaluates to 4
 -   replacing character "t" by character "o" in string "test":
-    `'test'.replaceAll('t', 'o')`
+    -   `'test'.replaceAll('t', 'o')`
     -   evaluates to 'oeso'
 -   replacing occurrences of regular expression "a\*" by string "A" in
-    string "aaabaftaap": `'aaabaftaap'.regexReplaceAll('a*', 'A')`
+    string "aaabaftaap":
+    -   `'aaabaftaap'.regexReplaceAll('a*', 'A')`
     -   evaluates to 'AbAftAp'
--   integer division: `23 div 2 or 23."div"(2)`
+-   integer division:
+    -   `23 div 2 or 23."div"(2)`
     -   evaluates to 11
--   real division: `23/2`
+-   real division:
+    -   `23/2`
     -   evaluates to 11.5
 
 ## Collection data types
@@ -687,67 +694,73 @@ source->iterate(iterator; variable_declaration = init_exp |
 
 In the following, some operations on collections are illustrated:
 
--   declaring the sequence of integer type: `Sequence(Integer)`
--   specifying a sequence of integers: `Sequence{1, 2, 3}`
+-   declaring the sequence of integer type:
+    -   `Sequence(Integer)`
+-   specifying a sequence of integers:
+    -   `Sequence{1, 2, 3}`
 -   declaring the set of sequences of string type:
-    `Set(Sequence(String))`
+    -   `Set(Sequence(String))`
 -   specifying a set of sequences of strings:
-    `Set{Sequence{'monday'}, Sequence{'march', 'april', 'may'}}`
--   testing whether a bag is empty: `Bag{1, 2, 3}->isEmpty()`
+    -   `Set{Sequence{'monday'}, Sequence{'march', 'april', 'may'}}`
+-   testing whether a bag is empty:
+    -   `Bag{1, 2, 3}->isEmpty()`
     -   evaluates to `false`
--   testing whether a set contains an element: Set{1, 2,
-    3}-\>includes(1)
+-   testing whether a set contains an element:
+    -   `Set{1, 2, 3}-\>includes(1)`
     -   evaluates to `true`
 -   testing whether a set contains all the elements of another set:
-    Set{1, 2, 3}-\>includesAll(Set{3, 2})
+    -   `Set{1, 2, 3}-\>includesAll(Set{3, 2})`
     -   evaluates to `true`
--   getting the size of a sequence: `Sequence{1, 2, 3}->size()`
+-   getting the size of a sequence:
+    -   `Sequence{1, 2, 3}->size()`
     -   evaluates to 3
     -   note that `Set{3, 3, 3}->size()` evaluates to 1 since the set
         data type eliminates duplicates
 -   getting the first element of an ordered set sequence:
-    `OrderedSet{1, 2, 3}->first()`
+    -   `OrderedSet{1, 2, 3}->first()`
     -   evaluates to 1
 -   computing the union of two sequences:
-    `Sequence{1, 2, 3}->union(Sequence{7, 3, 5})`
+    -   `Sequence{1, 2, 3}->union(Sequence{7, 3, 5})`
     -   evaluates to `Sequence{1, 2, 3, 7, 3, 5}`
--   computing the union of two sets: `Set{1, 2, 3}->union(Set{7, 3, 5})`
+-   computing the union of two sets:
+    -   `Set{1, 2, 3}->union(Set{7, 3, 5})`
     -   evaluates to `Set{1, 2, 3, 7}`
 -   flattening a sequence of sequences:
-    `Sequence{Sequence{1, 2}, Sequence{3, 5, 2}, Sequence{1}}->flatten()`
+    -   `Sequence{Sequence{1, 2}, Sequence{3, 5, 2}, Sequence{1}}->flatten()`
     -   evaluates to `Sequence{1, 2, 3, 5, 2, 1}`
 -   computing a subsequence of a sequence:
-    `Sequence{Sequence{1, 2}, Sequence{3, 5, 2}, Sequence{1}}->subSequence(2, 3)`
+    -   `Sequence{Sequence{1, 2}, Sequence{3, 5, 2}, Sequence{1}}->subSequence(2, 3)`
     -   evaluates to `Sequence{ Sequence{3, 5, 2}, Sequence{1}}`
 -   inserting an element at a given position into a sequence:
-    `Sequence{5, 15, 20}->insertAt(2, 10)`
+    -   `Sequence{5, 15, 20}->insertAt(2, 10)`
     -   evaluates to `Sequence{5, 10, 15, 20}`
 -   computing the intersection of two sets:
-    `Set{1, 2, 3}->intersection(Set{7, 3, 5})`
+    -   `Set{1, 2, 3}->intersection(Set{7, 3, 5})`
     -   evaluates to `Set{3}`
 -   computing the symmetric difference of two sets:
-    `Set{1, 2, 3}->symetricDifference(Set{7, 3, 5})`
+    -   `Set{1, 2, 3}->symetricDifference(Set{7, 3, 5})`
     -   evaluates to `Set{1, 2, 7, 5}`
 -   selecting all elements of a sequence that are smaller or equal to 3:
-    `Sequence{1, 2, 3, 4, 5, 6}->select(i | i <= 3)`
+    -   `Sequence{1, 2, 3, 4, 5, 6}->select(i | i <= 3)`
     -   evaluates to `Set{1, 2, 3}`
 -   collecting the names of all MOF classes:
-    `MOF!Class.allInstances()->collect(e | e.name)`
+    -   `MOF!Class.allInstances()->collect(e | e.name)`
 -   checking whether all the numbers in a sequence are greater than 2:
-    `Sequence{12, 13, 12}->forAll(i | i > 2)`
+    -   `Sequence{12, 13, 12}->forAll(i | i > 2)`
     -   evalutes to `true`
 -   checking whether there is only one element of the sequence that is
-    greater that 2: `Sequence{12, 13, 12}->one(i | i > 2)`
+    greater than 2:
+    -   `Sequence{12, 13, 12}->one(i | i > 2)`
     -   evalutes to `false`
 -   checking whether there exists a number in the sequence that is
-    greater than 2: `Sequence{12, 13, 12}->exists(i | i > 2)`
+    greater than 2:
+    -   `Sequence{12, 13, 12}->exists(i | i > 2)`
     -   evaluates to `true`
 -   computing the sum of the positive integer of a sequence using the
-    iterate
-    instruction:`Sequence{8, -1, 2, 2, -3}->iterate(e; res : Integer = 0 | if e > 0 then res + e else res endif)`
+    iterate instruction:
+    -   `Sequence{8, -1, 2, 2, -3}->iterate(e; res : Integer = 0 | if e > 0 then res + e else res endif)`
     -   evaluates to 12;
-    -   is equivalent to
-        `Sequence{8, -1, 2, 2, -3}->select(e | e > 0)->sum()`
+    -   is equivalent to `Sequence{8, -1, 2, 2, -3}->select(e | e > 0)->sum()`
 
 ## Enumeration data types
 

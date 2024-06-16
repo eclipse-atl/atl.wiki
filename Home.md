@@ -57,7 +57,8 @@ A number of pages can help you developing transformations in ATL:
 -   [An Introduction to ATL Concepts](Concepts "wikilink")
 -   [ATL User Documentation](User_Guide_-_Introduction "wikilink")
 -   [ATL Developer Documentation](Developer_Guide "wikilink")
--   [ATL Most Frequently Asked Questions](Howtos "wikilink")
+-   [ATL How-Tos](Howtos "wikilink")
+-   [ATL Frequently Asked Questions](ATL_FAQ "wikilink")
 -   [Tutorials on how to use ATL](Tutorials "wikilink")
 
 And here are some additional wiki pages:
