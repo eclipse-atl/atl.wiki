@@ -21,7 +21,7 @@ may also be helpful.
 
 Before posting, you should check if your question is not already
 answered in the [ATL FAQ](ATL_FAQ "wikilink"), the [ATL
-Howtos](ATL_Howtos "wikilink"), or the [ATL Language
+How-Tos](ATL_Howtos "wikilink"), or the [ATL Language
 Troubleshooter](ATL_Language_Troubleshooter "wikilink").
 
 ## Information About ATL

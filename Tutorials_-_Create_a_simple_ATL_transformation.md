@@ -1,6 +1,3 @@
-<div name="Create a simple ATL transformation">
-</div>
-
 This tutorial shows you how to create your first simple transformation
 with ATL, through a well-known basic example: **Families2Persons**.
 
@@ -88,7 +85,7 @@ The project should now appear on your projects list.
 
 *The User Guide also provides a detailled section for [the creation of a
 new ATL
-project](User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").*
+project](User_Guide_-_The_ATL_Tools#programming-atl "wikilink").*
 
 # The metamodels
 
@@ -113,7 +110,7 @@ metamodel.
 Now we need to fill these files.
 
 *(Note that the User Guide shows other [metamodels
-examples](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#Examples_metamodels "wikilink").)*
+examples](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#examples-metamodels "wikilink").)*
 
 ## The Families metamodel
 
@@ -193,38 +190,39 @@ member, set their EOpposite field to their reference in the Family class
 (for example, **familyFather** refers to the **father** reference of the
 Family class).
 
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-
 <xmi:XMI xmi:version="2.0"
      xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
      xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore">
-`  `<ecore:EPackage name="Families">
-`    `<eClassifiers xsi:type="ecore:EClass" name="Family">
-`      `<eStructuralFeatures xsi:type="ecore:EAttribute" name="lastName" ordered="false"
+  <ecore:EPackage name="Families">
+    <eClassifiers xsi:type="ecore:EClass" name="Family">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="lastName" ordered="false"
            unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="father" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="father" ordered="false"
            lowerBound="1" eType="#/0/Member" containment="true" eOpposite="#/0/Member/familyFather"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="mother" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="mother" ordered="false"
            lowerBound="1" eType="#/0/Member" containment="true" eOpposite="#/0/Member/familyMother"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="sons" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="sons" ordered="false"
            upperBound="-1" eType="#/0/Member" containment="true" eOpposite="#/0/Member/familySon"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="daughters" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="daughters" ordered="false"
            upperBound="-1" eType="#/0/Member" containment="true" eOpposite="#/0/Member/familyDaughter"/>
-`    `</eClassifiers>
-`    `<eClassifiers xsi:type="ecore:EClass" name="Member">
-`      `<eStructuralFeatures xsi:type="ecore:EAttribute" name="firstName" ordered="false"
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Member">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="firstName" ordered="false"
            unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="familyFather" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="familyFather" ordered="false"
            eType="#/0/Family" eOpposite="#/0/Family/father"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="familyMother" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="familyMother" ordered="false"
            eType="#/0/Family" eOpposite="#/0/Family/mother"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="familySon" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="familySon" ordered="false"
            eType="#/0/Family" eOpposite="#/0/Family/sons"/>
-`      `<eStructuralFeatures xsi:type="ecore:EReference" name="familyDaughter" ordered="false"
+      <eStructuralFeatures xsi:type="ecore:EReference" name="familyDaughter" ordered="false"
            eType="#/0/Family" eOpposite="#/0/Family/daughters"/>
-`    `</eClassifiers>
-`  `</ecore:EPackage>
+    </eClassifiers>
+  </ecore:EPackage>
 </xmi:XMI>
+```
 
 [[images/FamiliesEcore_step5.jpg|Image:FamiliesEcore_step5.jpg]]
 
@@ -244,20 +242,21 @@ in the family, a man or a woman. Create these two classes at the same
 level than Person. We make them subclasses of Person by setting their
 **ESuper Types** property to Person.
 
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-
 <xmi:XMI xmi:version="2.0"
      xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
      xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore">
-`  `<ecore:EPackage name="Persons">
-`    `<eClassifiers xsi:type="ecore:EClass" name="Person" abstract="true">
-`      `<eStructuralFeatures xsi:type="ecore:EAttribute" name="fullName" ordered="false"
+  <ecore:EPackage name="Persons">
+    <eClassifiers xsi:type="ecore:EClass" name="Person" abstract="true">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="fullName" ordered="false"
            unique="false" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
-`    `</eClassifiers>
-`    `<eClassifiers xsi:type="ecore:EClass" name="Male" eSuperTypes="#/0/Person"/>
-`    `<eClassifiers xsi:type="ecore:EClass" name="Female" eSuperTypes="#/0/Person"/>
-`  `</ecore:EPackage>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Male" eSuperTypes="#/0/Person"/>
+    <eClassifiers xsi:type="ecore:EClass" name="Female" eSuperTypes="#/0/Person"/>
+  </ecore:EPackage>
 </xmi:XMI>
+```
 
 [[images/PersonsEcore.jpg|Image:PersonsEcore.jpg]]
 
@@ -291,47 +290,55 @@ If you are asked to open the ATL perspective, click **Yes**.
 When you open the file, an error is marked (we will see how to fix it
 below), and it contains a single line:
 
-`module Families2Persons;`
+```
+module Families2Persons;
+```
 
 First we add two lines **at the top of the file**, one for each
 metamodel, so that the editor can use the auto-completion and
 documentation when we type in some code concerning the two metamodels:
 
-`-- @path Families=/Families2Persons/Families.ecore`
-`-- @path Persons=/Families2Persons/Persons.ecore`
+```
+-- @path Families=/Families2Persons/Families.ecore
+-- @path Persons=/Families2Persons/Persons.ecore
+```
 
 Then we tell ATL that we have families in and we want persons out (this
 should fix the error):
 
-`create OUT: Persons from IN: Families;`
+```
+create OUT: Persons from IN: Families;
+```
 
 Now we must define some helpers:
 
-`helper context Families!Member def: isFemale(): Boolean =`
-`   if not self.familyMother.oclIsUndefined() then`
-`       true`
-`   else`
-`       if not self.familyDaughter.oclIsUndefined() then`
-`           true`
-`       else`
-`           false`
-`       endif`
-`   endif;`
+```
+helper context Families!Member def: isFemale(): Boolean =
+   if not self.familyMother.oclIsUndefined() then
+       true
+   else
+       if not self.familyDaughter.oclIsUndefined() then
+           true
+       else
+           false
+       endif
+   endif;
 
-`helper context Families!Member def: familyName: String =`
-`   if not self.familyFather.oclIsUndefined() then`
-`       self.familyFather.lastName`
-`   else`
-`       if not self.familyMother.oclIsUndefined() then`
-`           self.familyMother.lastName`
-`       else`
-`           if not self.familySon.oclIsUndefined() then`
-`               self.familySon.lastName`
-`           else`
-`               self.familyDaughter.lastName`
-`           endif`
-`       endif`
-`   endif;`
+helper context Families!Member def: familyName: String =
+   if not self.familyFather.oclIsUndefined() then
+       self.familyFather.lastName
+   else
+       if not self.familyMother.oclIsUndefined() then
+           self.familyMother.lastName
+       else
+           if not self.familySon.oclIsUndefined() then
+               self.familySon.lastName
+           else
+               self.familyDaughter.lastName
+           endif
+       endif
+   endif;
+```
 
 These helpers will be used in the rules that we will see below.
 
@@ -348,23 +355,25 @@ These helpers will be used in the rules that we will see below.
 And finally, we add two rules creating male and female persons from
 members of families:
 
-`rule Member2Male {`
-`   from`
-`       s: Families!Member (not s.isFemale())`
-`   to`
-`       t: Persons!Male (`
-`           fullName <- s.firstName + ' ' + s.familyName`
-`       )`
-`}`
+```
+rule Member2Male {
+   from
+       s: Families!Member (not s.isFemale())
+   to
+       t: Persons!Male (
+           fullName <- s.firstName + ' ' + s.familyName
+       )
+}
 
-`rule Member2Female {`
-`   from`
-`       s: Families!Member (s.isFemale())`
-`   to`
-`       t: Persons!Female (`
-`           fullName <- s.firstName + ' ' + s.familyName`
-`       )`
-`}`
+rule Member2Female {
+   from
+       s: Families!Member (s.isFemale())
+   to
+       t: Persons!Female (
+           fullName <- s.firstName + ' ' + s.familyName
+       )
+}
+```
 
 Each rule will be called on the object that respect the filter predicate
 in the **from** part. For instance, the first rule takes each member of
@@ -378,8 +387,8 @@ second rule, whereas this time it takes only the female members.
 Note that the ATL editor provides syntax highlighting, and indentation
 much better than what you can see above. Besides, you can find help on
 what we saw above on the User Guide,
-[here](User_Guide_-_The_ATL_Tools#Content_assist "wikilink") and
-[here](User_Guide_-_The_ATL_Language#ATL_Helpers "wikilink").
+[here](User_Guide_-_The_ATL_Tools#content-assist "wikilink") and
+[here](User_Guide_-_The_ATL_Language#atl-helpers "wikilink").
 
 # The sample families model file
 
@@ -391,27 +400,28 @@ code of the model. Go to **File \> New \> File**
 
 name it "sample-Families.xmi" for instance
 
-[[images/sample-FamiliesXMI.jpg|Image:sample-FamiliesXMI.jpg]]
+[[images/Sample-FamiliesXMI.jpg|Image:sample-FamiliesXMI.jpg]]
 
 and open it with a text editor. Here is some code sample:
 
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" ns="Families">
-`   `<Family lastName="March">
-`       `<father firstName="Jim"/>
-`       `<mother firstName="Cindy"/>
-`       `<sons firstName="Brandon"/>
-`       `<daughters firstName="Brenda"/>
-`   `</Family>
-`   `<Family lastName="Sailor">
-`       `<father firstName="Peter"/>
-`       `<mother firstName="Jackie"/>
-`       `<sons firstName="David"/>
-`       `<sons firstName="Dylan"/>
-`       `<daughters firstName="Kelly"/>
-`   `</Family>
+   <Family lastName="March">
+       <father firstName="Jim"/>
+       <mother firstName="Cindy"/>
+       <sons firstName="Brandon"/>
+       <daughters firstName="Brenda"/>
+   </Family>
+   <Family lastName="Sailor">
+       <father firstName="Peter"/>
+       <mother firstName="Jackie"/>
+       <sons firstName="David"/>
+       <sons firstName="Dylan"/>
+       <daughters firstName="Kelly"/>
+   </Family>
 </xmi:XMI>
+```
 
 # The launch configuration
 
@@ -452,7 +462,7 @@ browse within your project, you can save this configuration in a file
 [[images/RunConfiguration_step4.jpg|Image:RunConfiguration_step4.jpg]]
 
 You can found help on how to compile an ATL file on the User Guide,
-[here](User_Guide_-_The_ATL_Tools#Compiling_an_ATL_file "wikilink").
+[here](User_Guide_-_The_ATL_Tools#compiling-an-atl-file "wikilink").
 
 # Running the transformation
 
@@ -463,35 +473,27 @@ transformed into persons.
 
 Here is what you should get if you open it with a text editor:
 
+```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
-
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" ns="Persons">
-`   `<Male fullName="Jim March"/>
-`   `<Male fullName="Brandon March"/>
-`   `<Male fullName="Peter Sailor"/>
-`   `<Male fullName="David Sailor"/>
-`   `<Male fullName="Dylan Sailor"/>
-`   `<Female fullName="Cindy March"/>
-`   `<Female fullName="Brenda March"/>
-`   `<Female fullName="Jackie Sailor"/>
-`   `<Female fullName="Kelly Sailor"/>
+   <Male fullName="Jim March"/>
+   <Male fullName="Brandon March"/>
+   <Male fullName="Peter Sailor"/>
+   <Male fullName="David Sailor"/>
+   <Male fullName="Dylan Sailor"/>
+   <Female fullName="Cindy March"/>
+   <Female fullName="Brenda March"/>
+   <Female fullName="Jackie Sailor"/>
+   <Female fullName="Kelly Sailor"/>
 </xmi:XMI>
+```
 
 Running an ATL launch configuration is explained on the User Guide,
-[here](User_Guide_-_The_ATL_Tools#Running_an_ATL_launch_configuration "wikilink")
+[here](User_Guide_-_The_ATL_Tools#running-an-atl-launch-configuration "wikilink")
 
 This is the end of this basic example. Further documentation, examples,
 and help can be found on the ATL website: <http://www.eclipse.org/atl/>.
 
-<div style="">
-
 # See Also
 
-</div>
-<div style="">
-
 -   [List of the tutorials](Tutorials "wikilink")
-
-</div>
-
-[Category:ATL](Category:ATL "wikilink")

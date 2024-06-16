@@ -318,5 +318,3 @@ model element from the source model is copied as-is to the target model:
 `       derivedFrom <- s.derivedFrom`
 `     )`
 ` }`
-
-[Category:ATL](Category:ATL "wikilink")

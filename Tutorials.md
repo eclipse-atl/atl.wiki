@@ -1,6 +1,3 @@
-<div name="Introduction">
-</div>
-
 Here you can find several tutorials on how to make transformation using
 ATL. They will guide you through each step of an ATL project, from the
 installation of ATL to the launching of your transformation.
@@ -12,5 +9,3 @@ website: <http://www.eclipse.org/atl/>.
 
 -   [Create a simple ATL
     transformation](Tutorials_-_Create_a_simple_ATL_transformation "wikilink")
-
-[Category:ATL](Category:ATL "wikilink")

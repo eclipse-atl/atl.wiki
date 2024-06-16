@@ -54,73 +54,84 @@ In some of these classes, there are two additional comments delimiting:
 
 ` // Additional Operations`
 
-All of these Java classes are located in the package, except for the
-model-handler-specific classes linked to in the [Model
-Elements](#Model_Elements "wikilink") section.
+All of these Java classes are located in the
+[org.atl.engine.vm.nativelib](https://github.com/eclipse-atl/atl/tree/master/deprecated/org.atl.engine.vm/src/org/atl/engine/vm/nativelib/)
+package, except for the model-handler-specific classes linked to in the
+[Model Elements](#model-elements "wikilink") section.
 
 When the description given here is not complete enough, it is possible
 to go and read the Java implementation. This way, it is possible to
 know, for instance: the list of available operations and their semantics
 (e.g. operation String.regexReplaceAll(a : String, b : String) is
-implemented in using
-\[<http://java.sun.com/j2se/1.4.2/docs/api/java/lang/String.html#replaceAll(java.lang.String,%20java.lang.String>)
-java.lang.String.replaceAll(String a, String b)\]).
+implemented in
+[ASMString](https://github.com/eclipse-atl/atl/tree/master/deprecated/org.atl.engine.vm/src/org/atl/engine/vm/nativelib/ASMString.java)
+using
+[java.lang.String.replaceAll(String a, String b)](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html#replaceAll-java.lang.String-java.lang.String-).
 
 ### Primitive Types
 
 #### Boolean
 
-The *Boolean* OCL type is implemented by the () Java class. The
-underlying Java type is **boolean**.
+The *Boolean* OCL type is implemented by the
+[ASMBoolean](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMBoolean.java)
+Java class. The underlying Java type is **boolean**.
 
 #### Integer
 
-The *Integer* OCL type is implemented by the () Java class. The
-underlying Java type is **int**.
+The *Integer* OCL type is implemented by the
+[ASMInteger](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMInteger.java)
+Java class. The underlying Java type is **int**.
 
 #### Real
 
-The *Real* OCL type is implemented by the () Java class. The underlying
-Java type is **double**.
+The *Real* OCL type is implemented by the
+[ASMReal](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMReal.java)
+Java class. The underlying Java type is **double**.
 
 #### String
 
-The *String* OCL type is implemented by the () Java class. The
-underlying Java type is
-[java.lang.String](http://java.sun.com/j2se/1.4.2/docs/api/java/lang/String.html).
+The *String* OCL type is implemented by the
+[ASMString](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMString.java)
+Java class. The underlying Java type is
+[java.lang.String](https://docs.oracle.com/javase/8/docs/api/java/lang/String.html).
 
 ### Collection Types
 
 #### Collection
 
-The *Collection* OCL type is implemented by the () Java class. There is
-no underlying Java type for this abstract type. However, all concrete
+The *Collection* OCL type is implemented by the
+[ASMCollection](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMCollection.java)
+Java class. There is no underlying Java type for this abstract type. However, all concrete
 collection types are implemented by sub-classes of
-[java.util.Collection](http://java.sun.com/j2se/1.4.2/docs/api/java/util/Collection.html).
+[java.util.Collection](https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html).
 
 #### Bag
 
-The *Bag* OCL type is implemented by the () Java class. The underlying
-Java type is
-[java.util.ArrayList](http://java.sun.com/j2se/1.4.2/docs/api/java/util/ArrayList.html).
+The *Bag* OCL type is implemented by the
+[ASMBag](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMBag.java)
+Java class. The underlying Java type is
+[java.util.ArrayList](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html).
 
 #### OrderedSet
 
-The *OrderedSet* OCL type is implemented by the () Java class. The
-underlying Java type is
-[java.util.LinkedHashSet](http://java.sun.com/j2se/1.4.2/docs/api/java/util/LinkedHashSet.html).
+The *OrderedSet* OCL type is implemented by the
+[ASMOrderedSet](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMOrderedSet.java)
+Java class. The underlying Java type is
+[java.util.LinkedHashSet](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashSet.html).
 
 #### Sequence
 
-The *Sequence* OCL type is implemented by the () Java class. The
-underlying Java type is
-[java.util.ArrayList](http://java.sun.com/j2se/1.4.2/docs/api/java/util/ArrayList.html).
+The *Sequence* OCL type is implemented by the
+[ASMSequence](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMSequence.java)
+Java class. The underlying Java type is
+[java.util.ArrayList](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html).
 
 #### Set
 
-The *Set* OCL type is implemented by the () Java class. The underlying
-Java type is
-[java.util.HashSet](http://java.sun.com/j2se/1.4.2/docs/api/java/util/HashSet.html).
+The *Set* OCL type is implemented by the
+[ASMSet](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMSet.java)
+Java class. The underlying Java type is
+[java.util.HashSet](https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html).
 
 ### Model Elements
 
@@ -129,7 +140,8 @@ way.
 
 #### EMF-specific
 
-These operations are implemented in :
+These operations are implemented in
+[ASMEMFModelElement](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.emf4atl/src/org/eclipse/m2m/atl/drivers/emf4atl/ASMEMFModelElement.java):
 
 -   EClass.allInstances()
 -   EClass.allInstancesFrom(String)
@@ -145,7 +157,8 @@ available.
 
 #### MDR-specific
 
-These operations are implemented in :
+These operations are implemented in
+[ASMMDRModelElement](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.drivers.mdr4atl/src/org/eclipse/m2m/atl/drivers/mdr4atl/ASMMDRModelElement.java):
 
 -   Classifier.allInstances()
 -   Classifier.allInstancesFrom(String)
@@ -169,13 +182,13 @@ specification.
 
 #### Map
 
-The *Map* OCL type is implemented by the () Java class. The underlying
-Java type is
-[java.util.HashMap](http://java.sun.com/j2se/1.4.2/docs/api/java/util/HashMap.html).
+The *Map* OCL type is implemented by the
+[ASMMap](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/nativelib/ASMMap.java)
+Java class. The underlying Java type is
+[java.util.HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html).
 
 ## In the Bytecode Files (.asm)
 
-Types are encoded using a scheme described in the Javadoc of class .
-This type encoding is also implemented at the beginning of .
-
-[Category:ATL](Category:ATL "wikilink")
+Types are encoded using a scheme described in the Javadoc of class
+[ASMInterpreter](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.engine.vm/src/org/eclipse/m2m/atl/engine/vm/ASMInterpreter.java).
+This type encoding is also implemented at the beginning of [the ATL compiler](https://github.com/eclipse-atl/atl/tree/master/dsls/ATL/Compiler/ATL.acg).
