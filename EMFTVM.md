@@ -5,7 +5,7 @@ for experimentation with advanced language features. Currently, these
 features include:
 
 -   [New bytecode format with explicit representation of
-    rules](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/plain/plugins/org.eclipse.m2m.atl.emftvm/doc/EMFTVM.html)
+    rules](https://html-preview.github.io/?url=https://github.com/eclipse-atl/atl/blob/master/plugins/org.eclipse.m2m.atl.emftvm/doc/EMFTVM.html)
     ([emftvm.ecore](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm/model/emftvm.ecore))
 -   [Compiler defined as higher-order ATL
     transformation](https://github.com/eclipse-atl/atl/tree/master/plugins/org.eclipse.m2m.atl.emftvm.compiler/transformations/ATLtoEMFTVM.atl)
@@ -36,14 +36,14 @@ EMFTVM:
 
 -   [Corilus](http://www.corilus.be/) /
     [HealthConnect](http://www.healthconnect.be/) in their
-    [CareConnect](http://www.careconnect.be/) product
-    [1](http://denniswagelaar.wordpress.com/2014/06/11/using-atlemftvm-for-importexport-of-medical-data/)
+    [CareConnect](http://www.careconnect.be/) product:
+    [Using ATL/EMFTVM for import/export of medical data](http://denniswagelaar.wordpress.com/2014/06/11/using-atlemftvm-for-importexport-of-medical-data/)
 -   [Università degli Studi dell'Aquila](http://www.di.univaq.it/) in
     [EMFMigrate](http://www.emfmigrate.org/)
 -   [TELECOM ParisTech](http://www.telecom-paristech.fr/) in the [Osate
     2](https://wiki.sei.cmu.edu/aadl/index.php/Osate_2) AADL tooling
-    platform
-    [2](https://wiki.sei.cmu.edu/aadl/index.php/OSATE_2_on_the_command-line#Prerequisites)
+    platform:
+    [RAMSES](https://mem4csd.telecom-paristech.fr/blog/index.php/ramses/)
 -   [The ARTIST FP7 project](http://www.artist-project.eu/) in the
     [Model Cloudification Framework
     (MCF)](https://github.com/artist-project/ARTIST/tree/master/source/Tooling/migration/modernization/MCF/M2M/eu.artist.migration.modernization.ct.gui.rcp2gwt)
@@ -1001,8 +1001,8 @@ transformation as if it were a copy transformation, where all unmatched
 elements are copied by default. This is different from the [recursive
 in-place transformation supported by
 SimpleGT/EMFTVM](https://github.com/dwagelaar/simplegt), as no recursive
-matching takes place (by default) in ATL. Note that EMFTVM refining mode
-provides full ATL language support.
+matching takes place (by default - see below) in ATL. Note that EMFTVM
+refining mode provides full ATL language support.
 
 In order to use refining mode, use the **refining** keyword instead of
 the **from** keyword in the **create** clause:
@@ -1098,8 +1098,8 @@ local search plans for ATL, the ATL to EMFTVM compiler searches for and
 extracts sub-expressions from a matched rule's OCL input filter
 expression that can be used to find source element matches directly,
 without having to iterate over the entire source model. Consider the
-following matched rule that creates EPackage instances for each
-combination of an EPackage and a contained EAnnotation:
+following matched rule that creates `EPackage` instances for each
+combination of an `EPackage` and a contained `EAnnotation`:
 
 ```
 rule PackageAnnotation {
@@ -1140,7 +1140,7 @@ of the entire OCL input filter expression in order to retain the
 evaluation order of the entire expression: local search plan expressions
 are executed *before* the input filter expression, and lazy evaluation,
 as well as side-effects, make evaluation order important: a preceding
-expression can act as a guard (in the case of a conjuction) or set up a
+expression can act as a guard (in the case of a conjunction) or set up a
 precondition (in the case of side-effects) for the expression that
 follows. Consider the following rule:
 
@@ -1176,7 +1176,7 @@ This code relies on lazy evaluation to never execute the second term
 whenever the first term already evaluates to `false`, and EMFTVM would
 have thrown an exception if the second term had been executed before the
 first. The ATL local search plan compiler does not actually consider
-whether conjuction terms in an input filter expression have any
+whether conjunction terms in an input filter expression have any
 interdependencies, but instead conservatively assumes that they might,
 and for that reason just preserves execution order. Therefore, the
 search plan compiler will not use the second term as a local search
@@ -1253,8 +1253,8 @@ copying Ecore models, and forms the baseline ("it doesn't get faster
 than this"). On the following lines one can see the evolution in
 performance of the various ATL VMs.
 
-The source data for this graph can be found at
-[6](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/plain/tests/org.eclipse.m2m.atl.emftvm.tests/EMFTVMPerformanceTestResults.ods).
+The source data for this graph can be found in
+[EMFTVMPerformanceTestResults.ods](http://git.eclipse.org/c/mmt/org.eclipse.atl.git/plain/tests/org.eclipse.m2m.atl.emftvm.tests/EMFTVMPerformanceTestResults.ods).
 
 ## Additional API
 
@@ -1480,6 +1480,10 @@ types](User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     String)* returns the target element named **target_pattern_name**
     tracing back to **var** for the given **rule_name**. Works on
     **unique** rules.
+-   *getEnv()* returns the current
+    [ExecEnv](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.m2m.atl.doc%2Freferences%2Fjavadoc%2Forg%2Feclipse%2Fm2m%2Fatl%2Femftvm%2FExecEnv.html)
+    instance. It allows for reflection on loaded models/metamodels,
+    helper operations and fields.
 
 ## Publications
 
