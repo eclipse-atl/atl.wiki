@@ -110,7 +110,7 @@ metamodel.
 Now we need to fill these files.
 
 *(Note that the User Guide shows other [metamodels
-examples](User_Guide_-_Overview_of_the_Atlas_Transformation_Language#examples-metamodels "wikilink").)*
+examples](User_Guide_-_Overview_of_the_ATL_Language#examples-metamodels "wikilink").)*
 
 ## The Families metamodel
 

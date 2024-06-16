@@ -58,7 +58,7 @@ Guide](Developer_Guide#Install_ATL_from_CVS "wikilink").
 <div style="">
 
 -   [Overview of the Atlas Transformation
-    Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+    Language](User_Guide_-_Overview_of_the_ATL_Language "wikilink")
 
 </div>
 <div style="">

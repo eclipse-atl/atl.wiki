@@ -187,7 +187,7 @@ org.eclipse.m2m.atl.profiler.vm;bundle-version="3.2.1"
 
 -   [Introduction](User_Guide_-_Introduction "wikilink")
 
--   [Overview of the Atlas Transformation Language](User_Guide_-_Overview_of_the_Atlas_Transformation_Language "wikilink")
+-   [Overview of the Atlas Transformation Language](User_Guide_-_Overview_of_the_ATL_Language "wikilink")
 
 -   [The ATL Language](User_Guide_-_The_ATL_Language "wikilink")
 
