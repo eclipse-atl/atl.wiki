@@ -120,12 +120,11 @@ mismatch between ATL's rule inheritance and module superimposition.
 
 ### Installation
 
-EMFTVM is included **as a separate feature** in the ATL release (since
-version 3.3): <http://eclipse.org/mmt/downloads/?project=atl>. Snapshot
-releases of EMFTVM can be downloaded as an ATL add-on feature from
-[Eclipse
-Marketplace](http://marketplace.eclipse.org/node/609049#.VBk2qvl_v-t).
-While there might be an occasional regression in the snapshot release,
+EMFTVM is included in the ATL release (since
+version 3.8.0): <https://eclipse.org/atl/downloads/>. The latest
+builds of ATL/EMFTVM can be downloaded from
+<https://download.eclipse.org/mmt/atl/builds/>.
+While there might be an occasional regression in the latest builds,
 it always includes the latest bugfixes.
 
 ### Compiling to EMFTVM
@@ -136,8 +135,8 @@ project](User_Guide_-_The_ATL_Tools#Programming_ATL "wikilink").
 
 To use EMFTVM for your ATL transformations, just add
 "`-- @atlcompiler emftvm`" on the first line of your ATL module to
-compile them to EMFTVM. An example ATL file can be found at
-[3](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/test-data/TestQuery.atl).
+compile them to EMFTVM. An example ATL file can be found
+[here](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/test-data/TestQuery.atl).
 
 ### Running EMFTVM modules
 
@@ -490,7 +489,7 @@ saving files (e.g. ".xmi").</li>
 </table>
 
 See
-[4](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/anttest/build.xml)
+[here](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/anttest/build.xml)
 for example uses of these Ant tasks. To run an Ant script with EMFTVM
 tasks, do the following:
 
@@ -516,7 +515,7 @@ ResourceSet rs = new ResourceSetImpl();
 
 // Load metamodels
 Metamodel metaModel = EmftvmFactory.eINSTANCE.createMetamodel();
-metaModel.setResource(rs.getResource(URI.createURI("[http://www.eclipse.org/m2m/atl/2011/EMFTVM](http://www.eclipse.org/m2m/atl/2011/EMFTVM)"), true));
+metaModel.setResource(rs.getResource(URI.createURI("http://www.eclipse.org/m2m/atl/2011/EMFTVM"), true));
 env.registerMetaModel("METAMODEL", metaModel);
 
 // Load models
@@ -533,7 +532,7 @@ outModel.setResource(rs.createResource(URI.createFileURI("out.xmi")));
 env.registerOutputModel("OUT", outModel);
 
 // Load and run module
-ModuleResolver mr = new DefaultModuleResolver("[platform:/plugin/my.plugin.id/transformations/](platform:/plugin/my.plugin.id/transformations/)", new ResourceSetImpl());
+ModuleResolver mr = new DefaultModuleResolver("platform:/plugin/my.plugin.id/transformations/", new ResourceSetImpl());
 TimingData td = new TimingData();
 env.loadModule(mr, "Module");
 td.finishLoading();
@@ -568,7 +567,7 @@ final ExecEnvPool pool = new ExecEnvPool();
 final Metamodel ecoreMetamodel = EmftvmFactory.eINSTANCE.createMetamodel();
 ecoreMetamodel.setResource(EcorePackage.eINSTANCE.eResource());
 pool.registerMetaModel("ECORE", ecoreMetamodel); // ECORE is built-in, so this is not strictly necessary
-final ModuleResolverFactory mrf = new DefaultModuleResolverFactory("[platform:/plugin/my.plugin.id/transformations/](platform:/plugin/my.plugin.id/transformations/)");
+final ModuleResolverFactory mrf = new DefaultModuleResolverFactory("platform:/plugin/my.plugin.id/transformations/");
 pool.setModuleResolverFactory(mrf);
 pool.loadModule("EcoreCopy");
 
@@ -593,83 +592,52 @@ pool.returnExecEnv(env);
 ### Standalone use
 
 EMFTVM can also run outside Eclipse. To do this, add the following
-plug-in jars to your classpath (based on Mars):
+plug-in jars to your classpath (based on Eclipse 2024-03, without compiler):
 
 ```
-org.objectweb.asm_5.0.1.v201404251740.jar
-org.eclipse.emf.common_2.11.0.v20150805-0538.jar
-org.eclipse.emf.ecore_2.11.1.v20150805-0538.jar
-org.eclipse.emf.ecore.xmi_2.11.1.v20150805-0538.jar
-org.eclipse.m2m.atl.common_3.6.0.v201510251352.jar
-org.eclipse.m2m.atl.emftvm_3.6.0.v201510251352.jar
-org.eclipse.m2m.atl.emftvm.trace_3.6.0.v201510251352.jar
+org.objectweb.asm_9.7.0.jar
+org.eclipse.emf.common_2.30.0.v20240314-0928.jar
+org.eclipse.emf.ecore_2.36.0.v20240203-0859.jar
+org.eclipse.emf.ecore.xmi_2.37.0.v20231208-1346.jar	
+org.eclipse.m2m.atl.common_4.9.0.v202312070913.jar
+org.eclipse.m2m.atl.emftvm_4.9.0.v202312070913.jar
+org.eclipse.m2m.atl.emftvm.trace_4.9.0.v202312070913.jar
 ```
 
-ATL also has a snapshot maven repository at
+ATL also has a maven repository at
 <https://repo.eclipse.org/content/groups/atl>. Add the following to your
-maven pom.xml to use EMFTVM (the EMF entries come from maven central):
+maven pom.xml to use EMFTVM (includes compiler and ant tasks):
 
 ```xml
 <properties>
-   <atl.version>3.6.0-SNAPSHOT</atl.version>
-   <emf.version>2.10.0-v20140514-1158</emf.version>
+   <atl.version>4.9.0</atl.version>
 </properties>
 <dependencies>
    <dependency>
        <groupId>org.eclipse.m2m.atl</groupId>
-       <artifactId>org.eclipse.m2m.atl.common</artifactId>
+       <artifactId>org.eclipse.m2m.atl.emftvm.ant.standalone</artifactId>
        <version>${atl.version}</version>
-   </dependency>
-   <dependency>
-       <groupId>org.eclipse.m2m.atl</groupId>
-       <artifactId>org.eclipse.m2m.atl.emftvm</artifactId>
-       <version>${atl.version}</version>
-   </dependency>
-   <dependency>
-       <groupId>org.eclipse.m2m.atl</groupId>
-       <artifactId>org.eclipse.m2m.atl.emftvm.trace</artifactId>
-       <version>${atl.version}</version>
-   </dependency>
-   <dependency>
-       <groupId>org.ow2.asm</groupId>
-       <artifactId>asm</artifactId>
-       <version>[5.0.1,6.0)</version>
-   </dependency>
-   <dependency>
-       <groupId>org.eclipse.emf</groupId>
-       <artifactId>org.eclipse.emf.common</artifactId>
-       <version>${emf.version}</version>
-   </dependency>
-   <dependency>
-       <groupId>org.eclipse.emf</groupId>
-       <artifactId>org.eclipse.emf.ecore</artifactId>
-       <version>${emf.version}</version>
-   </dependency>
-   <dependency>
-       <groupId>org.eclipse.emf</groupId>
-       <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
-       <version>${emf.version}</version>
    </dependency>
 </dependencies>
 <repositories>
    <repository>
        <id>atl</id>
        <name>ATL Repository</name>
-       <url>[https://repo.eclipse.org/content/groups/atl](https://repo.eclipse.org/content/groups/atl)</url>
+       <url>https://repo.eclipse.org/content/groups/atl</url>
    </repository>
 </repositories>
 ```
 
-Instead of the DefaultModuleResolver, which uses EMF URI prefixes, you
-can also use the ClassModuleResolver that loads modules using Java class
+Instead of the `DefaultModuleResolver`, which uses EMF URI prefixes, you
+can also use the `ClassModuleResolver` that loads modules using Java class
 resource streams, like so:
 
 ```java
 ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);
 ```
 
-If you want to use multiple ExecEnv instances in parallel, running the
-same transformation on different models, you can use an ExecEnvPool
+If you want to use multiple `ExecEnv` instances in parallel, running the
+same transformation on different models, you can use an `ExecEnvPool`
 instance:
 
 ```java
@@ -703,10 +671,10 @@ td.finish();
 pool.returnExecEnv(env);
 ```
 
-When using the ClassModuleResolver instead of the DefaultModuleResolver,
-you can use the SingletonModuleResolverFactory instead of the
-DefaultModuleResolverFactory (no new ModuleResolver needs to be created
-for each ExecEnv instance with a ClassModuleResolver):
+When using the `ClassModuleResolver` instead of the `DefaultModuleResolver`,
+you can use the `SingletonModuleResolverFactory` instead of the
+`DefaultModuleResolverFactory` (no new `ModuleResolver` needs to be created
+for each `ExecEnv` instance with a `ClassModuleResolver`):
 
 ```java
 ClassModuleResolver mr = new ClassModuleResolver(MyClass.class);
@@ -721,10 +689,9 @@ embellished with EMF reflective methods. This is useful for combining
 and
 [JAXB](http://www.oracle.com/technetwork/articles/javase/index-140168.html)
 annotated POJOs with model transformation. To make this work, EMFTVM can
-work with regular List and Set instances instead of just EList instances
+work with regular `List` and `Set` instances instead of just `EList` instances
 for the representation of multiple attributes/references. See
-[5](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/src/org/eclipse/m2m/atl/emftvm/tests/pojo)
-for more info.
+[example code here](https://github.com/eclipse-atl/atl/tree/master/tests/org.eclipse.m2m.atl.emftvm.tests/src/org/eclipse/m2m/atl/emftvm/tests/pojo).
 
 For more information and example code for standalone use of ATL/EMFTVM,
 check out [Victor Guana's blog
@@ -909,8 +876,8 @@ one more reference, which is not shown in the diagram: "object : EObject
 \[0..1\]". This is the reference to the external model element that is
 being traced.
 
-[[images/ATL_EMFTVM_Trace.png|Structure of the EMFTVM trace
-metamodel]]
+[[images/ATL_EMFTVM_Trace.png|Structure of the EMFTVM trace metamodel]]
+
 *Fig. 6: Structure of the EMFTVM trace metamodel*
 
 At runtime, the EMFTVM execution environment provides a "traces" field,
