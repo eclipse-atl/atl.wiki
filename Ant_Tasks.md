@@ -35,9 +35,11 @@ name and default:
 
 The syntax is as follow:
 
+```xml
 <project name="myProjectName" default="all">
-` ...`
+ ...
 </project>
+```
 
 Each project defines one or more targets. A target is a set of tasks you
 want to be executed. When starting Ant, you can select which target(s)
@@ -54,13 +56,15 @@ better visibility in you Ant file.
 A target has name and can depends on other tasks (referring by name to
 other tasks). The syntax is as follow:
 
+```xml
 <target name="loadModels">
-` ...`
+ ...
 </target>
 
 <target name="transform" depends="loadModels">
-` ...`
+ ...
 </target>
+```
 
 A target can define tasks. A task is a piece of code that can be
 executed. A task can have multiple attributes (or arguments, if you
@@ -69,7 +73,9 @@ property. These references will be resolved before the task is executed.
 
 Tasks have a common structure:
 
-`<name attribute1="value1" attribute2="value2" ... />`
+```xml
+<name attribute1="value1" attribute2="value2" ... />
+```
 
 where name is the name of the task, attributeN is the attribute name,
 and valueN is the value for this attribute. Ant defines a set of
@@ -110,16 +116,22 @@ The am3.loadModel can have the following parameters:
 
 Loading of a metamodel with EMF (and Ecore as metametamodel):
 
-`<am3.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="metamodel/News.ecore" />`
+```xml
+<am3.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="metamodel/News.ecore" />
+```
 
 Equivalent to
 
-`<am3.loadModel modelHandler="EMF" name="News" metamodel="%EMF" path="metamodels/News.ecore" />`
+```xml
+<am3.loadModel modelHandler="EMF" name="News" metamodel="%EMF" path="metamodels/News.ecore" />
+```
 
 Loading of a terminal model conforming to the previously loaded
 metamodel:
 
-`<am3.loadModel modelHandler="EMF" name="SampleNews" metamodel="News" path="models/MyInput-News.xmi" />`
+```xml
+<am3.loadModel modelHandler="EMF" name="SampleNews" metamodel="News" path="models/MyInput-News.xmi" />
+```
 
 By default, am3.loadModel is able to load file that the modelHandler can
 read. Sometimes, it is interesting to be able to load a model through an
@@ -128,25 +140,29 @@ having its model conforming to KM3. This is possible with AM3 by using
 the nested parameter injector. For instance, if you want to inject an
 XML file to an XML model:
 
-`<am3.loadModel modelHandler="EMF" name="XML" metamodel="MOF" path="metamodels/XML.ecore" />`
+```xml
+<am3.loadModel modelHandler="EMF" name="XML" metamodel="MOF" path="metamodels/XML.ecore" />
 
-`<am3.loadModel name="myXML" metamodel="XML" path="inputs/MySample.xml">`
-` `<injector name="xml" />
-`</am3.loadModel>`
+<am3.loadModel name="myXML" metamodel="XML" path="inputs/MySample.xml">
+ <injector name="xml" />
+</am3.loadModel>
+```
 
 ### Examples
 
-`<am3.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="/org.eclipse.am3.zoos.atlantic/News.ecore" />`
+```xml
+<am3.loadModel modelHandler="EMF" name="News" metamodel="MOF" path="/org.eclipse.am3.zoos.atlantic/News.ecore" />
 
-`<am3.loadModel modelHandler="EMF" name="IN" metamodel="KM3" path="/org.eclipse.am3.zoos.atlantic/Amble.km3">`
-` `<injector name="ebnf">
-`  `<param name="name" value="KM3" />
-` `</injector>
-`</am3.loadModel>`
+<am3.loadModel modelHandler="EMF" name="IN" metamodel="KM3" path="/org.eclipse.am3.zoos.atlantic/Amble.km3">
+ <injector name="ebnf">
+  <param name="name" value="KM3" />
+ </injector>
+</am3.loadModel>
 
-`<am3.loadModel name="myXML" metamodel="XML" path="/test/testQuery.xml">`
-` `<injector name="xml" />
-`</am3.loadModel>`
+<am3.loadModel name="myXML" metamodel="XML" path="/test/testQuery.xml">
+ <injector name="xml" />
+</am3.loadModel>
+```
 
 ## Task am3.saveModel
 
@@ -167,7 +183,9 @@ The am3.saveModel can have the following parameters:
 
 Saving of the previously loaded News metamodel:
 
-`<am3.saveModel model="News" path="outputs/NewsMM.ecore" />`
+```xml
+<am3.saveModel model="News" path="outputs/NewsMM.ecore" />
+```
 
 You can see that the model attribute is the same as the name attribute
 of the previous am3.loadModel tasks. Once they are loaded, models are
@@ -186,9 +204,11 @@ an extractor nested parameter. For instance, to extract a model
 conforming to the XML metamodel (in this case, the previously loaded XML
 model with XML injector):
 
-`<am3.saveModel model="myXML" path="outputs/SavingMySample.xml">`
-` `<extractor name="xml"/>
-`</am3.saveModel>`
+```xml
+<am3.saveModel model="myXML" path="outputs/SavingMySample.xml">
+ <extractor name="xml"/>
+</am3.saveModel>
+```
 
 Alternately, you can use a query to save your model. It is usefull if
 you have multiple models as inputs (using a model to store parameters
@@ -196,19 +216,21 @@ for instance). See am3.query ...
 
 ### Examples
 
-`<am3.saveModel model="myXML" path="/test/opop.xml">`
-` `<extractor name="xml" />
-`</am3.saveModel>`
+```xml
+<am3.saveModel model="myXML" path="/test/opop.xml">
+ <extractor name="xml" />
+</am3.saveModel>
 
-`<am3.saveModel model="news_model" path="/test/news.ecore" />`
+<am3.saveModel model="news_model" path="/test/news.ecore" />
 
-`<am3.saveModel model="IN" path="/test/MyKM3.km3">`
-` `<extractor name="ebnf">
-`  `<param name="format" value="KM3.tcs"/>
-`  `<param name="indentString" value=" "/>
-`  `<param name="serializeComments" value="false"/>
-` `</extractor>
-`</am3.saveModel>`
+<am3.saveModel model="IN" path="/test/MyKM3.km3">
+ <extractor name="ebnf">
+  <param name="format" value="KM3.tcs"/>
+  <param name="indentString" value=" "/>
+  <param name="serializeComments" value="false"/>
+ </extractor>
+</am3.saveModel>
+```
 
 Example using an ATL extractor, executing query to generate a text file
 (from the [build
@@ -216,11 +238,13 @@ folder](http://dev.eclipse.org/viewcvs/index.cgi/org.eclipse.gmt/AM3/org.eclipse
 of the [Atlantic Raster
 Zoo](http://www.eclipse.org/gmt/am3/zoos/atlanticRasterZoo/)):
 
-`<am3.saveModel model="target" path="${targetModel}">`
-` `<extractor name="atl">
-`  `<param name="queryPath" value="${targetPath}build/DOT2Text.atl"/>
-` `</extractor>
-`</am3.saveModel>`
+```xml
+<am3.saveModel model="target" path="${targetModel}">
+ <extractor name="atl">
+  <param name="queryPath" value="${targetPath}build/DOT2Text.atl"/>
+ </extractor>
+</am3.saveModel>
+```
 
 ## Task am3.atl
 
@@ -254,21 +278,25 @@ models and library for helpers library.
 
 For instance, if you have this module header:
 
-`module Families2Persons;`
-`create OUT : Persons from IN : Families;`
-`uses myLib;`
+```
+module Families2Persons;
+create OUT : Persons from IN : Families;
+uses myLib;
+```
 
 You have to create three inModel parameters (for IN, Families and
 Persons), one outModel (for OUT) and one library (for myLib). For
 instance, completing the previous sample of am3.atl task:
 
-`<am3.atl path="ATLFiles/MyTransformation.atl">`
-` `<inmodel name="Families" model="..."/>
-` `<inmodel name="IN" model="..."/>`          `
-` `<inmodel name="Persons" model="..."/>
-` `<outmodel name="OUT" model="..." metamodel="Persons"/>
-` `<library name="strings" path="lib/mylib.atl" />
-`</am3.atl>`
+```xml
+<am3.atl path="ATLFiles/MyTransformation.atl">
+ <inmodel name="Families" model="..."/>
+ <inmodel name="IN" model="..."/>          
+ <inmodel name="Persons" model="..."/>
+ <outmodel name="OUT" model="..." metamodel="Persons"/>
+ <library name="strings" path="lib/mylib.atl" />
+</am3.atl>
+```
 
 Each parameter has a name that MUST be exactly the same as in the module
 header (case sensitive). For inModel parameters, model attribute refers
@@ -329,33 +357,41 @@ an input to the B2C transformation like this:
 
 Loading metamodels:
 
-`<am3.loadModel metamodel="%EMF" name="A" path="..."/> `
-`<am3.loadModel metamodel="%EMF" name="B" path="..."/>`
-`<am3.loadModel metamodel="%EMF" name="C" path="..."/>`
+```xml
+<am3.loadModel metamodel="%EMF" name="A" path="..."/> 
+<am3.loadModel metamodel="%EMF" name="B" path="..."/>
+<am3.loadModel metamodel="%EMF" name="C" path="..."/>
+```
 
 Loading source model:
 
-`<am3.loadModel metamodel="A" name="myModel-A" path="..."/>  `
+```xml
+<am3.loadModel metamodel="A" name="myModel-A" path="..."/>
+```
 
 First transformation:
 
-`<am3.atl path="...">`
-` `
-` `<inmodel name="SourceMM" model="A"/>
-` `<inmodel name="SourceM" model="myModel-A"/>`           `
-` `<inmodel name="TargetMM" model="B"/>
-` `<outmodel name="'''TargetM'''" model="'''myModel-B'''" metamodel="B"/>
-`</am3.atl>`
+```xml
+<am3.atl path="...">
+ 
+ <inmodel name="SourceMM" model="A"/>
+ <inmodel name="SourceM" model="myModel-A"/>           
+ <inmodel name="TargetMM" model="B"/>
+ <outmodel name="'''TargetM'''" model="'''myModel-B'''" metamodel="B"/>
+</am3.atl>
+```
 
 Second transformation:
 
-`<am3.atl path="...">`
-` `
-` `<inmodel name="SourceMM" model="B"/>
-` `<inmodel name="'''SourceM'''" model="'''myModel-B'''"/>`           `
-` `<inmodel name="TargetMM" model="C"/>
-` `<outmodel name="TargetM" model="myModel-C" metamodel="C"/>
-`</am3.atl>`
+```xml
+<am3.atl path="...">
+ 
+ <inmodel name="SourceMM" model="B"/>
+ <inmodel name="'''SourceM'''" model="'''myModel-B'''"/>           
+ <inmodel name="TargetMM" model="C"/>
+ <outmodel name="TargetM" model="myModel-C" metamodel="C"/>
+</am3.atl>
+```
 
 Note that myModel-B is available to the second transformation as if it
 has been loaded by an am3.loadModel call.
@@ -363,26 +399,30 @@ has been loaded by an am3.loadModel call.
 Serializing the output of the second transformation only (model
 myModel-C)
 
-`<am3.saveModel model="myModel-C" path="..." />`
+```xml
+<am3.saveModel model="myModel-C" path="..." />
+```
 
 ### Examples
 
-`<am3.atl path="/AMMA-Tools/TCS2Problem.atl">`
-` `<inModel name="IN" model="metamodel.tcs"/>
-` `<inModel name="TCS" model="TCS"/>
-` `<inModel name="MM" model="metamodel.km3"/>
-` `<inModel name="KM3" model="KM3"/>
-` `<inModel name="Problem" model="Problem"/>
-` `<library name="KM3Helpers" path="/AMMA-Tools/KM3Helpers.asm" />
-` `<library name="strings" path="/AMMA-Tools/strings.asm" />
-` `<outModel name="OUT" model="metamodel.pbs" metamodel="Problem"/>
-`</am3.atl>`
+```xml
+<am3.atl path="/AMMA-Tools/TCS2Problem.atl">
+ <inModel name="IN" model="metamodel.tcs"/>
+ <inModel name="TCS" model="TCS"/>
+ <inModel name="MM" model="metamodel.km3"/>
+ <inModel name="KM3" model="KM3"/>
+ <inModel name="Problem" model="Problem"/>
+ <library name="KM3Helpers" path="/AMMA-Tools/KM3Helpers.asm" />
+ <library name="strings" path="/AMMA-Tools/strings.asm" />
+ <outModel name="OUT" model="metamodel.pbs" metamodel="Problem"/>
+</am3.atl>
 
-`<am3.atl path="UML2UML" allowintermodelreferences="true">`
-` `<inModel name="UML2" model="UML2"/>
-` `<inModel name="IN" model="IN-UML"/>
-` `<outModel name="OUT" model="OUT-UML" metamodel="UML2" path="xxx.uml" />
-`</am3.atl>`
+<am3.atl path="UML2UML" allowintermodelreferences="true">
+ <inModel name="UML2" model="UML2"/>
+ <inModel name="IN" model="IN-UML"/>
+ <outModel name="OUT" model="OUT-UML" metamodel="UML2" path="xxx.uml" />
+</am3.atl>
+```
 
 ## Task am3.query
 
@@ -422,29 +462,33 @@ The am3.query can have the following parameters:
 
 ### Examples
 
-`<am3.query body="Problem!Problem.allInstances()->select(e | e.severity = #error)->size() > 0" property="thereAreErrors">`
-` `<inModel name="Problem" model="Problem"/>
-` `<inModel name="IN" model="${metamodel}.pbs"/>
-`</am3.query>`
+```xml
+<am3.query body="Problem!Problem.allInstances()->select(e | e.severity = #error)->size() > 0" property="thereAreErrors">
+ <inModel name="Problem" model="Problem"/>
+ <inModel name="IN" model="${metamodel}.pbs"/>
+</am3.query>
 
 <echo message="${thereAreErrors}"/>
 <fail message="There are errors in ${metamodel}.tcs" if="thereAreErrors"/>
+```
 
 To save a model using an ATL query, when you have multiple models as
 input, you should store your helpers in a library, write the query in
 the body and store the result in an intermediate property. Then, write
 this property to a file using echo.
 
-`<am3.query body="GAO!GAO.allInstances()->iterate(e; acc : String = '' | acc + e.toString()) + `
-`                 CPAR!CPAR.allInstances()->iterate(e; acc : String = '' | acc + e.toString())" property="mset">`
-`   `<inModel name="IN1" model="gao"/>
-`   `<inModel name="IN2" model="cpar"/>` `
-`   `<inModel name="GAO" model="GAO"/>
-`   `<inModel name="CPAR" model="CPAR"/>
-`   `<library name="GAO2MSET" path="/GAO/GAO2MSET/GAO2MSET.asm"/>
-`</am3.query>`
+```xml
+<am3.query body="GAO!GAO.allInstances()->iterate(e; acc : String = '' | acc + e.toString()) + 
+                 CPAR!CPAR.allInstances()->iterate(e; acc : String = '' | acc + e.toString())" property="mset">
+   <inModel name="IN1" model="gao"/>
+   <inModel name="IN2" model="cpar"/> 
+   <inModel name="GAO" model="GAO"/>
+   <inModel name="CPAR" model="CPAR"/>
+   <library name="GAO2MSET" path="/GAO/GAO2MSET/GAO2MSET.asm"/>
+</am3.query>
 
 <echo message="${mset}" file="test.mset"/>
+```
 
 ## Launching an Ant file with AM3 tasks in an Eclipse workbench
 
