@@ -82,7 +82,7 @@ too.
 ## Install ATL from git
 
 ATL source code is hosted on
-[git](https://git.eclipse.org/c/mmt/org.eclipse.atl.git/about/).
+[GitHub](https://github.com/eclipse-atl/atl).
 
 #### MDR installation (Regular VM only)
 
