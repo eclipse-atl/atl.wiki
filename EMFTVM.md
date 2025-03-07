@@ -1476,7 +1476,7 @@ types](User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
 
 ### ATL Module operations
 
--   *resolveTemp(var : String, rule_name : String, target_pattern_name :
+-   *resolveTemp(var : OclAny, rule_name : String, target_pattern_name :
     String)* returns the target element named **target_pattern_name**
     tracing back to **var** for the given **rule_name**. Works on
     **unique** rules.
