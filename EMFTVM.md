@@ -940,6 +940,8 @@ helper context OclAny def : resolve() : OclAny
 helper context OclAny def : resolve(rule : String) : OclAny
 helper context Collection(OclAny) def : resolve() : Sequence(OclAny)
 helper context Collection(OclAny) def : resolve(rule : String) : Sequence(OclAny)
+helper def : resolveApply(var : OclAny, rule_name : String, target_pattern_name : String) : OclAny     (since 4.12)
+helper def : resolveApply(var : OclAny, rule_name : String) : OclAny                                   (since 4.12)
 ```
 
 The first "resolveTemp" operation is well-known, and resolves a named
@@ -971,6 +973,8 @@ is equivalent to
 ```
 target_property <:= s.source_property.resolve()
 ```
+
+The two "resolveApply" operations (since 4.12) are intended to resolve traces of unique lazy rules, and will also apply the specified rule in a lazy manner when no trace is found. The first "resolveApply" operation will return the specified output element of the unique lazy rule ("target_pattern_name"). The second "resolveApply" operation will return the default output element of the unique lazy rule (i.e. the first output element, unless **mapsTo** is used).
 
 #### mapsTo
 
@@ -1484,6 +1488,13 @@ types](User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     [ExecEnv](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.m2m.atl.doc%2Freferences%2Fjavadoc%2Forg%2Feclipse%2Fm2m%2Fatl%2Femftvm%2FExecEnv.html)
     instance. It allows for reflection on loaded models/metamodels,
     helper operations and fields.
+-   *resolveApply(var : OclAny, rule_name : String, target_pattern_name : 
+    String)* **(since 4.12)** returns the target element named **target_pattern_name**
+    tracing back to **var** for the given **rule_name**. Works on
+    **unique lazy** rules. Applies the unique lazy rule if no trace is found.
+-   *resolveApply(var : OclAny, rule_name : String)* **(since 4.12)** returns
+    the default target element tracing back to **var** for the given **rule_name**.
+    Works on **unique lazy** rules. Applies the unique lazy rule if no trace is found.
 
 ## Publications
 
