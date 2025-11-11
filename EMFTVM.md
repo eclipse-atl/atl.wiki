@@ -159,7 +159,7 @@ The specific launch parameters for EMFTVM are (see Fig. 3):
 -   "Display Profiling Data" (default: off) - displays the execution
     time/count statistics for each executed codeblock in the
     transformation, which is useful for finding performance bottlenecks
-    in your transformation.
+    in your transformation. (See also [Truth Tables to Binary Decision Diagrams in Modern ATL](https://ceur-ws.org/Vol-2550/paper7.pdf))
 
 [[images/Emftvmlaunchparameters.png|EMFTVM Launch Configuration Parameters Tab]]
 
