@@ -1524,3 +1524,7 @@ types](User_Guide_-_The_ATL_Language#Data_types "wikilink") and the
     Transformation with ATL ([MtATL
     2009](http://www.emn.fr/z-info/atlanmod/index.php/MtATL2009)),
     pp.78 - 87.
+
+<!-- -->
+
+-   Dennis Wagelaar, Théo Le Calvar, Frédéric Jouault. [Truth Tables to Binary Decision Diagrams in Modern ATL.](https://ceur-ws.org/Vol-2550/paper7.pdf) Proceedings of the 12th Transformation Tool Contest (TTC 2019), [CEUR-WS 2550](https://ceur-ws.org/Vol-2550/).
