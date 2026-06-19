@@ -1200,6 +1200,29 @@ via reflection on the trace model. Unique lazy rules generate "unique"
 traces that can be resolved using the **thisModule**.*resolveTemp(var :
 String, rule_name : String, target_pattern_name : String)* method.
 
+Finally, when you specify a **do** section in a lazy rule, you have to
+specify a return value for the rule, otherwise the rule returns
+"OclUndefined". The return value in a **do** block is specified as
+an expression on the last line of the **do** block. The following rule
+returns the value of `t`, for example:
+
+```
+unique lazy rule EClass {
+	from
+		s : ECORE!EClass
+	to
+		t : ECORE!EClass
+	do {
+		thisModule.counter <- thisModule.counter + 1;
+		t.name <- thisModule.counter.toString().debug('counter');
+		t;
+	}
+}
+```
+
+Lazy rules without a **do** section will return the first
+output element specified in the rule.
+
 ### Invoking native Java methods
 
 In EMFTVM, you can invoke any Java method accessible from your
